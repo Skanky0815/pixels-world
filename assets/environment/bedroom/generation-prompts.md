@@ -2,6 +2,11 @@
 
 Erzeugt mit dem integrierten Bildwerkzeug (November 2026), zur lokalen Abnahme. Originale bleiben unverändert in `sources/`. Export: `node tools/assets/prepare-bedroom-assets.mjs`.
 
+Referenzdateien: Küche `../../landing/kitchen.png`, ursprüngliche Tür
+`../living-room/room-door.png`, ursprüngliches Fenster `../living-room/room-window.png`,
+Pixel `../../pixel/pixel-idle-master.png`; die unveränderten gemeinsamen Originale
+ersetzen bytegleiche Kopien in den Schlafzimmer-Quellverzeichnissen.
+
 Referenzrollen: Küche = Pixel-Art-Stil, freigegebene Raumaufnahme = Aufteilung; Tür und Fenster = ursprüngliche Sprites. Wäschevarianten bearbeiten die gefaltete Quelle, Korbzustände den aufrechten Korb, die angeknabberte Pflanze die intakte Grünlilie. Katzenbett, Lampe und Läufer verwenden Küche/Bett als Stil- und Palettenreferenzen.
 
 ## door

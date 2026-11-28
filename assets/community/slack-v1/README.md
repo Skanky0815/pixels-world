@@ -49,7 +49,8 @@ Systemwerkzeug `zip`. Die Motivgrenzen berücksichtigen Alpha ab 192. Ein
 auf mindestens zwei transparente Exportpixel pro Seite aus; bei schmaleren oder
 flacheren Motiven bleibt auf der kürzeren Achse mehr Rand. Anschließend wird ohne
 Glättung zweifach auf 128×128 vergrößert. Übernommene
-RGB-Werte bleiben erhalten, Alpha wird binär. Die Quellen werden nicht geändert.
+RGB-Werte bleiben erhalten, Alpha wird binär. Die Quellen werden nicht geändert. Ausgewählte Originale liegen einmal unter
+ihrem endgültigen Motivnamen; bytegleiche Kopien mit Entwurfsnamen sind entfernt.
 Der Export prüft die Dateigröße und erzeugt Namensliste, Vorschau und ZIP erneut.
 
 ## Landingpage-Download
