@@ -1,0 +1,127 @@
+{
+  "frameWidth": 160,
+  "frameHeight": 160,
+  "columns": 3,
+  "frames": 9,
+  "displayScale": 0.5,
+  "origin": {
+    "x": 0.5,
+    "y": 0.95
+  },
+  "soleRow": 151,
+  "idleVisibleHeight": 120,
+  "sourceScale": 0.36253776435045315,
+  "horizontalShift": 14.5,
+  "sourceOriginsX": [
+    223.5,
+    641.5,
+    1059.5,
+    223.5,
+    641.5,
+    1059.5,
+    223.5,
+    641.5,
+    1059.5
+  ],
+  "horizontalAnchor": "shared cell offset",
+  "sourceBounds": [
+    {
+      "left": 86,
+      "right": 361,
+      "top": 37,
+      "bottom": 367,
+      "cellCenter": 209
+    },
+    {
+      "left": 505,
+      "right": 779,
+      "top": 34,
+      "bottom": 367,
+      "cellCenter": 627
+    },
+    {
+      "left": 922,
+      "right": 1197,
+      "top": 37,
+      "bottom": 367,
+      "cellCenter": 1045
+    },
+    {
+      "left": 46,
+      "right": 381,
+      "top": 478,
+      "bottom": 768,
+      "cellCenter": 209
+    },
+    {
+      "left": 477,
+      "right": 801,
+      "top": 482,
+      "bottom": 768,
+      "cellCenter": 627
+    },
+    {
+      "left": 886,
+      "right": 1227,
+      "top": 472,
+      "bottom": 766,
+      "cellCenter": 1045
+    },
+    {
+      "left": 50,
+      "right": 381,
+      "top": 893,
+      "bottom": 1185,
+      "cellCenter": 209
+    },
+    {
+      "left": 475,
+      "right": 807,
+      "top": 899,
+      "bottom": 1185,
+      "cellCenter": 627
+    },
+    {
+      "left": 893,
+      "right": 1219,
+      "top": 892,
+      "bottom": 1185,
+      "cellCenter": 1045
+    }
+  ],
+  "alphaThreshold": 192,
+  "alpha": [
+    0,
+    255
+  ],
+  "sampling": "nearest-neighbor; sampled RGB preserved; no palette quantization",
+  "clips": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "frameRate": 4
+    },
+    "walk": {
+      "frames": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "frameRate": 9
+    }
+  }
+}

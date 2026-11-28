@@ -1,0 +1,200 @@
+{
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "columns": 4,
+  "frames": 12,
+  "displayScale": 0.5,
+  "origin": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+  },
+  "soleRow": 183,
+  "idleVisibleHeight": 120,
+  "sourceScale": 0.4316546762589928,
+  "horizontalShift": 8.5,
+  "sourceOriginsX": [
+    189.5,
+    551.5,
+    913.5,
+    1275.5,
+    189.5,
+    551.5,
+    913.5,
+    1275.5,
+    189.5,
+    551.5,
+    913.5,
+    1275.5
+  ],
+  "horizontalAnchor": "shared cell offset",
+  "sourceBounds": [
+    {
+      "left": 74,
+      "right": 305,
+      "top": 42,
+      "bottom": 319,
+      "cellCenter": 181
+    },
+    {
+      "left": 436,
+      "right": 667,
+      "top": 42,
+      "bottom": 319,
+      "cellCenter": 543
+    },
+    {
+      "left": 798,
+      "right": 1032,
+      "top": 42,
+      "bottom": 319,
+      "cellCenter": 905
+    },
+    {
+      "left": 1160,
+      "right": 1398,
+      "top": 52,
+      "bottom": 319,
+      "cellCenter": 1267
+    },
+    {
+      "left": 74,
+      "right": 313,
+      "top": 420,
+      "bottom": 681,
+      "cellCenter": 181
+    },
+    {
+      "left": 435,
+      "right": 660,
+      "top": 420,
+      "bottom": 681,
+      "cellCenter": 543
+    },
+    {
+      "left": 798,
+      "right": 1027,
+      "top": 420,
+      "bottom": 681,
+      "cellCenter": 905
+    },
+    {
+      "left": 1151,
+      "right": 1408,
+      "top": 459,
+      "bottom": 681,
+      "cellCenter": 1267
+    },
+    {
+      "left": 66,
+      "right": 320,
+      "top": 821,
+      "bottom": 1042,
+      "cellCenter": 181
+    },
+    {
+      "left": 419,
+      "right": 673,
+      "top": 843,
+      "bottom": 1037,
+      "cellCenter": 543
+    },
+    {
+      "left": 781,
+      "right": 1038,
+      "top": 844,
+      "bottom": 1037,
+      "cellCenter": 905
+    },
+    {
+      "left": 1144,
+      "right": 1414,
+      "top": 843,
+      "bottom": 1037,
+      "cellCenter": 1267
+    }
+  ],
+  "alphaThreshold": 192,
+  "alpha": [
+    0,
+    255
+  ],
+  "sampling": "nearest-neighbor; sampled RGB preserved; no palette quantization",
+  "clips": {
+    "scratch": {
+      "label": "Kratzen",
+      "frames": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "frameRate": 8
+    },
+    "nibble": {
+      "label": "Knabbern",
+      "frames": [
+        4,
+        5,
+        6
+      ],
+      "frameRate": 6
+    },
+    "retch": {
+      "label": "Würgen",
+      "frames": [
+        7,
+        8,
+        7,
+        8
+      ],
+      "frameRate": 8
+    },
+    "eat": {
+      "label": "Fressen",
+      "frames": [
+        9,
+        10
+      ],
+      "frameRate": 6
+    },
+    "rest": {
+      "label": "Ruhen / Schlafen",
+      "frames": [
+        11
+      ],
+      "frameRate": 2
+    }
+  },
+  "corrections": [
+    {
+      "file": "sources/pixel-interactions-source-v2.png",
+      "sourceScale": 0.42857142857142855,
+      "frames": [
+        {
+          "target": 9,
+          "input": 9,
+          "sourceBounds": {
+            "left": 418,
+            "right": 684,
+            "top": 843,
+            "bottom": 1039,
+            "cellCenter": 543
+          },
+          "sourceOriginX": 550
+        },
+        {
+          "target": 10,
+          "input": 10,
+          "sourceBounds": {
+            "left": 781,
+            "right": 1046,
+            "top": 843,
+            "bottom": 1039,
+            "cellCenter": 905
+          },
+          "sourceOriginX": 912
+        }
+      ]
+    }
+  ]
+}

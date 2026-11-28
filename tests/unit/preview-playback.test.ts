@@ -4,6 +4,28 @@ import { PreviewPlayback } from '../../game/dev/preview-playback.ts';
 
 const clip = { frames: [10, 11, 12], frameRate: 10 };
 
+test('Einmalige Reaktionen halten ihre Endpose bis zum bewussten Neustart', () => {
+  const clock = new PreviewPlayback();
+
+  for (let i = 0; i < 8; i++) clock.step();
+  assert.equal(clock.frame(clip, { holdLast: true }), 12);
+  clock.reset();
+  assert.equal(clock.frame(clip, { holdLast: true }), 10);
+});
+
+test('Bauchzeigen spielt den Einstieg einmal und wiederholt nur die Atemphase', () => {
+  const clock = new PreviewPlayback();
+  const roll = { frames: [0, 9, 10, 11, 12], frameRate: 4 };
+  const shown: number[] = [];
+
+  for (let i = 0; i < 9; i++) {
+    shown.push(clock.frame(roll, { loopFrom: 2 }));
+    clock.step();
+  }
+
+  assert.deepEqual(shown, [0, 9, 10, 11, 12, 10, 11, 12, 10]);
+});
+
 test('Vorschau begrenzt Zeitsprünge und ignoriert negative Deltas', () => {
   const clock = new PreviewPlayback();
 

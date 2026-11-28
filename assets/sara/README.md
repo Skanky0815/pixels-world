@@ -1,5 +1,24 @@
 # Sara: Chibi-Animationen
 
+## Freigegebener Figurenpilot (#403)
+
+Der [neue Proportionspilot](overhaul-proportions-v2/README.md) enthält Saras
+freigegebenen Stand und zwölf Idle-/Laufposen mit 240 Spielpixeln Höhe. Pixel bleibt
+60 hoch und reicht ihr ungefähr bis zum Knie. Der verbindliche
+[Grafikstandard](../visual-standard.md) beschreibt Raster, Palette und Anker.
+
+Die Dev-Seite `/overhaul-pilot.html` zeigt beide Figuren im neuen Wohnzimmer sowie
+im Einzelvergleich. Der Direktaufruf
+`/overhaul-pilot.html?proportions=redesign&camera=game#room-pilot` ergänzt den
+Desktop-Kameraausschnitt und die vorhandene Dialogbox. Pause, Einzelschritt,
+Spiegelung und Laufprobe dienen der gemeinsamen Abnahme. Überholte kleinere
+Sara-Pilotstände und deren Kontaktstudien wurden entfernt.
+
+Die bestehenden Spielgrafiken unten bleiben für den laufenden Spielbetrieb
+benötigt; ihre Ablösung und die übrigen Animationen folgen nach #404.
+
+## Bisherige Spielanimationen
+
 `reference-v4/` bewahrt Ricos bestätigten Entwurf unverändert. `sara-sheet-v1.png`
 ist der Laufzeitexport: zwölf transparente Zellen à **64×96**, sechs Spalten auf
 **384×192 Pixeln**. Im Spiel gilt Faktor **2**, Origin **(0.5, 90/96)** und eine
