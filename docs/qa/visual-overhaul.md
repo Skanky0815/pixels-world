@@ -61,8 +61,10 @@ Dosen-Slot wandert von x=136 auf x=120. Quellen-PNG-Maße bleiben davon getrennt
 Die alte Baseline bleibt unverändert; die Gegenprobe erlaubt exakt diese neuen
 Bounds und prüft den Slot gesondert. Die echte Sprungroute nutzt die kleinere
 Auflage und hält vor dem Sprung über die Dose Abstand. Längere Khaki-Vorhänge
-zeichnen 216 Pixel Stoff bei unverändertem logischen Kletterbereich von 120;
-Risse bleiben an den realen Kontakten und Release-Bounds erhalten.
+zeichnen 216 Pixel Stoff. Nach Ricos Sprungprüfung umfasst auch der logische
+Kletterbereich jetzt die gesamten 216 statt früher 120 Pixel; Pixel erreicht den
+sichtbaren Stoff aus dem Sprung. Die Baseline bleibt unverändert. Risse bleiben
+an den realen Kontakten und Release-Bounds erhalten.
 
 Das aktuelle Bett besitzt ein hohes Kopfteil links, ein niedriges Fußteil rechts,
 einen gepolsterten Unterbau und vier perspektivische Beine. Sein sichtbares
