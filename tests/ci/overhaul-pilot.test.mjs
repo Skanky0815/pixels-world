@@ -5,12 +5,33 @@ import { PNG } from 'pngjs';
 import { PIXEL_ANIMATIONS } from '../../game/play/actors/pixel-animations.ts';
 import { CHARM_ACTIONS } from '../../game/play/domain/charm-motion.ts';
 
+test('Master-Figurentexturen bleiben im Pilotbudget und unter 2048 Pixeln je Achse', () => {
+  const files = [
+    'assets/pixel/overhaul-pilot-v1/pixel-idle-walk-v1.png',
+    'assets/pixel/overhaul-pilot-v1/movement-v1.png',
+    'assets/pixel/overhaul-pilot-v1/interactions-v1.png',
+    'assets/pixel/overhaul-pilot-v1/charm-v1.png',
+    'assets/sara/overhaul-proportions-v2/sara-idle-walk-v1.png',
+  ];
+  let decoded = 0;
+  let download = 0;
+  for (const file of files) {
+    const raw = fs.readFileSync(file);
+    const png = PNG.sync.read(raw);
+    assert.ok(png.width <= 2048 && png.height <= 2048, file);
+    decoded += png.width * png.height * 4;
+    download += raw.length;
+  }
+  assert.ok(decoded <= 20 * 1024 * 1024, `Decoded sprite memory: ${decoded}`);
+  assert.ok(download <= 2 * 1024 * 1024, `Compressed sprite bytes: ${download}`);
+});
+
 test('New Sara proportions retain complete silhouettes, fixed soles and a stable torso across idle and walk', () => {
   const directory = 'assets/sara/overhaul-proportions-v2/';
   const data = JSON.parse(fs.readFileSync(`${directory}animation-metadata-v1.json`, 'utf8'));
   const sheet = PNG.sync.read(fs.readFileSync(`${directory}sara-idle-walk-v1.png`));
-  assert.equal(sheet.width, 1152);
-  assert.equal(sheet.height, 2304);
+  assert.equal(sheet.width, 1536);
+  assert.equal(sheet.height, 1728);
   assert.equal(data.idleVisibleHeight * data.displayScale, 240);
   assert.equal(new Set(data.clips.walk.frames).size, 8);
   const torsoCenters = [];
@@ -26,7 +47,11 @@ test('New Sara proportions retain complete silhouettes, fixed soles and a stable
       for (let x = 0; x < 384; x++) {
         const alpha =
           sheet.data[
-            ((Math.floor(frame / 3) * 576 + y) * sheet.width + (frame % 3) * 384 + x) * 4 + 3
+            ((Math.floor(frame / data.columns) * 576 + y) * sheet.width +
+              (frame % data.columns) * 384 +
+              x) *
+              4 +
+              3
           ];
         assert.ok(alpha === 0 || alpha === 255, `Nonbinary alpha in frame ${frame}`);
         if (!alpha) continue;

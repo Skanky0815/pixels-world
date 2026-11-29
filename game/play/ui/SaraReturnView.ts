@@ -14,6 +14,7 @@ import type { EndingPose } from '../domain/ending-presentation';
 import type { EndingAnimation } from '../actors/sara-endings';
 import { SARA_CLIPS, SARA_SPRITE } from '../actors/sara-animations';
 import { homecomingPositions, type HomecomingSide } from '../content/homecoming-layout';
+import { characterRendering, applyRenderedFrame } from '../assets/character-rendering';
 const REACTION_LABELS = { calm: t('aSuspiciousLook'), annoyed: t('anExasperatedSigh'), angry: '…' };
 
 /** Scene-owned sprite and dialogue view; selection and timing stay in the domain. */
@@ -28,6 +29,7 @@ export class SaraReturnView {
   private readonly message: Phaser.GameObjects.Text;
   private readonly portrait: DialoguePortrait;
   private readonly dialogue: Phaser.GameObjects.Container;
+  private readonly dialogueRoot: Phaser.GameObjects.Container;
   private readonly panelLeft: number;
   private readonly panelRight: number;
   private selectedPortrait: PortraitId | null = null;
@@ -77,17 +79,21 @@ export class SaraReturnView {
 
     this.removeCompactListener = compactVisibility(dialogue);
     this.dialogue = dialogue;
-    this.root.add([...door, this.actor, dialogue]);
+    this.root.add([...door, this.actor]);
+    this.dialogueRoot = scene.add.container(0, 0, [dialogue]).setDepth(13.75).setVisible(false);
   }
 
+  // eslint-disable-next-line max-lines-per-function -- Der aktive Grafikvertrag liefert Textur und sichtbare Größe am bisherigen Heimkehranker.
   private buildActor() {
     registerAnimations(this.scene);
     const startX = homecomingPositions(this.layout.width, this.layout.entrySide).saraStartX;
+    const art = characterRendering()?.sara;
+    const sprite = art ?? { ...SARA_SPRITE, texture: 'sara' };
 
     return this.scene.add
-      .sprite(startX, this.layout.floorY, 'sara', 0)
-      .setOrigin(SARA_SPRITE.origin.x, SARA_SPRITE.origin.y)
-      .setScale(SARA_SPRITE.scale)
+      .sprite(startX, this.layout.floorY, sprite.texture, 0)
+      .setOrigin(sprite.origin.x, sprite.origin.y)
+      .setScale(sprite.scale)
       .setFlipX(this.layout.entrySide === 'left')
       .play(SARA_ANIMATIONS.idle);
   }
@@ -97,6 +103,7 @@ export class SaraReturnView {
     const positions = homecomingPositions(this.layout.width, this.layout.entrySide);
 
     this.root.setVisible(snapshot.stage !== 'waiting');
+    this.dialogueRoot.setVisible(snapshot.stage !== 'waiting');
     this.actor.setVisible(true);
     this.dialogue.setY(0);
     this.dialogue.setAlpha(snapshot.stage === 'complete' ? 0 : 1);
@@ -110,6 +117,21 @@ export class SaraReturnView {
   // eslint-disable-next-line max-lines-per-function -- Textur, Fußanker und Handabstand werden gemeinsam aus der Abschlusszeit präsentiert.
   renderEnding(pose: EndingPose) {
     const positions = homecomingPositions(this.layout.width, this.layout.entrySide);
+    const art = characterRendering()?.sara;
+
+    if (art) {
+      applyRenderedFrame(
+        this.actor,
+        { ...art, frame: 0 },
+        positions.saraEndX,
+        this.layout.floorY,
+        this.layout.entrySide === 'left',
+      );
+      this.root.setVisible(true);
+
+      return;
+    }
+
     const target =
       pose.kind === 'sulk'
         ? positions.saraEndX
@@ -157,6 +179,7 @@ export class SaraReturnView {
 
   renderWelcome(line: string) {
     this.root.setVisible(true);
+    this.dialogueRoot.setVisible(true);
     this.actor.setVisible(false);
     this.dialogue.setY(140);
     this.presentCaption(t('saraLabel', { v0: line, v1: '' }), true);
@@ -166,7 +189,7 @@ export class SaraReturnView {
   private play(key: SaraAnimation) {
     if (key === this.key) return;
     this.key = key;
-    this.actor.setTexture('sara').play(key);
+    this.actor.setTexture(characterRendering()?.sara.texture ?? 'sara').play(key);
   }
 
   setPaused(paused: boolean) {
@@ -202,16 +225,19 @@ export class SaraReturnView {
   destroy() {
     this.removeCompactListener();
     this.root.destroy(true);
+    this.dialogueRoot.destroy(true);
   }
 }
 
 // eslint-disable-next-line max-lines-per-function -- Die fünf Clips werden mit ihren zusammengehörigen Frames, Geschwindigkeiten und Wiederholungen registriert.
 function registerAnimations(scene: Phaser.Scene) {
-  for (const [key, clip] of Object.entries(SARA_CLIPS)) {
+  const art = characterRendering()?.sara;
+
+  for (const [key, clip] of Object.entries(art?.clips ?? SARA_CLIPS)) {
     if (scene.anims.exists(key)) continue;
     scene.anims.create({
       key,
-      frames: clip.frames.map((frame) => ({ key: 'sara', frame })),
+      frames: clip.frames.map((frame) => ({ key: art?.texture ?? 'sara', frame })),
       frameRate: clip.frameRate,
       repeat: clip.repeat,
     });

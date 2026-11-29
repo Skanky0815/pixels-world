@@ -1,0 +1,9 @@
+{
+  "source": "sources/window-outside-source-v1.png",
+  "sourceWidth": 1536,
+  "sourceHeight": 1024,
+  "width": 384,
+  "height": 256,
+  "alpha": 255,
+  "sampling": "nearest-neighbor; sampled RGBA preserved"
+}

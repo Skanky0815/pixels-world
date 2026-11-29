@@ -65,7 +65,8 @@ export default defineConfig({
     ...(servers.dev
       ? [
           {
-            command: 'npm run dev -- --port 4176 --strictPort',
+            // The explicit E2E mode provides the same immutable observer for DEV rendering pilots.
+            command: 'npm run dev -- --mode e2e --port 4176 --strictPort',
             url: 'http://127.0.0.1:4176/animation-compare.html',
             reuseExistingServer: false,
             timeout: 60_000,

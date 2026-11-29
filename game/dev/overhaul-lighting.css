@@ -1,0 +1,40 @@
+#rendering-pilot {
+  position: relative;
+  color: #fff1cf;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+}
+#rendering-pilot summary {
+  padding: 8px 10px;
+  border: 1px solid #d4b488;
+  background: #403a35;
+  cursor: pointer;
+}
+#rendering-pilot .rendering-pilot-controls {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  width: min(560px, 82vw);
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d4b488;
+  background: #403a35;
+}
+#rendering-pilot p {
+  flex-basis: 100%;
+  margin: 0;
+}
+#rendering-pilot label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#rendering-pilot select {
+  max-width: 220px;
+}

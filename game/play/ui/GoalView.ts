@@ -4,6 +4,7 @@ import { FOOD_BOWL_TEXTURE } from '../assets/food-bowl-art';
 import { FAVORITE_BALL_TEXTURE } from '../assets/favorite-ball-art';
 import type Phaser from 'phaser';
 import type { MainGoal, ResolvedGoal } from '../domain/main-goal';
+import { worldPresentationDepth } from '../assets/character-rendering';
 export class GoalView {
   private readonly root: Phaser.GameObjects.Container;
   private readonly image: Phaser.GameObjects.Image;
@@ -40,11 +41,11 @@ export class GoalView {
   }
 
   presentEating(eating: boolean) {
-    this.root.setDepth(eating ? 21 : 9);
+    this.root.setDepth(worldPresentationDepth(eating ? 21 : 9));
   }
 
   presentBallPlay(offset: number, angle: number, playing: boolean) {
-    this.root.setDepth(playing ? 21 : 9);
+    this.root.setDepth(worldPresentationDepth(playing ? 21 : 9));
     this.image
       .setOrigin(0.5)
       .setPosition(this.baseX + offset, this.baseY - 8)

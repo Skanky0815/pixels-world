@@ -1,7 +1,7 @@
 {
   "frameWidth": 384,
   "frameHeight": 576,
-  "columns": 3,
+  "columns": 4,
   "frames": 12,
   "displayScale": 0.5,
   "idleVisibleHeight": 480,

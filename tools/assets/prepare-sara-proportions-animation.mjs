@@ -8,17 +8,19 @@ const directory = fileURLToPath(
 );
 const source = PNG.sync.read(fs.readFileSync(`${directory}sources/sara-idle-walk-source-v1.png`));
 const alphaThreshold = 192;
-const columns = 3;
-const rows = 4;
+const sourceColumns = 3;
+const sourceRows = 4;
+const columns = 4;
+const rows = 3;
 const frameWidth = 384;
 const frameHeight = 576;
 const soleRow = 539;
 const boxes = Array.from({ length: columns * rows }, (_, frame) => {
   const cell = {
-    left: Math.round(((frame % columns) * source.width) / columns),
-    right: Math.round((((frame % columns) + 1) * source.width) / columns),
-    top: Math.round((Math.floor(frame / columns) * source.height) / rows),
-    bottom: Math.round(((Math.floor(frame / columns) + 1) * source.height) / rows),
+    left: Math.round(((frame % sourceColumns) * source.width) / sourceColumns),
+    right: Math.round((((frame % sourceColumns) + 1) * source.width) / sourceColumns),
+    top: Math.round((Math.floor(frame / sourceColumns) * source.height) / sourceRows),
+    bottom: Math.round(((Math.floor(frame / sourceColumns) + 1) * source.height) / sourceRows),
   };
   const box = { left: cell.right, right: cell.left, top: cell.bottom, bottom: cell.top };
   for (let y = cell.top; y < cell.bottom; y++)

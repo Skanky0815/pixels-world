@@ -33,6 +33,12 @@ import type { ImpactWorld } from './domain/impact-world';
 
 /** Immutable observation contract; never exposes Phaser objects or state setters. */
 export interface GameTestState {
+  readonly windowParallax?: readonly {
+    readonly frameX: number;
+    readonly frameY: number;
+    readonly offsetX: number;
+    readonly offsetY: number;
+  }[];
   readonly curtains: readonly ReturnType<Curtain['snapshot']>[];
   readonly lamps: readonly ReturnType<Lamp['snapshot']>[];
   readonly laundry: readonly ReturnType<Laundry['snapshot']>[];
@@ -213,6 +219,7 @@ export interface GameTestState {
     readonly animationFrame: number;
     readonly flipX: boolean;
     readonly texture: string;
+    readonly physicsTextureKind: 'canvas' | 'image';
     readonly x: number;
     readonly y: number;
     readonly bottom: number;
