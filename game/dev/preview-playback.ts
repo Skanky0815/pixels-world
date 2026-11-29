@@ -18,13 +18,24 @@ export class PreviewPlayback {
     return this.stopped || this.globalStopped;
   }
 
+  elapsedMs(frameRate: number) {
+    return this.elapsed + (this.offset * 1000) / frameRate;
+  }
+
   advance(delta: number) {
     if (!this.canStep) this.elapsed += Math.max(0, Math.min(delta, 100));
   }
 
-  frame(clip: PreviewClip) {
+  frame(clip: PreviewClip, playback?: { holdLast?: boolean; loopFrom?: number }) {
+    const cursor = Math.floor((this.elapsed * clip.frameRate) / 1000) + this.offset;
+    const loopFrom = playback?.loopFrom ?? 0;
+
+    if (playback?.holdLast) return clip.frames[Math.min(cursor, clip.frames.length - 1)];
+
     return clip.frames[
-      (Math.floor((this.elapsed * clip.frameRate) / 1000) + this.offset) % clip.frames.length
+      cursor < clip.frames.length
+        ? cursor
+        : loopFrom + ((cursor - clip.frames.length) % (clip.frames.length - loopFrom))
     ];
   }
 

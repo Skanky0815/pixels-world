@@ -1,0 +1,248 @@
+{
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "columns": 4,
+  "frames": 12,
+  "displayScale": 0.5,
+  "origin": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+  },
+  "soleRow": 183,
+  "idleVisibleHeight": 120,
+  "sourceScale": 0.43478260869565216,
+  "horizontalShift": 1.5,
+  "sourceOriginsX": [
+    182.5,
+    544.5,
+    906.5,
+    1268.5,
+    182.5,
+    544.5,
+    906.5,
+    1268.5,
+    182.5,
+    544.5,
+    906.5,
+    1268.5
+  ],
+  "horizontalAnchor": "shared cell offset",
+  "sourceBounds": [
+    {
+      "left": 72,
+      "right": 293,
+      "top": 52,
+      "bottom": 327,
+      "cellCenter": 181
+    },
+    {
+      "left": 417,
+      "right": 693,
+      "top": 22,
+      "bottom": 324,
+      "cellCenter": 543
+    },
+    {
+      "left": 776,
+      "right": 1035,
+      "top": 6,
+      "bottom": 258,
+      "cellCenter": 905
+    },
+    {
+      "left": 1131,
+      "right": 1395,
+      "top": 60,
+      "bottom": 305,
+      "cellCenter": 1267
+    },
+    {
+      "left": 51,
+      "right": 321,
+      "top": 485,
+      "bottom": 676,
+      "cellCenter": 181
+    },
+    {
+      "left": 419,
+      "right": 692,
+      "top": 437,
+      "bottom": 676,
+      "cellCenter": 543
+    },
+    {
+      "left": 846,
+      "right": 982,
+      "top": 371,
+      "bottom": 684,
+      "cellCenter": 905
+    },
+    {
+      "left": 1204,
+      "right": 1345,
+      "top": 369,
+      "bottom": 679,
+      "cellCenter": 1267
+    },
+    {
+      "left": 121,
+      "right": 258,
+      "top": 733,
+      "bottom": 1040,
+      "cellCenter": 181
+    },
+    {
+      "left": 483,
+      "right": 617,
+      "top": 734,
+      "bottom": 1044,
+      "cellCenter": 543
+    },
+    {
+      "left": 830,
+      "right": 980,
+      "top": 733,
+      "bottom": 1048,
+      "cellCenter": 905
+    },
+    {
+      "left": 1116,
+      "right": 1407,
+      "top": 786,
+      "bottom": 1040,
+      "cellCenter": 1267
+    }
+  ],
+  "alphaThreshold": 192,
+  "alpha": [
+    0,
+    255
+  ],
+  "sampling": "nearest-neighbor; sampled RGB preserved; no palette quantization",
+  "clips": {
+    "jump": {
+      "label": "Sprung aufwärts",
+      "frames": [
+        1
+      ],
+      "frameRate": 6
+    },
+    "apex": {
+      "label": "Sprung · Scheitelpunkt",
+      "frames": [
+        2
+      ],
+      "frameRate": 6
+    },
+    "fall": {
+      "label": "Fallen",
+      "frames": [
+        3
+      ],
+      "frameRate": 6
+    },
+    "land": {
+      "label": "Landen",
+      "frames": [
+        4,
+        5
+      ],
+      "frameRate": 14,
+      "holdLast": true
+    },
+    "leap": {
+      "label": "Sprung · vollständiger Ablauf",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        0
+      ],
+      "frameRate": 7
+    },
+    "climb": {
+      "label": "Klettern · Rückansicht",
+      "frames": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "frameRate": 7
+    },
+    "slide": {
+      "label": "Rutschen · Rückansicht",
+      "frames": [
+        10
+      ],
+      "frameRate": 6
+    },
+    "stand": {
+      "label": "Stehen auf vier Pfoten",
+      "frames": [
+        11
+      ],
+      "frameRate": 4
+    }
+  },
+  "corrections": [
+    {
+      "file": "sources/pixel-movement-source-v2.png",
+      "sourceScale": 0.43636363636363634,
+      "frames": [
+        {
+          "target": 6,
+          "input": 6,
+          "sourceBounds": {
+            "left": 823,
+            "right": 975,
+            "top": 372,
+            "bottom": 683,
+            "cellCenter": 905
+          },
+          "sourceOriginX": 903.5
+        },
+        {
+          "target": 7,
+          "input": 7,
+          "sourceBounds": {
+            "left": 1197,
+            "right": 1340,
+            "top": 372,
+            "bottom": 679,
+            "cellCenter": 1267
+          },
+          "sourceOriginX": 1265.5
+        },
+        {
+          "target": 8,
+          "input": 8,
+          "sourceBounds": {
+            "left": 118,
+            "right": 257,
+            "top": 735,
+            "bottom": 1040,
+            "cellCenter": 181
+          },
+          "sourceOriginX": 179.5
+        },
+        {
+          "target": 9,
+          "input": 9,
+          "sourceBounds": {
+            "left": 474,
+            "right": 613,
+            "top": 735,
+            "bottom": 1041,
+            "cellCenter": 543
+          },
+          "sourceOriginX": 541.5
+        }
+      ]
+    }
+  ]
+}

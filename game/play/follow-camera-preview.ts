@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { followsPixel } from './camera-mode';
+import { followsPixel, DESKTOP_FOLLOW_ZOOM } from './camera-mode';
 import { SARA_SPRITE } from './actors/sara-animations';
 
 // eslint-disable-next-line max-lines-per-function -- Größen- und Overlaywechsel teilen denselben Kamera-Refresh und Shutdown.
@@ -125,7 +125,7 @@ function cameraZoom(scene: Phaser.Scene, roomWidth: number) {
   if (matchMedia('(min-aspect-ratio: 1/1) and (max-height: 550px)').matches)
     return Math.max(2, Math.ceil(scene.scale.width / roomWidth));
 
-  return 1.35;
+  return DESKTOP_FOLLOW_ZOOM;
 }
 
 function cameraMargins(scene: Phaser.Scene) {

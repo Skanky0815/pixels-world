@@ -1,0 +1,35 @@
+{
+  "frameWidth": 384,
+  "frameHeight": 576,
+  "columns": 1,
+  "frames": 1,
+  "displayScale": 0.5,
+  "idleVisibleHeight": 480,
+  "soleRow": 539,
+  "origin": {
+    "x": 0.5,
+    "y": 0.9375
+  },
+  "sourceScale": 0.3333333333333333,
+  "sourceOriginX": 473.7575143296519,
+  "sourceBounds": {
+    "left": 320,
+    "right": 751,
+    "top": 39,
+    "bottom": 1478
+  },
+  "alphaThreshold": 192,
+  "alpha": [
+    0,
+    255
+  ],
+  "clips": {
+    "idle": {
+      "label": "Neuzeichnung · Standentwurf",
+      "frames": [
+        0
+      ],
+      "frameRate": 1
+    }
+  }
+}

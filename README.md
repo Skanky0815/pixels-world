@@ -54,5 +54,6 @@ und [Milestones](https://github.com/Skanky0815/pixels-world/milestones).
 - [Qualitätsprüfungen und manueller Spieltest](CONTRIBUTING.md#qualität-prüfen)
 - [Architektur nach arc42](docs/arc42/README.md)
 - [Räume, Objektvorlagen und Assets](game/play/content/README.md)
+- [Freigegebener Grafikstandard und Pilot](assets/visual-standard.md)
 - [Release bedienen](CONTRIBUTING.md#release-bedienen)
 - [Arbeitsregeln für Agenten](AGENTS.md)

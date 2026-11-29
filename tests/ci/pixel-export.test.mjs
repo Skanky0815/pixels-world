@@ -9,6 +9,7 @@ import { Buffer } from 'node:buffer';
 import process from 'node:process';
 import { PNG } from 'pngjs';
 import { alphaBounds, copyPixel2x2 } from '../../tools/assets/pixel-export.mjs';
+import './overhaul-pilot.test.mjs';
 
 const repository = fileURLToPath(new URL('../../', import.meta.url));
 const pixel = (image, x, y, rgba) => image.data.set(rgba, (y * image.width + x) * 4);

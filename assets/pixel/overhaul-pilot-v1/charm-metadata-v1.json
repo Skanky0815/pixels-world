@@ -1,0 +1,250 @@
+{
+  "frameWidth": 192,
+  "frameHeight": 192,
+  "columns": 4,
+  "frames": 18,
+  "displayScale": 0.5,
+  "origin": {
+    "x": 0.5,
+    "y": 0.9583333333333334
+  },
+  "soleRow": 183,
+  "idleVisibleHeight": 120,
+  "sourceScale": 0.5,
+  "horizontalShift": 9,
+  "sourceOriginsX": [
+    166,
+    479.5,
+    793,
+    1106.5,
+    166,
+    479.5,
+    793,
+    1106.5,
+    166,
+    479.5,
+    793,
+    1106.5,
+    166,
+    479.5,
+    793,
+    1106.5,
+    1100.5,
+    1824.5
+  ],
+  "horizontalAnchor": "shared cell offset",
+  "sourceBounds": [
+    {
+      "left": 71,
+      "right": 261,
+      "top": 48,
+      "bottom": 287,
+      "cellCenter": 157
+    },
+    {
+      "left": 354,
+      "right": 605,
+      "top": 47,
+      "bottom": 282,
+      "cellCenter": 470.5
+    },
+    {
+      "left": 667,
+      "right": 926,
+      "top": 55,
+      "bottom": 282,
+      "cellCenter": 784
+    },
+    {
+      "left": 983,
+      "right": 1222,
+      "top": 45,
+      "bottom": 282,
+      "cellCenter": 1097.5
+    },
+    {
+      "left": 61,
+      "right": 287,
+      "top": 359,
+      "bottom": 592,
+      "cellCenter": 157
+    },
+    {
+      "left": 370,
+      "right": 594,
+      "top": 385,
+      "bottom": 590,
+      "cellCenter": 470.5
+    },
+    {
+      "left": 683,
+      "right": 912,
+      "top": 392,
+      "bottom": 591,
+      "cellCenter": 784
+    },
+    {
+      "left": 1001,
+      "right": 1195,
+      "top": 352,
+      "bottom": 590,
+      "cellCenter": 1097.5
+    },
+    {
+      "left": 60,
+      "right": 278,
+      "top": 660,
+      "bottom": 902,
+      "cellCenter": 157
+    },
+    {
+      "left": 340,
+      "right": 593,
+      "top": 716,
+      "bottom": 893,
+      "cellCenter": 470.5
+    },
+    {
+      "left": 647,
+      "right": 926,
+      "top": 732,
+      "bottom": 895,
+      "cellCenter": 784
+    },
+    {
+      "left": 961,
+      "right": 1239,
+      "top": 731,
+      "bottom": 895,
+      "cellCenter": 1097.5
+    },
+    {
+      "left": 20,
+      "right": 299,
+      "top": 1045,
+      "bottom": 1208,
+      "cellCenter": 157
+    },
+    {
+      "left": 384,
+      "right": 580,
+      "top": 988,
+      "bottom": 1225,
+      "cellCenter": 470.5
+    },
+    {
+      "left": 698,
+      "right": 883,
+      "top": 985,
+      "bottom": 1225,
+      "cellCenter": 784
+    },
+    {
+      "left": 969,
+      "right": 1225,
+      "top": 1020,
+      "bottom": 1221,
+      "cellCenter": 1097.5
+    },
+    {
+      "left": 801,
+      "right": 1376,
+      "top": 235,
+      "bottom": 633,
+      "cellCenter": 1086
+    },
+    {
+      "left": 1544,
+      "right": 2126,
+      "top": 242,
+      "bottom": 632,
+      "cellCenter": 1810
+    }
+  ],
+  "alphaThreshold": 192,
+  "alpha": [
+    0,
+    255
+  ],
+  "sampling": "nearest-neighbor; sampled RGB preserved; no palette quantization",
+  "clips": {
+    "rub": {
+      "label": "Anschmiegen",
+      "frames": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "frameRate": 4
+    },
+    "headbutt": {
+      "label": "Köpfchen geben",
+      "frames": [
+        4,
+        5,
+        6,
+        5
+      ],
+      "frameRate": 4
+    },
+    "paw": {
+      "label": "Pfötchen geben",
+      "frames": [
+        7,
+        8,
+        7
+      ],
+      "frameRate": 4
+    },
+    "roll": {
+      "label": "Bauch zeigen · Hinlegen und Atmen",
+      "frames": [
+        0,
+        16,
+        9,
+        17,
+        10,
+        11,
+        12,
+        11,
+        12
+      ],
+      "frameRate": 5,
+      "loopFrom": 4
+    },
+    "purr": {
+      "label": "Schnurren / langsames Blinzeln",
+      "frames": [
+        0,
+        13,
+        14,
+        13
+      ],
+      "frameRate": 3
+    },
+    "rise": {
+      "label": "Aus Rückenlage aufrichten",
+      "frames": [
+        10,
+        17,
+        9,
+        15,
+        16,
+        0
+      ],
+      "frameRate": 5,
+      "holdLast": true
+    }
+  },
+  "additionalSources": [
+    {
+      "file": "sources/pixel-charm-transitions-source-v1.png",
+      "sourceScale": 0.23346303501945526,
+      "frames": [
+        16,
+        17
+      ]
+    }
+  ]
+}

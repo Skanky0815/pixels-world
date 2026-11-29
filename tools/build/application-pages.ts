@@ -14,6 +14,7 @@ export const publishedPages = {
 const developmentPages = Object.fromEntries(
   [
     'animation-compare',
+    'overhaul-pilot',
     'interactable-playground',
     'portrait-preview',
     'ball-play-preview',
