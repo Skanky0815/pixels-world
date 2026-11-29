@@ -1,14 +1,14 @@
+import { resolveRoom } from '../../game/play/content/resolve-room.ts';
+import { KITCHEN } from '../../game/play/content/rooms/kitchen.ts';
+import { discoverAlbum } from '../../game/play/content/album/index.ts';
+import { OBJECTS } from '../../game/play/content/objects/catalog.ts';
 /* eslint-disable max-lines-per-function -- Auflagen, Fall und eingefrorene Erfolgsziele werden als vollständige Datenverträge geprüft. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+
 import { PlantSupport } from '../../game/play/interactions/plant-support.ts';
 import { HERBS } from '../../game/play/content/objects/herbs.ts';
-import { OBJECTS } from '../../game/play/content/objects/catalog.ts';
-import { discoverAlbum } from '../../game/play/content/album/index.ts';
-import { KITCHEN } from '../../game/play/content/rooms/kitchen.ts';
-import { resolveRoom } from '../../game/play/content/resolve-room.ts';
+
 import { ACHIEVEMENTS } from '../../game/play/content/achievements.ts';
 import { AchievementProgress } from '../../game/play/album/achievements.ts';
 import { AlbumCollection } from '../../game/play/album/collection.ts';
@@ -58,58 +58,6 @@ test('Auflage und Boden sind getrennt; Erde passt auf schmale Träger und fällt
   assert.equal(new PlantSupport(130, floor, floor).release(floor), false);
 });
 
-test('Jede Kräutervariante hat echte Grafiken, eine erhöhte Auflage und zwei gültige Fundauslöser', () => {
-  for (const [variant, definition] of Object.entries(HERBS)) {
-    const room = resolveRoom(
-      {
-        ...KITCHEN,
-        objects: [
-          {
-            id: 'herb',
-            variant,
-            placement: { mode: 'surface', x: 660, surfaceId: 'kitchen-counter' },
-          },
-        ],
-      },
-      OBJECTS,
-    );
-    const plant = room.objects.find((entry) => entry.kind === 'plant')!;
-
-    assert.equal(plant.kind, 'plant');
-
-    if (plant.kind !== 'plant') throw new Error('Pflanze fehlt');
-    assert.equal(plant.config.floorY, 468);
-    assert.equal(plant.config.support?.y, 258);
-    assert.equal(
-      discoverAlbum(chaosEvent('herb', 'nibble', 1, 2), variant)?.entryId,
-      definition.album.id,
-    );
-    assert.equal(
-      discoverAlbum(chaosEvent('herb', 'tip', 2, 10), variant)?.entryId,
-      definition.album.id,
-    );
-    assert.equal(discoverAlbum(chaosEvent('herb', 'tip', 1, 10), variant), null);
-
-    for (const state of ['intact', 'bitten']) {
-      const image = PNG.sync.read(
-        readFileSync(
-          new URL(
-            `../../assets/objects/herbs/${definition.appearance}-${state}.png`,
-            import.meta.url,
-          ),
-        ),
-      );
-
-      assert.equal(image.width, 40);
-      assert.equal(image.height, 60);
-      assert.ok(image.data.some((value, index) => index % 4 === 3 && value === 0));
-      assert.ok(
-        image.data.every((value, index) => index % 4 !== 3 || value === 0 || value === 255),
-      );
-    }
-  }
-});
-
 test('Alter Pflanzen- und Gesamtkatalog bleibt eingefroren; neue Pflanzen sammeln sich nur nach erfolgreicher Versöhnung', () => {
   const oldPlants = ACHIEVEMENTS.find((entry) => entry.id === 'achievement.category-plants-v1')!;
   const oldMaster = ACHIEVEMENTS.find((entry) => entry.id === 'achievement.masterpiece-v2')!;
@@ -157,4 +105,38 @@ test('Alter Pflanzen- und Gesamtkatalog bleibt eingefroren; neue Pflanzen sammel
   restored.restore({ reconciliations: 0, ruined: [], unlocked: [oldPlants.id, oldMaster.id] });
   assert.ok(restored.snapshot().unlocked.includes(oldMaster.id));
   assert.ok(!restored.snapshot().unlocked.includes('achievement.masterpiece-v3'));
+});
+
+test('Jede Kräutervariante hat eine erhöhte Auflage und zwei gültige Fundauslöser', () => {
+  for (const [variant, definition] of Object.entries(HERBS)) {
+    const room = resolveRoom(
+      {
+        ...KITCHEN,
+        objects: [
+          {
+            id: 'herb',
+            variant,
+            placement: { mode: 'surface', x: 660, surfaceId: 'kitchen-counter' },
+          },
+        ],
+      },
+      OBJECTS,
+    );
+    const plant = room.objects.find((entry) => entry.kind === 'plant')!;
+
+    assert.equal(plant.kind, 'plant');
+
+    if (plant.kind !== 'plant') throw new Error('Pflanze fehlt');
+    assert.equal(plant.config.floorY, 468);
+    assert.equal(plant.config.support?.y, 258);
+    assert.equal(
+      discoverAlbum(chaosEvent('herb', 'nibble', 1, 2), variant)?.entryId,
+      definition.album.id,
+    );
+    assert.equal(
+      discoverAlbum(chaosEvent('herb', 'tip', 2, 10), variant)?.entryId,
+      definition.album.id,
+    );
+    assert.equal(discoverAlbum(chaosEvent('herb', 'tip', 1, 10), variant), null);
+  }
 });

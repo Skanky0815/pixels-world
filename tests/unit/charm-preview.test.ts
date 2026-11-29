@@ -1,7 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+
 import {
   CharmMotion,
   CHARM_ACTIONS,
@@ -142,32 +141,4 @@ test('Kopf und Bauch verwenden eigene Frames mit ruhender Bildausrichtung', () =
   assert.equal(belly.pose().frame, 6);
   belly.advance(660);
   assert.equal(belly.snapshot().phase, 'idle');
-});
-
-// eslint-disable-next-line max-lines-per-function -- Alle zwölf gelieferten Zeichnungen müssen vollständig, transparent gerahmt und am gemeinsamen Bodenanker lesbar bleiben.
-test('Charme-Atlas enthält zwölf vollständige 48er-Zellen ohne abgeschnittene Pfoten', () => {
-  const sheet = PNG.sync.read(
-    readFileSync(new URL('../../assets/pixel/charm-v1/charm-sheet-v1.png', import.meta.url)),
-  );
-
-  assert.deepEqual([sheet.width, sheet.height], [288, 96]);
-
-  for (let frame = 0; frame < 12; frame++) {
-    let pixels = 0;
-    let bottom = 0;
-
-    for (let offset = 0; offset < 48 * 48; offset++) {
-      const x = offset % 48,
-        y = Math.floor(offset / 48);
-      const index = ((Math.floor(frame / 6) * 48 + y) * sheet.width + (frame % 6) * 48 + x) * 4;
-
-      if (sheet.data[index + 3] <= 32) continue;
-      pixels++;
-      bottom = Math.max(bottom, y);
-      assert.ok(x >= 3 && x <= 44);
-    }
-
-    assert.ok(pixels >= 150);
-    assert.equal(bottom, 46);
-  }
 });

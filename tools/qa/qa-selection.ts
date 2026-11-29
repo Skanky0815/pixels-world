@@ -1,44 +1,15 @@
-import { browserJobs, specArea, type QaScope } from './qa-profiles.ts';
+import { browserJobs, type QaScope } from './qa-profiles.ts';
 
 const documentation = /^(?:docs\/|.*\.md$)|^(?:LICENSE|LICENSE\..*|\.gitignore)$/;
 const sourceArt = /(?:^|\/)reference-[^/]+\/|-(?:source|preview)[^/]*\.png$|^assets\/banner\./;
 
-const pathAreas: [RegExp, QaScope][] = [
-  [/^game\/landingpage\//, 'landing'],
-  [/^game\/play\//, 'play'],
-  [/^game\/shared\/(?:pwa\/|settings\/storage)/, 'all'],
-  [/^game\/shared\//, 'both'],
-  [/^(?:assets\/(?:landing|community)\/|public\/downloads\/)/, 'landing'],
-  [/^assets\/(?:pixel|team)\//, 'both'],
-  [/^assets\/(?:objects|environment|audio|ui|sara|dialogue-portraits)\//, 'play'],
-];
-
 export function classifyPath(path: string): QaScope {
-  if (path.startsWith('tests/')) return testArea(path);
+  if (path.startsWith('tests/')) return 'all';
 
   if (documentation.test(path) || (path.startsWith('assets/') && sourceArt.test(path)))
     return 'none';
 
-  return pathAreas.find(([pattern]) => pattern.test(path))?.[1] ?? 'all';
-}
-
-function testArea(path: string): QaScope {
-  const name = path.startsWith('tests/e2e/') ? path.slice('tests/e2e/'.length) : undefined;
-
-  const area = name ? specArea(name) : 'all';
-
-  // Changed game/integration specs must run beyond their optional tagged subset.
-  return area === 'landing' ? 'landing' : 'all';
-}
-
-function combinedScope(paths: string[]): QaScope {
-  const areas = new Set(paths.map(classifyPath).filter((area) => area !== 'none'));
-
-  if (areas.has('all')) return 'all';
-
-  if (areas.has('both') || areas.size > 1) return 'both';
-
-  return areas.values().next().value ?? 'none';
+  return 'all';
 }
 
 export interface SelectionInput {
@@ -48,29 +19,18 @@ export interface SelectionInput {
   paths?: string[];
 }
 
-/** Undefined paths mean incomplete/failed detection, so use the full suite. */
-export function selectQa({ event, fullRound, requested, paths }: SelectionInput) {
-  if (fullRound || event === 'workflow_call') return plan('all', true, 'release');
+/** Incomplete diff detection cannot silently reduce the retained coverage. */
+export function selectQa({ event, fullRound, requested = 'all', paths }: SelectionInput) {
+  if (fullRound || event === 'workflow_call') return plan('all', true);
 
-  if (event === 'workflow_dispatch') return plan(manualScope(requested), true, event);
-  const area = paths?.length ? combinedScope(paths) : 'all';
+  if (event === 'workflow_dispatch') return manualPlan(requested);
+  const quality = requiresQuality(paths);
 
-  if (event === 'push') return plan('none', area !== 'none', event);
-
-  if (event === 'pull_request') return plan(area, area !== 'none', event);
-
-  return plan('all', true, event);
+  return plan(event === 'push' || !quality ? 'none' : 'all', quality);
 }
 
-function manualScope(requested = 'all'): QaScope {
-  if (['all', 'smoke', 'landing', 'play', 'both', 'integration'].includes(requested))
-    return requested as QaScope;
-
-  throw new Error(`Ungültiger manueller QA-Umfang: ${requested}`);
-}
-
-function plan(scope: QaScope, quality: boolean, event: string) {
-  const jobs = browserJobs(scope, event);
+function plan(scope: QaScope, quality: boolean) {
+  const jobs = browserJobs(scope);
 
   return {
     scope,
@@ -78,4 +38,15 @@ function plan(scope: QaScope, quality: boolean, event: string) {
     jobs,
     reports: jobs.map((job) => `qa-test-reports-browser-${job.report}/playwright.xml`),
   };
+}
+
+function manualPlan(requested: string) {
+  if (!['all', 'testroom', 'round'].includes(requested))
+    throw new Error(`Ungültiger manueller QA-Umfang: ${requested}`);
+
+  return plan(requested as QaScope, true);
+}
+
+function requiresQuality(paths?: string[]) {
+  return !paths?.length || paths.some((path) => classifyPath(path) !== 'none');
 }

@@ -15,143 +15,55 @@ const workflow = parse(
   readFileSync(new URL('../../.github/workflows/qa.yml', import.meta.url), 'utf8'),
 );
 assert.deepEqual(workflow.on.push, { branches: ['main'] });
-assert.equal(workflow.on.pull_request, null);
-assert.deepEqual(workflow.jobs.e2e.needs, ['select', 'quality', 'e2e-shard']);
+assert.deepEqual(workflow.on.workflow_dispatch.inputs.scope.options, ['all', 'testroom', 'round']);
 assert.equal(workflow.jobs.e2e.if, '${{ always() }}');
+assert.deepEqual(workflow.jobs.e2e.needs, ['select', 'quality', 'e2e-shard']);
 assert.equal(workflow.jobs.select.steps[0].with['fetch-depth'], 2);
-assert.equal(
-  workflow.jobs['e2e-shard'].strategy.matrix.job,
-  '${{ fromJSON(needs.select.outputs.jobs) }}',
-);
-const selectStep = workflow.jobs.select.steps.find((step) => step.id === 'selection');
-assert.equal(
-  selectStep.env.QA_BASE_SHA,
-  '${{ github.event.pull_request.base.sha || github.event.before }}',
-);
-assert.equal(selectStep.env.QA_HEAD_SHA, '${{ github.sha }}');
-assert.equal(selectStep.env.QA_FULL_ROUND, '${{ inputs.full_round || false }}');
-assert.match(selectStep.run, /node --experimental-strip-types tools\/qa\/select-qa.mjs/);
-assert.equal(
-  workflow.jobs['e2e-shard'].steps
-    .find((step) => step.name === 'Browser-Szenarien')
-    .run.includes('--grep @smoke'),
-  false,
-);
-
-for (const [path, expected] of [
-  ['game/landingpage/index.html', 'landing'],
-  ['game/landingpage/legal.css', 'landing'],
-  ['game/play/content/rooms/kitchen.ts', 'play'],
-  ['game/play/ui/AlbumView.ts', 'play'],
-  ['game/shared/base.css', 'both'],
-  ['game/shared/i18n/de.ts', 'both'],
-  ['game/shared/settings/storage.ts', 'all'],
-  ['game/shared/pwa/updates.ts', 'all'],
-  ['game/dev/game-debug.ts', 'all'],
-  ['vite.config.ts', 'all'],
-  ['package-lock.json', 'all'],
-  ['tools/build/application-pages.ts', 'all'],
-  ['.github/workflows/qa.yml', 'all'],
-  ['tests/e2e/landingpage/landing.spec.ts', 'landing'],
-  ['tests/e2e/landingpage/help.spec.ts', 'landing'],
-  ['tests/e2e/play/movement.spec.ts', 'all'],
-  ['tests/e2e/new-feature.spec.ts', 'all'],
-  ['tests/e2e/integration/pwa-update.spec.ts', 'all'],
-  ['tests/e2e/support/support.ts', 'all'],
-  ['tests/e2e/support/fixtures/test.html', 'all'],
-  ['tests/unit/input-state.test.ts', 'all'],
-  ['tests/ci/fixture.md', 'all'],
-  ['assets/landing/living-room.png', 'landing'],
-  ['public/downloads/emojis.zip', 'landing'],
-  ['assets/team/sara-portrait.png', 'both'],
-  ['assets/pixel/pixel-sheet.png', 'both'],
-  ['assets/objects/fridge/open.png', 'play'],
-  ['assets/audio/books-0.wav', 'play'],
-  ['assets/pixel/reference-v4/pixel.png', 'none'],
-  ['assets/pixel/pixel-source-v1.png', 'none'],
-  ['assets/objects/vase/vase-preview.png', 'none'],
-  ['assets/banner.png', 'none'],
-  ['docs/qa.md', 'none'],
-  ['AGENTS.md', 'none'],
-  ['game/play/content/README.md', 'none'],
-  ['src/main.ts', 'all'],
-  ['unknown/runtime.png', 'all'],
+for (const path of [
+  'game/play/main.ts',
+  'game/dev/game-debug.ts',
+  'game/landingpage/index.html',
+  'package.json',
+  'tests/e2e/testroom/controls.spec.ts',
+  'tests/unit/input-state.test.ts',
 ])
-  assert.equal(classifyPath(path), expected, path);
-
-for (const [paths, scope, quality] of [
-  [['README.md'], 'none', false],
-  [['game/landingpage/index.html'], 'landing', true],
-  [['game/play/main.ts'], 'play', true],
-  [['game/shared/ui/button.css'], 'both', true],
-  [['game/landingpage/index.html', 'game/play/main.ts'], 'both', true],
-  [['README.md', 'game/play/main.ts'], 'play', true],
-  [['package.json', 'game/play/main.ts'], 'all', true],
-  [undefined, 'all', true],
-  [[], 'all', true],
-]) {
-  const plan = selectQa({ event: 'pull_request', paths });
-  assert.equal(plan.scope, scope);
-  assert.equal(plan.quality, quality);
-  assert.deepEqual(plan.jobs, browserJobs(scope, 'pull_request'));
-  assert.equal(new Set(plan.reports).size, plan.jobs.length);
-  assert.equal(selectQa({ event: 'push', paths }).scope, 'none');
-  assert.equal(selectQa({ event: 'push', paths }).quality, quality);
+  assert.equal(classifyPath(path), 'all');
+for (const path of ['README.md', 'docs/qa.md', 'assets/pixel/reference-v4/pixel.png'])
+  assert.equal(classifyPath(path), 'none');
+for (const event of ['pull_request', 'workflow_dispatch', 'workflow_call', 'workflow_run']) {
+  const plan = selectQa({ event, paths: ['game/play/main.ts'] });
+  assert.equal(plan.scope, 'all');
+  assert.deepEqual(
+    plan.jobs.map((job) => job.scope),
+    ['testroom', 'testroom', 'testroom', 'round'],
+  );
+  assert.equal(plan.jobs.filter((job) => job.area === 'round').length, 1);
 }
-for (const event of [
-  'push',
-  'pull_request',
-  'workflow_dispatch',
-  'workflow_run',
-  'workflow_call',
-]) {
-  for (const requested of ['all', 'smoke', 'landing', 'play', 'both', 'integration']) {
-    const released = selectQa({ event, requested, fullRound: true, paths: ['README.md'] });
-    assert.equal(released.scope, 'all');
-    assert.equal(released.quality, true);
-    assert.equal(released.jobs.length, 8);
-    assert.ok(released.jobs.every((job) => job.scope === 'all' && job.total === 8));
-  }
-}
-for (const requested of ['all', 'smoke', 'landing', 'play', 'both', 'integration'])
+for (const requested of ['all', 'testroom', 'round']) {
   assert.equal(selectQa({ event: 'workflow_dispatch', requested }).scope, requested);
-assert.throws(() => selectQa({ event: 'workflow_dispatch', requested: 'invalid' }));
-assert.equal(selectQa({ event: 'workflow_run' }).scope, 'all');
+  assert.equal(selectQa({ event: 'workflow_call', requested, fullRound: true }).scope, 'all');
+}
+assert.throws(() => selectQa({ event: 'workflow_dispatch', requested: 'smoke' }));
 assert.equal(selectionFromEnvironment({ QA_EVENT: 'pull_request' }).scope, 'all');
-
-// PR groups are explicit; reusable release QA retains its complete eight shards.
-assert.deepEqual(
-  browserJobs('landing', 'pull_request').map((job) => job.area),
-  ['landing', 'integration'],
-);
-assert.deepEqual(
-  browserJobs('play', 'pull_request').map((job) => job.area),
-  ['play', 'integration'],
-);
-assert.deepEqual(
-  browserJobs('both', 'pull_request').map((job) => job.area),
-  ['landing', 'play', 'integration'],
-);
-assert.equal(browserJobs('all', 'pull_request').length, 10);
-assert.deepEqual(
-  browserJobs('all', 'workflow_run').map((job) => job.shard),
-  [1, 2, 3, 4, 5, 6, 7, 8],
-);
-assert.deepEqual(browserJobs('none', 'push'), []);
+assert.deepEqual(selectQa({ event: 'pull_request', paths: ['README.md'] }).jobs, []);
+assert.equal(selectQa({ event: 'pull_request', paths: ['README.md'] }).quality, false);
+assert.equal(selectQa({ event: 'push', paths: ['game/play/main.ts'] }).scope, 'none');
+assert.equal(selectQa({ event: 'push', paths: ['game/play/main.ts'] }).quality, true);
+assert.equal(selectQa({ event: 'pull_request', paths: [] }).scope, 'all');
+assert.deepEqual(browserJobs('none'), []);
 const scripts = JSON.parse(
   readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
 ).scripts;
 assert.match(scripts['check:pr'], /E2E_SCOPE=all npm run test:e2e/);
-assert.match(scripts['test:e2e:full'], /E2E_SCOPE=all/);
-
-// Execute the real final shell gate, including failure of the selection job and docs-only skips.
+assert.match(scripts['test:e2e:full'], /E2E_SCOPE=all E2E_FULL_ROUND=1/);
+assert.equal(scripts['test:e2e:landing'], undefined);
 const gate = workflow.jobs.e2e.steps.find(
   (step) => step.name === 'Qualität und geplanter Browserumfang müssen erfolgreich sein',
 ).run;
-for (const scope of ['none', 'landing', 'play', 'both', 'smoke', 'integration', 'all', 'invalid']) {
-  for (const required of ['true', 'false']) {
-    for (const selection of ['success', 'failure', 'skipped']) {
-      for (const quality of ['success', 'failure', 'cancelled', 'skipped']) {
+for (const scope of ['none', 'testroom', 'round', 'all', 'invalid'])
+  for (const required of ['true', 'false'])
+    for (const selection of ['success', 'failure', 'skipped'])
+      for (const quality of ['success', 'failure', 'cancelled', 'skipped'])
         for (const browser of ['success', 'failure', 'cancelled', 'skipped']) {
           const result = spawnSync('bash', ['-e', '-c', gate], {
             env: {
@@ -163,11 +75,8 @@ for (const scope of ['none', 'landing', 'play', 'both', 'smoke', 'integration', 
               SHARD_RESULT: browser,
             },
           });
-          const valid = ['none', 'landing', 'play', 'both', 'smoke', 'integration', 'all'].includes(
-            scope,
-          );
           const expected =
-            valid &&
+            scope !== 'invalid' &&
             selection === 'success' &&
             (required === 'true'
               ? quality === 'success'
@@ -179,10 +88,6 @@ for (const scope of ['none', 'landing', 'play', 'both', 'smoke', 'integration', 
             `${scope}/${required}/${selection}/${quality}/${browser}`,
           );
         }
-      }
-    }
-  }
-}
 
 // Real trees, not a fake Git API: over 3000 paths plus a cross-area rename and deletion.
 const root = mkdtempSync(join(tmpdir(), 'pixels-qa-diff-'));
@@ -209,7 +114,7 @@ try {
   assert.ok(paths.includes('game/play/old.ts'));
   assert.ok(paths.includes('game/play/deleted.ts'));
   assert.ok(paths.includes('game/landingpage/moved.ts'));
-  assert.equal(selectQa({ event: 'pull_request', paths }).scope, 'both');
+  assert.equal(selectQa({ event: 'pull_request', paths }).scope, 'all');
   assert.throws(() => changedPaths('--invalid', base, root));
 
   const head = git('rev-parse', 'HEAD');
@@ -247,11 +152,11 @@ try {
     );
   };
   const selected = runSelection({});
-  assert.equal(selected.scope, 'both');
+  assert.equal(selected.scope, 'all');
   assert.equal(selected.quality, 'true');
   assert.deepEqual(
     JSON.parse(selected.jobs).map((job) => job.area),
-    ['landing', 'play', 'integration'],
+    ['testroom', 'testroom', 'testroom', 'round'],
   );
   writeFileSync(join(root, 'README.md'), 'Documentation only');
   git('add', 'README.md');
@@ -264,11 +169,15 @@ try {
   const released = runSelection({
     QA_EVENT: 'workflow_run',
     QA_FULL_ROUND: 'true',
-    QA_REQUESTED_SCOPE: 'landing',
+    QA_REQUESTED_SCOPE: 'round',
   });
   assert.equal(released.scope, 'all');
-  assert.equal(JSON.parse(released.jobs).length, 8);
-  assert.ok(JSON.parse(released.jobs).every((job) => job.area === 'all' && job.scope === 'all'));
+  assert.equal(JSON.parse(released.jobs).length, 4);
+  assert.ok(
+    JSON.parse(released.jobs).every(
+      (job) => ['testroom', 'round'].includes(job.area) && job.scope === job.area,
+    ),
+  );
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

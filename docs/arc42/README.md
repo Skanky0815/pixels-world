@@ -611,10 +611,12 @@ ein lesender Observer mit eingefrorenen Kopien, ohne Engine-Objekte oder Mutator
 seine Abwesenheit in Produktion wird geprüft. DEV-Diagnose und F2-Szenarien bleiben
 von diesem Observer getrennt.
 
-Reine Album-Layoutfälle dürfen bestätigte Einträge vor dem Start über den regulären
-Browser-Speicher vorbereiten. Freischaltung/Verwerfen nach echten Runden bleiben
-separate Prüfungen. Pause und Fortsetzen sind an einer aktiven Runde zu prüfen,
-damit ein bereits beendeter Timer keine fehlende Pause verdeckt.
+Der automatisierte Browserumfang besteht nach #434 aus Steuerung und Objekten
+im Testzimmer sowie genau einem vollständigen Rundenablauf bis zum Ergebnis.
+Zusätzliche Raum-, Variantenabschluss-, Landingpage-, PWA- und Animationsvorschau-
+Matrizen sind bewusst entfallen. Der [QA-Vertrag](../qa/browser-tests.md) benennt
+die verbleibende Abdeckung und manuelle Lücken. Das ist keine Zusage gleicher
+Prüfdeckung bei kleinerer Fallzahl. Unit-, Build-, Import- und Release-Gates bleiben.
 
 Die pausierte Playwright-Uhr wird schrittweise über `clock.runFor` weitergeführt;
 Runnerlatenz verlängert keine gehaltene Eingabe. Gröbere RAF-Schritte sind nur in
@@ -625,22 +627,12 @@ Voll- und Kurzprofil verwenden dieselben Regeln/Assertions, aber unterschiedlich
 Rundenzeiten ausschließlich im E2E-Build. Wiederholungen sind bewusst, automatische
 Retries bleiben ausgeschaltet. Mehrfingerfreigaben werden an der Browsergrenze geprüft.
 
-Feste Charakter-Bildausschnitte verwenden beobachtete Posen sowie definierte
-Seeds, Viewports und DPR. Sie folgen Weltgrenzen statt einer möglicherweise falsch
-positionierten Figur. Bildvergleiche ergänzen Zustands-/Eingabe-/Layoutprüfungen.
-Ausdrückliche Gegenproben dürfen ausschließlich Canvas-Zeichenaufrufe im Testbrowser
-verändern, müssen die Einspritzung nachweisen und am Bildvergleich scheitern. Das
-ist keine Erlaubnis für Spielzustandssetter oder Produktionsinstrumentierung.
-Referenzpflege und Gegenproben bedienen: [CONTRIBUTING](../../CONTRIBUTING.md#bildreferenzen-und-gegenproben).
-
-Vollständige Runden decken Erfolg, Scheitern, friedlichen Abschluss und Touch ab;
-reine UI-Fälle benötigen keinen erneut erspielten Abschluss. Bei einer Testreduktion
-muss jede einzigartige Assertion einer verbleibenden Modell-/Browserprüfung
-zugeordnet sein. Die geplanten CI-Gruppen sollen alle nötigen Fälle ohne doppelte
-Ausführung abdecken; eine kleinere Fallzahl allein belegt keine gleiche Prüfdeckung.
-Matrix, Zuordnung und konservative Ausweichregeln stehen in
-[qa.yml](../../.github/workflows/qa.yml), [qa-selection.ts](../../tools/qa/qa-selection.ts)
-und [qa-profiles.ts](../../tools/qa/qa-profiles.ts).
+Feste automatische Charakter-Bildreferenzen und ihre Gegenproben sind entfernt.
+Die vollständige manuelle Grafik- und Hardwareabnahme bleibt in #409 offen.
+Lokale Prüfung und CI sammeln dieselben Testzimmerfälle und denselben einzelnen
+Spieldurchlauf ohne doppelte Ausführung; Produktionszeiten ändern nur das Timing
+dieses Ablaufs. Auswahl und Verteilung stehen in [qa.yml](../../.github/workflows/qa.yml),
+[qa-selection.ts](../../tools/qa/qa-selection.ts) und [qa-profiles.ts](../../tools/qa/qa-profiles.ts).
 
 Automatisierte Audiofälle verwenden Chromiums virtuellen Ausgabestream über
 `--disable-audio-output`; native WebAudio-Quellen, Uhr und Pegel bleiben aktiv.

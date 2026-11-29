@@ -10,7 +10,7 @@ printf '%s\n' "$*" >> "$FIXTURE/calls"
 case "$*" in
   'api repos/example/game/pulls/20')
     if [ -f "$FIXTURE/dispatched" ]; then cat "$FIXTURE/current-pr.json"; else cat "$FIXTURE/pr.json"; fi ;;
-  'api --method POST -H X-GitHub-Api-Version: 2026-03-10 repos/example/game/actions/workflows/qa.yml/dispatches -f ref=release-please--branches--main -f inputs[scope]=smoke')
+  'api --method POST -H X-GitHub-Api-Version: 2026-03-10 repos/example/game/actions/workflows/qa.yml/dispatches -f ref=release-please--branches--main -f inputs[scope]=all')
     touch "$FIXTURE/dispatched"
     test ! -f "$FIXTURE/api-error"
     cat "$FIXTURE/dispatch.json" ;;

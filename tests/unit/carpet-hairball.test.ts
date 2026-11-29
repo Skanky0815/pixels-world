@@ -1,16 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+
 import {
   CarpetHairball,
   CARPET_RULES,
   carpetEligible,
 } from '../../game/play/interactions/carpet-hairball.ts';
 import type { InteractionContext } from '../../game/play/interactions/contracts.ts';
-import { discoverAlbum } from '../../game/play/content/album/index.ts';
-import { CARPET_ALBUM } from '../../game/play/content/album/carpet.ts';
-import { chaosEvent } from '../../game/play/domain/chaos-event.ts';
+
 import { pixelAnimation } from '../../game/play/actors/pixel-animations.ts';
 
 // eslint-disable-next-line max-lines-per-function -- Wartezeit, Würgephase, einmaliger Schaden und Reset bilden den gesamten Ablauf.
@@ -118,33 +115,6 @@ test('Außerhalb des Teppichs, auf dem Sofa, beim Laufen oder Springen wird nich
     carpetEligible({ ...base, input: { ...base.input, active: true } }, area, 468),
     false,
   );
-});
-
-// eslint-disable-next-line max-lines-per-function -- Der Albumvertrag reagiert ausschließlich auf den tatsächlichen Haarballen und bleibt über Runden stabil.
-test('Albumdaten haben DE/EN, ein echtes PNG und stabile Fund-IDs ohne zweiten Speicher', () => {
-  const entry = CARPET_ALBUM['living-room-rug'];
-
-  for (const language of ['de', 'en'] as const)
-    assert.ok(entry.fluff[language] && entry.sara[language]);
-  const event = chaosEvent('rug', 'hairball', 1, CARPET_RULES.points);
-
-  assert.equal(discoverAlbum(event, 'living-room-rug')?.entryId, entry.id);
-  assert.equal(
-    discoverAlbum(chaosEvent('other-rug', 'hairball', 1, 15), 'living-room-rug')?.entryId,
-    entry.id,
-  );
-  assert.equal(discoverAlbum(chaosEvent('rug', 'nibble', 1, 2), 'living-room-rug'), null);
-  assert.equal(discoverAlbum(event, 'pixel-portrait'), null);
-  assert.equal(discoverAlbum(event, 'unknown'), null);
-  const png = PNG.sync.read(
-    readFileSync(new URL('../../assets/objects/carpet/hairball.png', import.meta.url)),
-  );
-
-  assert.deepEqual([png.width, png.height], [32, 16]);
-  const alpha = [...png.data].filter((_, i) => i % 4 === 3);
-
-  assert.equal(alpha[0], 0);
-  assert.ok(alpha.some((a) => a >= 250));
 });
 
 // eslint-disable-next-line max-lines-per-function -- Die neue Pose hat einen eigenen Ablauf und bleibt der Bewegungspriorität untergeordnet.

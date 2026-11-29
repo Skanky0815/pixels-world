@@ -1,9 +1,8 @@
 /* eslint-disable max-lines-per-function -- Neue Varianten, eingefrorene Erfolgsfassungen und Rundengrenzen werden als vollständige Datenverträge geprüft. */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+
 import { test } from 'node:test';
-import { PNG } from 'pngjs';
-import { DISH_PROFILES } from '../../game/play/assets/dish-appearance.ts';
+
 import { ACHIEVEMENTS, DESTRUCTION_TARGETS } from '../../game/play/content/achievements.ts';
 import { DESTRUCTION_VARIANTS } from '../../game/play/content/achievement-categories.ts';
 import { AchievementProgress } from '../../game/play/album/achievements.ts';
@@ -24,21 +23,6 @@ const result: RoundResult = {
   required: 1,
   peaceful: false,
 };
-
-test('Geschirrgrafiken passen zu ihren tatsächlichen Körpermaßen und haben binäres Alpha', () => {
-  for (const [name, profile] of Object.entries(DISH_PROFILES)) {
-    const png = PNG.sync.read(
-      readFileSync(new URL(`../../assets/objects/dishes/${name}.png`, import.meta.url)),
-    );
-
-    assert.equal(png.width, profile.width);
-    assert.equal(png.height, profile.height);
-    assert.ok(png.data.some((value, i) => i % 4 === 3 && value === 0));
-    assert.ok(png.data.every((value, i) => i % 4 !== 3 || value === 0 || value === 255));
-
-    assertClusters(png);
-  }
-});
 
 test('Neue Objektarten ersetzen keine fehlenden v1-Ziele und widerrufen keine alten Freischaltungen', () => {
   const progress = new AchievementProgress();
@@ -106,16 +90,3 @@ test('Neue Raumfassung sammelt Wohnzimmer und Küche getrennt nach Schwierigkeit
   assert.ok(progress.snapshot().unlocked.includes('achievement.rooms-easy-v2'));
   assert.ok(!progress.snapshot().unlocked.includes('achievement.rooms-normal-v2'));
 });
-
-function assertClusters(png: PNG) {
-  for (let y = 0; y < png.height; y += 2)
-    for (let x = 0; x < png.width; x += 2) {
-      const offset = (y * png.width + x) * 4;
-
-      for (const delta of [4, png.width * 4, png.width * 4 + 4])
-        assert.deepEqual(
-          png.data.subarray(offset + delta, offset + delta + 4),
-          png.data.subarray(offset, offset + 4),
-        );
-    }
-}

@@ -1,18 +1,16 @@
-# Pixels Futternapf
+# food-bowl · Quellen und aktuelle Grafiken
 
-Transparenter Keramiknapf im warmen Bordeaux-/Creme-Stil der Küche aus [#230](https://github.com/Skanky0815/pixels-world/issues/230).
-`food-bowl.png` ist 36×16 Pixel groß und liegt mittig mit seiner Unterkante auf der
-validierten Zielauflage. Er ist ein geschütztes Hauptziel, kein verschiebbarer oder
-zerstörbarer Chaosgegenstand. Dieselbe Grafik dient als Album-Bild.
+Die aktuellen Spiel- und Albumgrafiken stammen aus der [gemeinsamen Weltproduktion](../../environment/overhaul-v1/README.md).
+Export: `node tools/assets/prepare-world-overhaul.mjs --complete`.
+Maße, Zustände, Quellenrechtecke und Prüfsummen stehen im dortigen Katalog und Exportmanifest.
 
-Erzeugt mit dem integrierten Bildwerkzeug. Unveränderte Quelle unter
-`sources/food-bowl-source-v1.png`; vollständiger [Prompt](generation-prompt.md).
-`node tools/assets/prepare-food-bowl.mjs` schneidet auf Alpha-Grenzen ab 192 zu, sampelt per
-Nearest-Neighbour auf 18×8 logische Pixel und schreibt unveränderte RGB-Werte als
-2×2-Cluster mit binärem Alpha. Kein Hintergrund wird nachträglich entfernt.
+Zugeordnete Schlüssel: `food-bowl`.
 
-Pixels Fressanimation verwendet die vorhandenen Pixel-Bilder 13 (Absenken), 23/24
-(Knabbern) und 2 (Aufrichten), ergänzt um kurze Ausrichtung mit den Gehbildern.
-Alle Posen behalten den Fußanker auf derselben Arbeitsplatte; Physik und Wertung
-stehen während des sichtbaren Fressmoments still. Bei reduzierter Bewegung bleibt
-die Knabberpose ruhig. Der Napf gehört mit der öffentlich auswählbaren Küche zum Album; die separate DEV-Vorschau bleibt ein Testraum.
+Die früheren kleinen Laufzeitexports und ihre abgelösten Exportskripte sind in #432
+entfernt. Hier verbleibende Originale, Prompts und ausgewählte Geometriereferenzen
+dokumentieren die Herkunft; sie werden nicht zusätzlich als alte Spielgrafik geladen.
+
+Unveränderte Originale liegen unter `sources/`.
+Vollständige Prompts: [generation-prompt.md](generation-prompt.md).
+
+Bestandsentscheidung und vollständiges Bildinventar: [Bildbereinigung](../../../docs/qa/image-cleanup.md).

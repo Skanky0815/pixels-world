@@ -2108,45 +2108,6 @@
         }
       ]
     },
-    "cloth-warning": {
-      "base": "kitchen-preview",
-      "id": "cloth-warning",
-      "width": 960,
-      "spawn": {
-        "x": 530,
-        "surfaceId": "floor"
-      },
-      "supports": "supports-2",
-      "objects": [
-        {
-          "id": "cloth",
-          "variant": "warm-tablecloth",
-          "placement": {
-            "mode": "surface",
-            "x": 450,
-            "surfaceId": "kitchen-table"
-          }
-        },
-        {
-          "id": "first-cup",
-          "variant": "cream-cup",
-          "placement": {
-            "mode": "surface",
-            "x": 544,
-            "surfaceId": "kitchen-table"
-          }
-        },
-        {
-          "id": "second-plate",
-          "variant": "cream-plate",
-          "placement": {
-            "mode": "surface",
-            "x": 356,
-            "surfaceId": "kitchen-table"
-          }
-        }
-      ]
-    },
     "cloth-incoming": {
       "base": "kitchen-preview",
       "id": "cloth-incoming",
@@ -2272,26 +2233,6 @@
             "mode": "surface",
             "x": 1120,
             "surfaceId": "kitchen-fridge"
-          }
-        }
-      ]
-    },
-    "curtain-under-shelf": {
-      "base": "living-room",
-      "id": "curtain-under-shelf",
-      "supports": "supports-1",
-      "spawn": {
-        "x": 846,
-        "surfaceId": "floor"
-      },
-      "objects": [
-        {
-          "id": "curtain",
-          "variant": "warm-curtain",
-          "placement": {
-            "mode": "area",
-            "x": 800,
-            "y": 112
           }
         }
       ]

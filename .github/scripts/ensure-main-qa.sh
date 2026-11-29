@@ -33,7 +33,7 @@ for ((attempt = 0; attempt < 240 && SECONDS < deadline; attempt++)); do
       # Recheck immediately before dispatch: never intentionally test another main.
       check_main
       note 'Für diesen Main-Commit fehlt QA. Kurze QA wird automatisch gestartet.'
-      gh workflow run qa.yml --repo "$GITHUB_REPOSITORY" --ref main -f scope=smoke
+      gh workflow run qa.yml --repo "$GITHUB_REPOSITORY" --ref main -f scope=all
       dispatched=true
     fi
   else

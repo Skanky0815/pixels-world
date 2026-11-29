@@ -13,8 +13,6 @@ import {
 import { ACHIEVEMENTS } from '../../game/play/content/achievements.ts';
 import { discoverAlbum, discoverGoalAlbum } from '../../game/play/content/album/index.ts';
 import { chaosEvent } from '../../game/play/domain/chaos-event.ts';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
 
 test('Rechter Einstieg und freie Route über Stuhl/Tisch zur geschützten Fensterbank', () => {
   const room = resolveRoom(STUDY, OBJECTS);
@@ -86,26 +84,6 @@ test('Neue Funde verlangen echte Schäden und widerrufen keine veröffentlichte 
     ),
   );
   assert.ok(ACHIEVEMENTS.some((a) => a.id === 'achievement.masterpiece-v9'));
-});
-
-test('Finale Gegenstände besitzen feste transparente PNG-Zellen für alle Zustände', () => {
-  for (const [name, width, height] of [
-    ['paper-stacked', 48, 36],
-    ['paper-fallen', 96, 24],
-    ['pen-cup', 28, 42],
-    ['pen-cup-spilled', 88, 26],
-    ['poster-space', 108, 112],
-    ['poster-arcade', 108, 112],
-  ] as const) {
-    const png = PNG.sync.read(
-      readFileSync(new URL(`../../assets/objects/study/study-${name}.png`, import.meta.url)),
-    );
-
-    assert.equal(png.width, width);
-    assert.equal(png.height, height);
-    assert.ok(png.data.some((v, i) => i % 4 === 3 && v === 0));
-    assert.ok(png.data.every((v, i) => i % 4 !== 3 || v === 0 || v === 255));
-  }
 });
 
 test('Regal-Slots erlauben echte Grünlilien und halten Ziel und Sprungroute frei', () => {

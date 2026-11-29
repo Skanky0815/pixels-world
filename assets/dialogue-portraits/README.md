@@ -20,6 +20,7 @@ Pixel begleitet die Charme-Eingaben, Sara antwortet auf Feedback und im Ergebnis
 Erfolgreiche Versöhnung zeigt ihre freundliche Ansicht. Der URL-Katalog bleibt
 `game/play/assets/dialogue-portraits.ts`.
 
-Die früheren groben v1-Entwürfe und `draft-v1.json` bleiben als historische
+Die früheren groben v1-Laufzeitexports sind entfernt. Ihre unveränderten
+Originalentwürfe unter `sources/` und `draft-v1.json` bleiben als historische
 Quellen-/Promptdokumentation erhalten; sie werden nicht als aktuelle Laufzeitbilder
 verwendet. Die neuen Originale und vollständigen Prompts liegen beim UI-Master.
