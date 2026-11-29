@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1-beta.2](https://github.com/Skanky0815/pixels-world/compare/v0.9.1-beta.1...v0.9.1-beta.2) (2026-11-29)
+
+
+### Bug Fixes
+
+* **web:** refresh banner and navigation and preserve canvas lighting ([91a4cd4](https://github.com/Skanky0815/pixels-world/commit/91a4cd4c76e4a7fd0d5175addce67a1bf576d930)), closes [#438](https://github.com/Skanky0815/pixels-world/issues/438)
+
 ## [0.9.1-beta.1](https://github.com/Skanky0815/pixels-world/compare/v0.9.0...v0.9.1-beta.1) (2026-11-29)
 
 
