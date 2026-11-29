@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
+import { URL } from 'node:url';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { PNG } from 'pngjs';
+import { WORLD_ART } from '../../game/play/assets/world-art-data.ts';
 
 const directory = 'assets/environment/overhaul-v1/';
 const metadata = JSON.parse(fs.readFileSync(directory + 'metadata-v1.json', 'utf8'));
@@ -61,4 +64,20 @@ test('Dichte Raumexports bleiben vollständig, binär transparent, budgetiert un
   const decoded = [...files.values()].reduce((sum, { png }) => sum + png.width * png.height * 4, 0);
   assert.ok(encoded <= 10 * 1024 * 1024, `Raum-PNG-Budget: ${encoded}`);
   assert.ok(decoded <= 32 * 1024 * 1024, `Raum-RGBA-Budget: ${decoded}`);
+});
+
+test('Weltbildregister ist ohne Bundler importierbar und verweist auf dieselben echten Export-PNGs', () => {
+  assert.deepEqual(Object.keys(WORLD_ART).sort(), metadata.assets.map((asset) => asset.key).sort());
+  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+
+  for (const asset of metadata.assets) {
+    const entry = WORLD_ART[asset.key];
+    const expected = new URL(`../../${directory}${asset.file}`, import.meta.url);
+
+    assert.equal(entry.url, expected.href, asset.key);
+    assert.equal(entry.logicalWidth, asset.logicalWidth, asset.key);
+    assert.equal(entry.logicalHeight, asset.logicalHeight, asset.key);
+    assert.equal(entry.density, asset.density, asset.key);
+    assert.deepEqual(fs.readFileSync(new URL(entry.url)).subarray(0, 8), signature, asset.key);
+  }
 });

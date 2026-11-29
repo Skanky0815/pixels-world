@@ -97,8 +97,10 @@ an die unveränderten Spielauflagen abgebildet.
 
 `metadata-v1.json` hält pro Texturschlüssel Dateipfad, logisches Intrinsikmaß,
 Quelldichte, tatsächliche PNG-Maße, gewählte Quelldatei, Quellrechteck und SHA-256
-fest. Der Export schreibt außerdem die expliziten Vite-Importe in
-`game/play/assets/world-art-data.ts`; es gibt keinen unkontrollierten Datei-Glob.
+fest. Der Export schreibt außerdem statische `new URL(..., import.meta.url)`-Verweise
+in `game/play/assets/world-art-data.ts`; es gibt keinen unkontrollierten Datei-Glob.
+Vite bündelt diese URLs für das Spiel. Node und die Playwright-Testsammlung können
+dasselbe Register lesen, ohne PNG-Dateien als JavaScript zu laden.
 Alle 97 vorherigen Welttexturen besitzen eine neue Zuordnung; eine zusätzliche
 Putztextur zeichnet das bisher flächig gefüllte Arbeitszimmer. Ein einzelnes
 Buchdetail aus derselben neuen Bücherquelle ersetzt die bisherigen flachen

@@ -1,4 +1,4 @@
-import { WORLD_ART } from '../assets/world-art-data';
+import { WORLD_ART } from '../assets/world-art-data.ts';
 
 /** Share production world URLs; undiscovered entries never render an image element. */
 export const ALBUM_ART: Readonly<Record<string, string>> = {
