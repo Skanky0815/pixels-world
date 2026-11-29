@@ -32,7 +32,14 @@ export async function move(page: Page, keys: string[], check: (state: GameTestSt
 }
 
 export async function climbToTableLanding(page: Page) {
-  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 255);
+  // Vor der Landung abbremsen: auch vom späteren Einstieg nach dem Deckenabzug
+  // bleibt der schmale Körper vollständig über dem Hocker.
+  await move(
+    page,
+    ['Space', 'ArrowRight'],
+    (s) => s.pixel.x + Math.max(0, s.pixel.velocityX) ** 2 / 1400 >= 255,
+  );
+  await move(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 398) < 2);
   await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 410);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 328) < 2);

@@ -91,14 +91,30 @@
       },
       "width": 907,
       "height": 510,
-      "sha256": "9e92a3cb21959e376daec22c11a5e3e6e0a1896e6bdc361de8d8c09ae281c183",
+      "sha256": "2292bed367e147cbb092a0c94d5014e6c75df490d53e687bb11af73e0d39791c",
       "actions": [
         "Hauptmenü: Spielen",
         "Zimmerwahl: bedroom",
         "Zimmer betreten",
         "Leertaste: Runde starten",
         "2200 ms normale Spielzeit"
-      ]
+      ],
+      "provenance": {
+        "source": "Native PNG screenshots of the local production build; no compositing or image edits",
+        "command": "node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-world/ --dist /private/tmp/pixels409-landing-prod --only bedroom,pixel-and-sara --room study",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Chromium / Playwright",
+        "locale": "de-DE",
+        "browserClock": "2026-11-29T12:00:00.000Z; explicit runFor only",
+        "randomSeed": 91,
+        "sourceRevision": "7b95fb1250349ed53d9cdc3abb00654f142508b3",
+        "sourceWorkingTreeDirty": true,
+        "buildManifestSha256": "28e7bdf7ded3f75b23529341a7a049f27a813f64e9090d20e0944ae30c8df9b7"
+      }
     },
     {
       "file": "assets/landing/study.png",
@@ -122,26 +138,42 @@
     },
     {
       "file": "assets/landing/pixel-and-sara.png",
-      "room": "living-room",
-      "camera": "follow",
+      "room": "study",
+      "camera": "room",
       "selector": "#game",
       "viewport": {
         "width": 1280,
         "height": 800
       },
-      "width": 1232,
-      "height": 640,
-      "sha256": "fc6022aad9a768de29d23d6f5b67cbac79b9ca330ef01d410437e79c83d94a5b",
+      "width": 907,
+      "height": 510,
+      "sha256": "036a2b1c01ad42110181729e7e706803a725fa93709e2e90e10d6e11606161d9",
       "actions": [
         "Hauptmenü: Spielen",
-        "Zimmerwahl: living-room",
+        "Zimmerwahl: study",
         "Zimmer betreten",
         "Leertaste: Runde starten",
         "2200 ms normale Spielzeit",
-        "420 ms rechts neben das Sofa",
-        "5000 ms echte automatische Kratzaktion",
-        "Normale Produktionsrunde bis zur Heimkehr durch Browser-Uhr vorgerückt; kein Debug-/Kurzrundenprofil"
-      ]
+        "5000 ms normale Spielzeit im gewählten Raum",
+        "Normale Produktionsrunde bis zur Heimkehr durch Browser-Uhr vorgerückt; kein Debug-/Kurzrundenprofil",
+        "Schaltbewegung abgeschlossen; Deckenlicht eingeschaltet; 1800 ms für auslaufenden Phasenhinweis"
+      ],
+      "provenance": {
+        "source": "Native PNG screenshots of the local production build; no compositing or image edits",
+        "command": "node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-world/ --dist /private/tmp/pixels409-final-capture --only pixel-and-sara --room study",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "deviceScaleFactor": 1,
+        "browser": "Chromium / Playwright",
+        "locale": "de-DE",
+        "browserClock": "2026-11-29T12:00:00.000Z; explicit runFor only",
+        "randomSeed": 91,
+        "sourceRevision": "af71bb297b7adf5929e2b85fb4960b90623f3332",
+        "sourceWorkingTreeDirty": true,
+        "buildManifestSha256": "048fc2e0da5d3bf4286018cfff968d427dece4b37f5cdd6872f9327ec56a5c6b"
+      }
     },
     {
       "file": "assets/landing/album.png",
@@ -178,5 +210,6 @@
     "sourceBannerSha256": "50b229cdf8a237b529c9af40acbcb5733d9658d627d31ba1bcaf9366ac0f386a",
     "export": "node tools/assets/prepare-social-card.mjs",
     "composition": "Complete native game banner in existing HTML/CSS card; separate text, no painted inserts"
-  }
+  },
+  "provenancePolicy": "Per-capture provenance overrides the shared provenance for individually refreshed images."
 }

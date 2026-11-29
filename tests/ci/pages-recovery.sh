@@ -19,7 +19,7 @@ chmod +x "$fixture/gh"
 export PATH="$fixture:$PATH" FIXTURE="$fixture"
 export GITHUB_REPOSITORY=example/game GITHUB_SHA=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 export RELEASE_SHA="$GITHUB_SHA" RELEASE_TAG=v0.7.0
-printf '{"tag_name":"%s","draft":false,"published_at":"2026-11-23T00:00:00Z"}' "$RELEASE_TAG" > "$fixture/release.json"
+printf '{"tag_name":"%s","draft":false,"prerelease":false,"published_at":"2026-11-23T00:00:00Z"}' "$RELEASE_TAG" > "$fixture/release.json"
 printf '{"type":"commit","sha":"%s"}' "$RELEASE_SHA" > "$fixture/tag.json"
 cp "$fixture/tag.json" "$fixture/annotated.json"
 verify() { bash "$repo_root/.github/scripts/verify-release.sh" > "$fixture/result.log" 2>&1; }
@@ -47,4 +47,10 @@ for release in '{"tag_name":"v0.7.0","draft":true,"published_at":null}' '{"tag_n
   printf '%s' "$release" > "$fixture/release.json"
   reject
 done
+export RELEASE_TAG=v0.7.1-beta.1
+printf '{"tag_name":"%s","draft":false,"prerelease":true,"published_at":"2026-11-23T00:00:00Z"}' "$RELEASE_TAG" > "$fixture/release.json"
+verify
+verify
+printf '{"tag_name":"%s","draft":false,"prerelease":false,"published_at":"2026-11-23T00:00:00Z"}' "$RELEASE_TAG" > "$fixture/release.json"
+reject
 echo 'Pages-Wiederanlauf: veröffentlichte Identität wiederverwendbar; Main-/Tag-Wechsel und ungültige Antworten stoppen ohne Mutation.'

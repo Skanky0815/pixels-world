@@ -2,6 +2,7 @@ import { test, expect, start, until, state, reset } from '../support/support';
 import { climbToBall } from './goal-support';
 import { startTouch } from '../support/touch-support';
 import { expectCharacterView, prepareCharacterView } from './character-visuals';
+import { BALL_PLAY_DURATION } from '../../../game/play/domain/ball-play';
 
 test(
   'Ballfund: hin und zurück, Drehungen, Pause und Fokus; Heimkehr erst danach',
@@ -59,7 +60,7 @@ test(
     await until(page, (s) => !s.ballPlay.active);
     const finished = await state(page);
 
-    expect(finished.ballPlay.elapsedMs).toBe(4200);
+    expect(finished.ballPlay.elapsedMs).toBe(BALL_PLAY_DURATION);
     expect(finished.homecoming.stage).toBe('entering');
     expect(finished.pixel.x).toBeCloseTo(finished.pixel.visualX, 0);
     await until(
@@ -67,7 +68,7 @@ test(
       (s) => s.homecoming.stage === 'dialogue' && s.pixelReturn.stage === 'seated',
       500,
     );
-    expect((await state(page)).ballPlay.elapsedMs).toBe(4200);
+    expect((await state(page)).ballPlay.elapsedMs).toBe(BALL_PLAY_DURATION);
   },
 );
 
@@ -91,7 +92,7 @@ test('Neustart während des Ballspiels entfernt den Ablauf und seine spätere He
 
 // eslint-disable-next-line max-lines-per-function -- Beide Bewegungspräferenzen teilen denselben echten Touch-Weg und die Gerätekonfiguration.
 test.describe('Ballspiel mit Touch', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
   for (const reduced of [false, true]) {
     test(`Fund und Spielmoment mit ${reduced ? 'reduzierter' : 'normaler'} Bewegung`, async ({
@@ -130,10 +131,10 @@ test.describe('Ballspiel mit Touch', () => {
       await expect(page.locator('.mobile-quote')).not.toBeEmpty();
       await expect(page.locator('.mobile-dialogue')).toHaveAttribute('data-placement', 'welcome');
       const panel = (await page.locator('.mobile-dialogue').boundingBox())!;
-      const header = (await page.locator('main > header').boundingBox())!;
       const content = (await page.locator('#game').boundingBox())!;
 
-      expect(panel.y).toBeGreaterThanOrEqual(Math.max(content.y, header.y + header.height));
+      await expect(page.locator('main > header > div:first-child')).toBeHidden();
+      expect(panel.y).toBeGreaterThanOrEqual(content.y);
       expect(panel.y + panel.height).toBeLessThanOrEqual(content.y + content.height);
       await expect(page.locator('.mobile-dialogue')).toBeInViewport({ ratio: 1 });
       expect(playing.homecoming.stage).toBe('waiting');

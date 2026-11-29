@@ -16,7 +16,7 @@ Die freigegebenen Quellen sind die verbindlichen visuellen Referenzen:
 
 - [Pixel](pixel/README.md): kompakte graubraune Tabby-Katze, grüne Augen, rosa Ohren,
   cremeweiße Schnauze, Brust und Pfoten, dunkle Stirnzeichnung und Ringelschwanz.
-- [Sara](sara/overhaul-proportions-v2/README.md): etwa vier Kopfhöhen, längere Beine,
+- [Sara](sara/unified-v1/README.md): etwa vier Kopfhöhen, längere Beine,
   schwarze eckige Brille, grüne Augen, blonder Pferdeschwanz mit dunklem Ansatz und
   zwei Strähnen, anthrazitfarbener Hoodie, dunkle zerrissene Jeans, schwarze Boots.
 - [Wohnzimmer](environment/living-room/overhaul-pilot-v1/README.md): bewohnter
@@ -43,7 +43,7 @@ freigegebene Proportionsänderung und gilt nach #404 auch im Spiel.
 | Figur | Alte sichtbare Idle-Höhe | Neue sichtbare Idle-Höhe | Neue Texturhöhe der Idle-Figur | Exportzelle / Sohlenzeile             |
 | ----- | -----------------------: | -----------------------: | -----------------------------: | ------------------------------------- |
 | Pixel |                       60 |                       60 |                            120 | 160×160 / 151; Aktionen 192×192 / 183 |
-| Sara  |                      120 |                      240 |                            480 | 384×576 / 539                         |
+| Sara  |                      120 |                      240 |                            480 | 320×512 / 495                         |
 
 Pixel reicht Sara ungefähr bis zum Knie. Eine gemeinsame Bodenlinie und feste
 Origins gelten über alle Posen; Quellenblätter erhalten genau einen über ihre
@@ -62,22 +62,17 @@ Hochskalieren dieses Bildes als fertiges Produktionsset.
 
 ## Abgenommener Pilot und Reproduktion
 
-`/overhaul-pilot.html` zeigt den freigegebenen Stand gemeinsam im Wohnzimmer,
-Laufprobe, freie Posen und den Einzelvergleich mit Spiegelung, Pause und
-Einzelschritt. Direkter Desktop-Kamera-/Dialogvergleich:
-`/overhaul-pilot.html?proportions=redesign&camera=game#room-pilot`.
-Das Kamera-Preset teilt den Desktop-Zoom 1,35 mit dem Spiel und verwendet den
-vorhandenen Dialograhmen, Portrait und Wohnzimmertext. Es ist eine Canvas-Probe;
-die responsive Phaser-Kamera wird in #404/#408 geprüft.
+`/animation-compare.html` zeigt die aktuellen Figuren mit Idle-Master, Clipwahl,
+Spiegelung, Pause, Einzelschritt und gemeinsamen Kontaktposen. Reale Raumaufbauten
+werden über `/interactable-playground.html` und das Spiel beurteilt; die alten
+separaten Raum-/Figurenpiloten sind abgelöst.
 
-Pixel besitzt 51 Posen/21 auswählbare Abläufe, Sara vier Idle- und acht Laufposen.
-Zusätzlich sind zwölf neue Sara-Reaktionsposen und sechzehn Kontakt-/Aufrichtposen
-[als lokaler Produktionsentwurf](sara/production-v1/README.md) vorhanden; diese
-wurden inzwischen zusammen mit den Raumgrafiken lokal abgenommen. Die Figurenprüfung zeigt auch
-Reaktionen, Kopfstreicheln, Bauchkontakt und Aufrichten.
-Saras freigegebener Stand bleibt als Referenz links sichtbar. Die überholten
-kleineren Sara-Pilotstände, Kontaktstudien und Vergleichsvarianten sind entfernt.
-Die noch benötigten Produktionsgrafiken bleiben bis zu ihrer Ablösung erhalten.
+Pixel besitzt weiterhin seine freigegebenen Bewegungs-, Interaktions- und
+Charmeclips. Saras [einheitlicher Neuentwurf](sara/unified-v1/README.md) umfasst
+62 Posen für alle neun Abläufe einschließlich Reaktionen, Kopf/Bauch und
+Lichtschalter. Alle vier Atlanten teilen 320×512-Zellen und dieselben Anker.
+Der Neuentwurf verwendet dieselbe sichtbare Höhe wie die zuvor freigegebenen
+Proportionen; Rico hat das einheitliche Set am 29.11.2026 lokal freigegeben.
 
 Unveränderte Imagegen-Quellen und vollständige Prompts liegen in den jeweiligen
 Asset-Familien; die verlinkten Anleitungen enthalten Herkunft und Referenzrollen.

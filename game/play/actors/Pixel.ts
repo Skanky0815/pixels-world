@@ -3,6 +3,7 @@ import { motionPreferences } from '../settings/motion';
 import Phaser from 'phaser';
 import { PIXEL_ANIMATIONS, pixelAnimation } from './pixel-animations';
 import { CURTAIN_SLIDE } from '../interactions/curtain-sliding';
+import { FootProjection } from '../assets/floor-projection';
 import { surfaceDepth } from '../assets/object-projection';
 import type { InputState } from '../input/input-state';
 import type { CharmPose } from '../domain/charm-motion';
@@ -22,6 +23,7 @@ export class Pixel {
   private readonly sprite: Phaser.Physics.Arcade.Sprite;
   private readonly visual: Phaser.GameObjects.Sprite;
   private readonly physicsWorld: Phaser.Physics.Arcade.World;
+  private readonly feet = new FootProjection();
   private climbing = false;
   private grabBlockedUntil = 0;
   private mustLeaveCurtain = false;
@@ -49,7 +51,7 @@ export class Pixel {
     this.sprite = scene.physics.add
       .sprite(spawn.x, spawn.bottom - 16 * SCALE, 'pixel', 0)
       .setScale(SCALE);
-    this.sprite.setBodySize(26, 26).setOffset(3, 6).setCollideWorldBounds(true);
+    this.sprite.setBodySize(12, 26).setOffset(10, 6).setCollideWorldBounds(true);
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
 
     this.progress = Object.freeze({ step: 0, x: body.x, y: body.y });
@@ -215,10 +217,10 @@ export class Pixel {
       .setPosition(body.center.x + offset, body.bottom - 16 * scale);
   }
 
-  /** The shared belly frames rest at the cat bed without moving the real body. */
+  /** Sleep in the cat bed; only the visible sprite breathes. */
   presentRest(pose: CharmPose, elapsed = 0) {
-    this.visual.stop();
-    this.presentCharm(pose, { action: 'roll', elapsed: elapsed + 700, phase: 'loop' });
+    this.presentGoalAction(pose.frame, pose.scale, 0, pose.faceLeft, 'rest', elapsed);
+    this.visual.setScale(this.visual.scaleX, this.visual.scaleY * pose.stretch);
     this.visual.setDepth(1);
   }
 
@@ -227,6 +229,8 @@ export class Pixel {
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
 
     body.reset(x, this.sprite.y);
+    // Arcade.reset starts at the sprite corner; restore the configured body offset.
+    body.updateFromGameObject();
     this.visual.setDepth(1);
   }
 
@@ -448,7 +452,13 @@ export class Pixel {
   }
 
   private visualBottom(bottom: number, x: number) {
-    return bottom + surfaceDepth(this.scene, x, bottom, this.floorY);
+    const body = this.sprite.body as Phaser.Physics.Arcade.Body;
+
+    return this.feet.project(
+      bottom,
+      surfaceDepth(this.scene, x, bottom, this.floorY),
+      body.blocked.down,
+    );
   }
 
   private visualElapsed(action: string, time: number) {
@@ -531,16 +541,14 @@ function touchesCurtain(body: Phaser.Physics.Arcade.Body, area: Bounds | undefin
   );
 }
 
-function jumpingIntoCurtain(input: InputState, body: Phaser.Physics.Arcade.Body) {
-  return !body.blocked.down && input.horizontal !== 0 && Math.abs(body.velocity.y) > 1;
+function jumpingIntoCurtain(body: Phaser.Physics.Arcade.Body) {
+  return !body.blocked.down && Math.abs(body.velocity.y) > 1;
 }
 
 function climbingIntent(input: InputState, body: Phaser.Physics.Arcade.Body, requireUp: boolean) {
   if (requireUp) return input.vertical < 0;
 
   return (
-    input.vertical < 0 ||
-    (input.vertical > 0 && !body.blocked.down) ||
-    jumpingIntoCurtain(input, body)
+    input.vertical < 0 || (input.vertical > 0 && !body.blocked.down) || jumpingIntoCurtain(body)
   );
 }

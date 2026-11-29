@@ -122,6 +122,9 @@ test.describe('Landingpage mit Touch', () => {
       await expect(page).toHaveURL(/\/play.html$/);
       await waitForGame(page);
       await expect(page.locator('.start-screen')).toBeVisible();
+      await expect(page.getByRole('dialog', { name: 'Please rotate your device' })).toBeVisible();
+      await page.setViewportSize({ width: 844, height: 390 });
+      await expect(page.locator('.orientation-guard')).toBeHidden();
       await expect(page.getByRole('button', { name: 'Continue', exact: true })).toBeVisible();
     },
   );

@@ -19,3 +19,22 @@ export function homecomingCharmPose(pose: CharmPose, side: HomecomingSide = 'rig
     ? { ...pose, x: -pose.x, angle: -pose.angle, faceLeft: !pose.faceLeft }
     : pose;
 }
+
+/** Door-jamb plate and matching hand anchor share one mirrored position contract. */
+// eslint-disable-next-line max-lines-per-function -- Plattenmaß, Fingertippunkt und gespiegelter Standplatz werden gemeinsam festgelegt.
+export function homecomingSwitch(
+  width: number,
+  side: HomecomingSide = 'right',
+  besideCurtain = false,
+) {
+  const positions = homecomingPositions(width, side);
+  const inset = besideCurtain ? 152 : 176;
+  const x = side === 'left' ? inset : width - inset;
+  const stand = x + (side === 'left' ? -70 : 70);
+
+  return {
+    x,
+    width: besideCurtain ? 12 : 16,
+    progress: (stand - positions.saraStartX) / (positions.saraEndX - positions.saraStartX),
+  };
+}

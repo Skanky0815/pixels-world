@@ -19,7 +19,7 @@ export function furnitureProjection(appearance: FurnitureAppearance, b: Bounds, 
 
   const bed = appearance === 'bed';
   const table = ['study-desk', 'table', 'stool'].includes(appearance);
-  const y = bed ? -52 : 0;
+  const y = bed ? -44 : 0;
 
   return {
     x: 0,

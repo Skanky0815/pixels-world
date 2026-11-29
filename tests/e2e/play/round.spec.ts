@@ -3,8 +3,7 @@ import { advanceRoundTo, useIdleFrames } from '../support/round-clock';
 import { expectCharacterView, prepareCharacterView } from './character-visuals';
 import { FAST_ROUND_CONFIG } from '../../../tools/qa/e2e-timing';
 import { ROUND_CONFIG } from '../../../game/play/domain/round-controller';
-import saraMotion from '../../../assets/sara/overhaul-proportions-v2/animation-metadata-v1.json' with { type: 'json' };
-import saraProduction from '../../../assets/sara/production-v1/metadata-v1.json' with { type: 'json' };
+import saraProduction from '../../../assets/sara/unified-v1/metadata-v1.json' with { type: 'json' };
 
 const fullRound = process.env.E2E_FULL_ROUND === '1';
 const timing = fullRound ? ROUND_CONFIG : FAST_ROUND_CONFIG;
@@ -56,10 +55,10 @@ test(
     });
     expect(finished.sara.animationKey).toBe('sara-enter');
     expect(finished.sara.texture).toBe('overhaul-sara');
-    expect(saraMotion.clips.walk.frames).toContain(finished.sara.frame);
+    expect(saraProduction.base.clips.walk.frames).toContain(finished.sara.frame);
     expect(finished.sara.soleY).toBe(486);
-    expect(finished.sara.originY).toBe(540 / 576);
-    expect(finished.sara.displayHeight).toBe(288);
+    expect(finished.sara.originY).toBe(496 / 512);
+    expect(finished.sara.displayHeight).toBe(256);
     expect(await page.evaluate(() => Object.isFrozen(window.__pixelTest?.round))).toBe(true);
     await page.keyboard.down('ArrowRight');
     await page.keyboard.down('Space');
@@ -133,7 +132,7 @@ test(
 
     expect(complete.round.phase).toBe('reconciliation');
     expect(complete.homecoming.stage).toBe('complete');
-    expect(complete.sara.animationKey).toBe('sara-idle');
+    expect(complete.sara.animationKey).toBe(complete.homecoming.selection!.animationKey);
     expect(complete.sara.dialogueText).toContain('VERSÖHNUNG');
     await expect(page.locator('.mobile-hud')).not.toContainText(/CHAOS:|VORSCHAU/);
     await test.info().attach('reconciliation-start', {

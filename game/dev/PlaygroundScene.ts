@@ -27,8 +27,8 @@ import { preloadDishArt } from '../play/assets/dish-art';
 import { preloadBedroomArt } from '../play/assets/bedroom-art';
 import { preloadVaseArt } from '../play/assets/vase-art';
 import Phaser from 'phaser';
-import { ASSETS } from '../play/assets/definitions';
-import { spriteUrl } from '../play/assets/urls';
+import { characterRendering } from '../play/assets/character-rendering';
+import { installContourSmoothing } from '../play/assets/contour-smoothing';
 import { Pixel } from '../play/actors/Pixel';
 import { buildObjects } from '../play/content/build-objects';
 import {
@@ -100,16 +100,12 @@ export class PlaygroundScene extends Phaser.Scene {
     preloadCurtainArt(this);
     preloadCatgrassArt(this);
     preloadHerbArt(this);
-    const asset = ASSETS.pixel;
-
-    this.load.spritesheet('pixel', spriteUrl('pixel'), {
-      frameWidth: asset.frameWidth,
-      frameHeight: asset.frameHeight,
-    });
+    characterRendering()?.preload(this);
   }
 
   // eslint-disable-next-line max-lines-per-function -- Ein gemeinsamer Aufbau besitzt reale Adapter, Steuerung und deren Lebensdauer; keine Runde oder persistente Ergebnisse.
   create() {
+    installContourSmoothing(this);
     const room = this.resolveSelection();
 
     this.room = room;
@@ -129,7 +125,7 @@ export class PlaygroundScene extends Phaser.Scene {
 
     this.physics.disableUpdate();
     this.built = buildObjects(this, room);
-    this.pixel = new Pixel(this, room.spawn);
+    this.pixel = new Pixel(this, room.spawn, room.definition.floor.y);
     connectObjectPhysics(this, this.built, this.pixel, platforms, floor, (event) =>
       this.damage(event),
     );

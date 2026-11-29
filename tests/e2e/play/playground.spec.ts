@@ -157,7 +157,7 @@ test('Playground: Vorhangtextur, acht getrennte Risse und Reset', async ({
   await walkTo(page, 380);
   expect(await tearSnapshot(page)).toMatchObject({
     texture: 'curtain-rust',
-    area: { width: 112, height: 356 },
+    area: { width: 80, height: 356 },
     marks: [],
   });
 
@@ -268,9 +268,9 @@ test('Playground: alle Varianten und wiederholte Wechsel behalten stabile Ressou
     body: await assertRoomDrawn(page),
     contentType: 'image/png',
   });
-  await page.getByRole('link', { name: 'Animationsvergleich' }).click();
+  await page.getByRole('link', { name: 'Animationsvorschau' }).click();
   await expect(page.locator('.figures article')).toHaveCount(2);
-  await expect(page.locator('#ending-comparisons article')).toHaveCount(3);
+  await expect(page.locator('#ending-comparisons article')).toHaveCount(1);
 });
 
 // eslint-disable-next-line max-lines-per-function -- Der deklarative Block begrenzt die Geräteemulation auf diesen mobilen Ablauf.

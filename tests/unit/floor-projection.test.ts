@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { floorActorY } from '../../game/play/assets/floor-projection.ts';
+import { floorActorY, FootProjection } from '../../game/play/assets/floor-projection.ts';
 
 test('Vordere Laufebene versetzt Bodenfüße, bewahrt aber Sofa, Hocker und Regale', () => {
   assert.equal(floorActorY(468, 468), 486);
@@ -19,4 +19,24 @@ test('Absprung und Landung wechseln stetig ohne Richtungsumkehr zwischen beiden 
     assert.ok(visible > previous && visible - previous < 1);
     previous = visible;
   }
+});
+
+test('Verschwindende Tischprojektion zieht Pixel beim Absteigen nicht nach oben', () => {
+  const feet = new FootProjection();
+
+  assert.equal(feet.project(300, 12), 312);
+  assert.equal(feet.project(300, 6), 312);
+  assert.equal(feet.project(303, 4), 313.5);
+  assert.equal(feet.project(308, 0), 316);
+  assert.equal(feet.project(314, 0), 319);
+  assert.equal(feet.project(305, 0), 305);
+  assert.equal(feet.project(468, 18), 486);
+});
+
+test('Eine neue Auflage beendet den Perspektivübergang am echten Fußanker', () => {
+  const feet = new FootProjection();
+
+  feet.project(300, 12, true);
+  feet.project(303, 4, false);
+  assert.equal(feet.project(308, 0, true), 308);
 });

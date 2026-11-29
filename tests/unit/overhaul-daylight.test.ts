@@ -57,26 +57,27 @@ test('Fensterlicht und Außenmaske treffen beide Gläser bei beiden Rahmenformat
 test('Rundenlicht startet mittags, hält bei Pause und erreicht am echten Timerende die Nacht', () => {
   const round = new RoundController({ minDurationMs: 1000, maxDurationMs: 1000 });
 
-  assert.equal(roundDaylightTime(round.snapshot(), 0, 0), 0);
+  assert.equal(roundDaylightTime(round.snapshot()), 0);
   round.advance(450, 0);
-  assert.equal(roundDaylightTime(round.snapshot(), 0, 450), 1.35);
+  assert.equal(roundDaylightTime(round.snapshot()), 1.35);
   round.advance(5000, 0, false);
-  assert.equal(roundDaylightTime(round.snapshot(), 1.35, 0), 1.35);
+  assert.equal(roundDaylightTime(round.snapshot()), 1.35);
   round.advance(550, 0);
   assert.equal(round.snapshot().endReason, 'timer');
-  assert.equal(roundDaylightTime(round.snapshot(), 1.35, 550), 3);
+  assert.equal(roundDaylightTime(round.snapshot()), 3);
   round.reset();
-  assert.equal(roundDaylightTime(round.snapshot(), 3, 0), 0);
+  assert.equal(roundDaylightTime(round.snapshot()), 0);
 });
 
-test('Frühes Ziel springt nicht in die Nacht und blendet nur mit aktiver Zeit vor der Heimkehr', () => {
+test('Frühes Ziel verteilt den restlichen Sonnenuntergang auf die ganze Zielaktion', () => {
   const round = new RoundController({ minDurationMs: 10000, maxDurationMs: 10000 });
 
   round.advance(1000, 0, true, true);
   assert.equal(round.snapshot().endReason, 'goal');
-  const daytime = 0.3;
-
-  assert.equal(roundDaylightTime(round.snapshot(), daytime, 0), daytime);
-  assert.equal(roundDaylightTime(round.snapshot(), daytime, 100), 0.6);
-  assert.equal(roundDaylightTime(round.snapshot(), daytime, 1000), 3);
+  assert.equal(roundDaylightTime(round.snapshot(), 0), 0.3);
+  assert.ok(Math.abs(roundDaylightTime(round.snapshot(), 0.5) - 1.65) < 1e-10);
+  assert.ok(roundDaylightTime(round.snapshot(), 0.99) < 3);
+  assert.equal(roundDaylightTime(round.snapshot(), 1), 3);
+  assert.equal(roundDaylightTime(round.snapshot(), 2), 3);
+  assert.equal(roundDaylightTime(round.snapshot(), -1), 0.3);
 });

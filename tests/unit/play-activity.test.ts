@@ -94,3 +94,38 @@ test('Menüpause wird durch Fokus/Visibility nicht aufgehoben und umgeht keine T
   assert.equal(activity.delta(16), 16);
   activity.destroy();
 });
+
+// eslint-disable-next-line max-lines-per-function -- Drehsperre, unabhängige Menüpause und Listenerabbau bilden denselben Browser-Lebenszyklus.
+test('Touch-Hochformat pausiert unabhängig von Fokus und Menü und verwirft Drehzeit', () => {
+  const portrait = Object.assign(new EventTarget(), { matches: false });
+
+  Object.defineProperty(browserWindow, 'matchMedia', {
+    configurable: true,
+    value: () => portrait,
+  });
+  let changes = 0;
+  const activity = new PlayActivity(() => {
+    changes++;
+  }, true);
+
+  assert.equal(activity.active, true);
+  portrait.matches = true;
+  portrait.dispatchEvent(new Event('change'));
+  browserWindow.dispatchEvent(new Event('focus'));
+  assert.equal(activity.active, false);
+  assert.equal(activity.delta(50_000), 0);
+  activity.setPaused(true);
+  portrait.matches = false;
+  portrait.dispatchEvent(new Event('change'));
+  assert.equal(activity.active, false);
+  activity.setPaused(false);
+  assert.equal(activity.active, true);
+  assert.equal(activity.delta(50_000), 0);
+  assert.equal(activity.delta(16), 16);
+  const beforeDestroy = changes;
+
+  activity.destroy();
+  portrait.dispatchEvent(new Event('change'));
+  assert.equal(changes, beforeDestroy);
+  Reflect.deleteProperty(browserWindow, 'matchMedia');
+});

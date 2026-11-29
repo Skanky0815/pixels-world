@@ -273,14 +273,12 @@ E2E-Builds enthalten diese Diagnoseoberflächen nicht. Der Raumparameter im Spie
 funktioniert in DEV/E2E, die Ladescreen-Vorschau nur in DEV. Menü und normale Eingabe bleiben
 unabhängig davon prüfbar; die versteckte Taste R startet nach Spielbeginn neu.
 
-| Einstieg                       | Verwendung                                                                                                           |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `/play.html?room=cozy-remix`   | Wohnzimmer-Inhaltsvariante; in Produktion ignoriert                                                                  |
-| `/animation-compare.html`      | Animationen, gemeinsame Fußanker, Größen, Pause und Einzelschritt; auch über **DEV · Animationen** im Footer         |
-| `/ball-play-preview.html`      | Ballspiel, Zeitregler, Nahansicht, Pause und reduzierte Bewegung; gemeinsames Zeitprofil mit dem Spiel               |
-| `/portrait-preview.html`       | DE/EN, lange Texte, Desktop-/Handygrößen und fehlende Porträts vergleichen                                           |
-| `/charm-preview.html`          | Annäherung, nächste Spieleraktion, Reset, Pause und ruhige Posen unabhängig von der Runde abstimmen                  |
-| `/play.html?loading-preview=1` | Reale Ladeansicht mit Fortschrittsregler, Fehleransicht und reduzierter Bewegung; **Zum Spiel** beendet die Vorschau |
+| Einstieg                       | Verwendung                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/play.html?room=cozy-remix`   | Wohnzimmer-Inhaltsvariante; in Produktion ignoriert                                                                                                     |
+| `/animation-compare.html`      | Aktuelle Spielgrafiken, Lichtschalter, Charme, Abschlussposen und Ballspiel; Größen, Pause und Einzelschritt; auch über **DEV · Animationen** im Footer |
+| `/portrait-preview.html`       | DE/EN, lange Texte, Desktop-/Handygrößen und fehlende Porträts vergleichen                                                                              |
+| `/play.html?loading-preview=1` | Reale Ladeansicht mit Fortschrittsregler, Fehleransicht und reduzierter Bewegung; **Zum Spiel** beendet die Vorschau                                    |
 
 Assetquellen und Exporte: [Pixel](assets/pixel/README.md), [Sara](assets/sara/README.md),
 [Charme](assets/pixel/charm-v1/README.md), [Dialogporträts](assets/dialogue-portraits/README.md),
@@ -424,6 +422,15 @@ Release Please erzeugt Versionsdateien, Changelog, Tags und Release-Text;
 keine einzelnen Versionen von Hand erhöhen und keine parallelen GitHub-Notes erzeugen.
 SemVer-Strategie und Notizkategorien: [release-please-config.json](release-please-config.json).
 Normale Merges veröffentlichen noch keine Spielversion.
+
+Der aktuell freigegebene Kanal ist eine ausdrückliche Beta: Release Please erzeugt
+Versionen mit `-beta.1`, danach `-beta.2` usw., und markiert sie auf GitHub als
+Vorabversion. Versionsdateien und Release-Text entstehen weiterhin im Versions-PR;
+Main-QA, vollständige Release-QA und Pages verwenden denselben geprüften Commit.
+Das Veröffentlichungs-Gate prüft auch, dass GitHubs Vorabversionsmarkierung zum
+Tag passt. Der spätere Wechsel auf stabile Releases wird bewusst über die
+Release-Konfiguration vorbereitet. Bereits veröffentlichte stabile und
+Beta-Versionen bleiben bei Wiederholung oder Kandidaten-Recovery unverändert.
 
 ### Voraussetzungen und Freigabe
 

@@ -64,9 +64,9 @@ async function installVisualFault(page: Page) {
           const sizes =
             kind === 'missing-sara'
               ? [
-                  [1536, 1728],
-                  [1280, 1632],
-                  [1280, 1088],
+                  [1280, 2048],
+                  [1920, 1536],
+                  [1280, 1536],
                 ]
               : [
                   [480, 480],

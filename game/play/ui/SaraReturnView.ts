@@ -113,11 +113,28 @@ export class SaraReturnView {
     this.actor.setVisible(true);
     this.dialogue.setY(0);
     this.dialogue.setAlpha(snapshot.stage === 'complete' ? 0 : 1);
-    this.play(snapshot.animationKey);
+
+    if (snapshot.switchProgress === null) this.play(snapshot.animationKey);
+    else this.renderSwitch(snapshot.switchProgress);
     this.actor.x =
       positions.saraStartX + snapshot.entryProgress * (positions.saraEndX - positions.saraStartX);
     this.renderText(snapshot, canContinue);
     this.renderPortrait(snapshot);
+  }
+
+  // eslint-disable-next-line max-lines-per-function -- Armclip und fester Sohlenanker wechseln gemeinsam am gespiegelten Türanker.
+  private renderSwitch(progress: number) {
+    const frame = characterRendering()?.sara.switch?.(progress);
+
+    if (!frame) return this.play(SARA_ANIMATIONS.idle);
+    this.key = SARA_ANIMATIONS.idle;
+    applyRenderedFrame(
+      this.actor,
+      frame,
+      this.actor.x,
+      floorActorY(this.layout.floorY, this.layout.floorY),
+      this.layout.entrySide === 'left',
+    );
   }
 
   // eslint-disable-next-line max-lines-per-function -- Textur, Fußanker und Handabstand werden gemeinsam aus der Abschlusszeit präsentiert.

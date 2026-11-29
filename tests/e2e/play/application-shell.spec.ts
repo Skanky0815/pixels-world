@@ -51,16 +51,28 @@ for (const viewport of [
       await page.keyboard.press('Escape');
       await page.locator('[data-pause-resume]').click();
       await page.locator('[data-room-start]').click();
+
+      if (viewport.touch && viewport.width < viewport.height) {
+        await expect(page.locator('.orientation-guard')).toBeVisible();
+        await page.setViewportSize({ width: viewport.height, height: viewport.width });
+        await expect(page.locator('.orientation-guard')).toBeHidden();
+      }
+
       await page.locator('#game').focus();
       await page.keyboard.down('Space');
       await until(page, (state) => state.started);
       await page.keyboard.up('Space');
-      await shellFrame(page);
+
+      if (!viewport.touch) await shellFrame(page);
       const game = await page.locator('#game').boundingBox();
       const footer = await page.locator('main > footer').boundingBox();
 
       expect(game!.height).toBeGreaterThan(120);
-      expect(footer!.y + footer!.height).toBeLessThanOrEqual(viewport.height + 1);
+
+      if (viewport.touch) {
+        await expect(page.locator('main > footer')).toBeHidden();
+        expect(game).toEqual({ x: 0, y: 0, ...page.viewportSize()! });
+      } else expect(footer!.y + footer!.height).toBeLessThanOrEqual(viewport.height + 1);
       await page.screenshot({ path: `test-results/shell-${viewport.width}-play.png` });
       expect(
         await chrome.evaluate(

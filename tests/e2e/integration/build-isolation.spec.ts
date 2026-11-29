@@ -113,6 +113,9 @@ test(
         '/game/dev/playground-selection.ts',
         '/game/dev/playground-diagnostics.ts',
         '/game/dev/animation-compare.ts',
+        '/game/dev/animation-library.ts',
+        '/game/dev/animation-card.ts',
+        '/game/dev/animation-scenes.ts',
         '/game/dev/sara-compare.ts',
         '/game/dev/pixel-compare.ts',
         '/game/dev/preview-playback.ts',
@@ -208,7 +211,7 @@ test(
       ),
     ).toBe(true);
     expect([...loadedImages].some((url) => /pixel-idle-walk[^/]*\.png$/.test(url))).toBe(true);
-    expect([...loadedImages].some((url) => /sara-idle-walk[^/]*\.png$/.test(url))).toBe(true);
+    expect([...loadedImages].some((url) => /sara-base-v1[^/]*\.png$/.test(url))).toBe(true);
     await expect(page.locator('#rendering-pilot, .game-debug, .game-debug-toggle')).toHaveCount(0);
     expect(await page.evaluate(() => '__pixelTest' in window)).toBe(false);
   },

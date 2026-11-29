@@ -5,7 +5,7 @@ import { seedRoundRandom } from '../support/round-clock';
 
 for (const viewport of [
   { width: 1280, height: 900, touch: false },
-  { width: 390, height: 844, touch: true },
+  { width: 844, height: 390, touch: true },
 ]) {
   test.describe(`Albumzugang ${viewport.width}`, () => {
     test.use({ viewport, hasTouch: viewport.touch, isMobile: viewport.touch });

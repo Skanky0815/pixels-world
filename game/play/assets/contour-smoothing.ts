@@ -15,6 +15,7 @@ function isWorldArt(key: string) {
     key.startsWith('overhaul-pixel-') ||
     key === 'overhaul-sara' ||
     key === 'sara-reactions-v2' ||
+    key === 'sara-switch-v1' ||
     key.startsWith('sara-ending-')
   );
 }

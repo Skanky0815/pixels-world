@@ -5,13 +5,12 @@
 `overhaul-pilot-v1/` enthält den separat reviewbaren Entwurf des vollständigen
 Figurensets: 51 Posen und 21 auswählbare Abläufe. Die Spielgrafiken bleiben
 unverändert. Vorschau im Dev-Server:
-[/overhaul-pilot.html](http://127.0.0.1:5392/overhaul-pilot.html), mit Idle-Referenz,
+`/animation-compare.html`, mit Idle-Referenz,
 Animation, Spielgröße/Vergrößerung, Spiegelung, Pause und Einzelschritt für beide Figuren.
 
-Unter `/overhaul-pilot.html#room-pilot` laufen dieselben Sprites gemeinsam mit Sara
-vor der neuen [Wohnzimmerkulisse](../environment/living-room/overhaul-pilot-v1/README.md).
-Laufprobe und freie Posen verwenden dieselben Größen und Bodenanker wie der
-Einzelvergleich. Die Figuren sind getrennte, live animierte Ebenen.
+Die gemeinsame Ansicht von `/animation-compare.html` zeigt dieselben Sprites
+mit Sara für Charme und Kontaktposen auf einer festen Bodenlinie. Reale Räume
+stehen im Spiel und in `/interactable-playground.html` zur Verfügung.
 
 Die unveränderten Imagegen-Originale und die bestätigte gemeinsame Figurenstudie
 liegen unter `overhaul-pilot-v1/sources/`; vollständiger Prompt und Referenzrolle in

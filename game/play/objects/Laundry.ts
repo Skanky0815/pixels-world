@@ -2,7 +2,12 @@ import { projectChildren, surfaceDepth } from '../assets/object-projection';
 import type Phaser from 'phaser';
 import { DamageHistory } from '../domain/chaos-event';
 import type { ImpactBody, ImpactHit } from '../domain/impact-world';
-import { LaundryMotion, type LaundryAppearance } from '../interactions/laundry';
+import {
+  LaundryMotion,
+  laundryScale,
+  basketRollingVelocity,
+  type LaundryAppearance,
+} from '../interactions/laundry';
 import type { TopplingRules } from '../interactions/toppling';
 import {
   overlaps,
@@ -56,7 +61,15 @@ export class Laundry {
   }
 
   eligible(context: InteractionContext) {
-    return overlaps(context.pixel, this.impactBody().bounds);
+    const bounds = this.impactBody().bounds;
+    const reach =
+      this.config.appearance === 'pile' ? Math.max(0, (60 - context.pixel.bodyWidth) / 2) : 0;
+
+    return overlaps(context.pixel, {
+      ...bounds,
+      x: bounds.x - reach,
+      width: bounds.width + reach * 2,
+    });
   }
 
   // eslint-disable-next-line max-lines-per-function, complexity -- Echte Landung, freier Ausstieg, Stoffkontakt und begrenzte Bewegung verwenden ausschließlich die aktive Simulationszeit.
@@ -66,7 +79,15 @@ export class Laundry {
     const basket = this.config.appearance === 'basket';
 
     if (this.occupied && (!touching || context.input.jumpPressed)) this.occupied = false;
-    else if (basket && touching && !p.grounded && p.velocityY > 0 && p.bottom < this.art.root.y - 8)
+    else if (
+      basket &&
+      this.model.snapshot().stage < 2 &&
+      touching &&
+      !p.grounded &&
+      p.velocityY > 0 &&
+      Math.abs(p.x - this.art.root.x) < 28 &&
+      p.bottom < this.art.root.y - 8
+    )
       this.occupied = true;
     const moving = Math.abs(p.velocityX) > 1;
     const disturbing = touching && moving && (!basket || this.occupied);
@@ -79,14 +100,15 @@ export class Laundry {
     const state = this.model.snapshot();
 
     if (disturbing) this.direction = Math.sign(p.velocityX);
-    this.velocityX =
-      basket && state.stage < 2
-        ? this.occupied && moving
-          ? p.velocityX
-          : state.stage === 1
-            ? this.direction * 110
-            : 0
-        : 0;
+
+    if (state.stage === 2) this.occupied = false;
+    this.art.presentOccupant(this.occupied);
+
+    const pushingBasket = basket && state.stage < 2 && this.occupied && touching && moving;
+
+    this.velocityX = pushingBasket
+      ? basketRollingVelocity(this.velocityX, this.direction * 110, context.delta)
+      : 0;
 
     if (!basket && state.stage === 2 && this.art.root.y < this.config.floorY) {
       this.velocityX = this.art.root.x < this.config.spillX ? 130 : 0;
@@ -99,6 +121,7 @@ export class Laundry {
       state.stage,
       state.progress + this.nudgeMs / 200,
       motionPreferences.snapshot().reduced,
+      { delta: context.delta, velocityX: this.velocityX },
     );
 
     return { action: 'idle', event };
@@ -142,9 +165,16 @@ export class Laundry {
     const width =
       this.model.snapshot().stage === 2 ? 152 : this.config.appearance === 'basket' ? 80 : 96;
 
+    const scale = laundryScale(this.config.appearance);
+
     return {
       id: this.id,
-      bounds: { x: this.art.root.x - width / 2, y: this.art.root.y - 48, width, height: 48 },
+      bounds: {
+        x: this.art.root.x - (width * scale) / 2,
+        y: this.art.root.y - 48 * scale,
+        width: width * scale,
+        height: 48 * scale,
+      },
       mass: this.config.appearance === 'basket' ? 2 : 1,
       surface: 'soft',
       enabled: true,
@@ -184,6 +214,7 @@ export class Laundry {
         this.art.root.y +
         surfaceDepth(this.scene, this.art.root.x, this.art.root.y, this.config.floorY),
       imageVisualY: this.art.visualY,
+      visualWidth: this.art.visualWidth,
       velocityX: this.velocityX,
       occupied: this.occupied,
       dropping: this.dropping,
@@ -204,6 +235,7 @@ export class Laundry {
     this.model.reset();
     this.history.reset();
     this.occupied = false;
+    this.art.presentOccupant(false);
     this.velocityX = 0;
     this.direction = 1;
     this.dropping = false;

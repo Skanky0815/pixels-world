@@ -61,8 +61,10 @@ Dosen-Slot wandert von x=136 auf x=120. Quellen-PNG-Maße bleiben davon getrennt
 Die alte Baseline bleibt unverändert; die Gegenprobe erlaubt exakt diese neuen
 Bounds und prüft den Slot gesondert. Die echte Sprungroute nutzt die kleinere
 Auflage und hält vor dem Sprung über die Dose Abstand. Längere Khaki-Vorhänge
-zeichnen 216 Pixel Stoff bei unverändertem logischen Kletterbereich von 120;
-Risse bleiben an den realen Kontakten und Release-Bounds erhalten.
+zeichnen 216 Pixel Stoff. Nach Ricos Sprungprüfung umfasst auch der logische
+Kletterbereich jetzt die gesamten 216 statt früher 120 Pixel; Pixel erreicht den
+sichtbaren Stoff aus dem Sprung. Die Baseline bleibt unverändert. Risse bleiben
+an den realen Kontakten und Release-Bounds erhalten.
 
 Das aktuelle Bett besitzt ein hohes Kopfteil links, ein niedriges Fußteil rechts,
 einen gepolsterten Unterbau und vier perspektivische Beine. Sein sichtbares
@@ -126,9 +128,11 @@ Glasmaske. Parallax folgt der Kamera und ruht bei reduzierter Bewegung.
 Neutral gezeichnete Material-Master dürfen keine alten hellen Tagesstrahlen oder
 emissiv wirkenden Bildschirm-/Lampenpixel erzwingen, wenn die Quelle aus ist.
 
-Für Desktop 1366×900, Tablet 1024×768 sowie Mobile 390×844 und 844×390 sind
+Für Desktop 1366×900, Tablet 1024×768 sowie Mobile 844×390 sind
 Laufen/Springen, Heimkehr/Dialog, Versöhnung und Abschluss im tatsächlichen Spiel
-zu prüfen. Kamera-, Dialog- und Ergebnisflächen bleiben vollständig erreichbar.
+zu prüfen. Auf Touch-Geräten bei 390×844 sowie Tablet-Hochformat wird stattdessen
+die Drehsperre geprüft: laufende Runde pausiert, keine Eingaben oder Hintergrundzeit
+werden nachgeholt, Rückdrehen erhält denselben Durchlauf. Menüs bleiben bedienbar. Kamera-, Dialog- und Ergebnisflächen bleiben vollständig erreichbar.
 Emulation ersetzt keine Installation oder Speicher-/Leistungsmessung auf echten
 mobilen Geräten; diese Ergebnisse nicht aus einem Desktop-Browser ableiten.
 

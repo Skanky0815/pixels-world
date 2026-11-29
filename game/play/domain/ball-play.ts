@@ -1,4 +1,4 @@
-export const BALL_PLAY_DURATION = 4200;
+export const BALL_PLAY_DURATION = 8400;
 const PHASES = [
   'look',
   'tap-right',
@@ -34,9 +34,20 @@ export class BallPlay {
     return Object.freeze({
       active: this.started && this.elapsedMs < BALL_PLAY_DURATION,
       elapsedMs: this.elapsedMs,
-      phase: phaseAt(this.elapsedMs),
+      phase: phaseAt(ballPlayTime(this.elapsedMs)),
     });
   }
+}
+
+/** Repeat the active play; the final return brings the ball home exactly at Sara's entry. */
+function ballPlayTime(time: number) {
+  const elapsed = Math.max(0, Math.min(BALL_PLAY_DURATION, time));
+
+  if (elapsed === BALL_PLAY_DURATION) return 3000;
+
+  if (elapsed >= BALL_PLAY_DURATION - 800) return 1800 + elapsed - (BALL_PLAY_DURATION - 800);
+
+  return elapsed % 3000;
 }
 
 function phaseAt(time: number): BallPlayPhase {
@@ -48,6 +59,9 @@ function phaseAt(time: number): BallPlayPhase {
 /** Approved mockup profile: roll right, turn, play back left, turn and catch. */
 // eslint-disable-next-line max-lines-per-function -- Figur, Ball und Richtungswechsel werden aus derselben aktiven Zeit abgeleitet.
 export function ballPlayPose(time: number, reduced: boolean) {
+  const elapsed = time;
+
+  time = ballPlayTime(time);
   const phase = phaseAt(time);
   const progress = clamp((time - 700) / 800, 0, 1) - clamp((time - 1800) / 800, 0, 1);
   const paw = !reduced && ['tap-right', 'tap-left', 'catch'].includes(phase);
@@ -59,7 +73,7 @@ export function ballPlayPose(time: number, reduced: boolean) {
     ball: reduced ? 0 : 48 * progress,
     step: reduced ? 0 : 4 * Math.sin(Math.PI * progress),
     faceLeft: reduced || time < 1100 || time >= 2200,
-    alignment: reduced ? 0 : clamp(time / 400, 0, 1),
+    alignment: reduced ? 0 : clamp(elapsed / 400, 0, 1),
   });
 }
 

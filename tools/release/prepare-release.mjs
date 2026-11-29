@@ -6,11 +6,12 @@ import { log } from 'node:console';
 import { Buffer } from 'node:buffer';
 import { GitHub, Manifest } from 'release-please';
 import { Version } from 'release-please/build/src/version.js';
+import { PrereleaseVersioningStrategy } from 'release-please/build/src/versioning-strategies/prerelease.js';
 
 const manifestPath = '.release-please-manifest.json';
 const configPath = 'release-please-config.json';
 const versionFiles = [manifestPath, 'CHANGELOG.md', 'package.json', 'package-lock.json'];
-const stableVersion = /^\d+\.\d+\.\d+$/;
+const releaseVersion = /^\d+\.\d+\.\d+(?:-beta\.[1-9]\d*)?$/;
 const contentsText = (api, path, ref) =>
   Buffer.from(api(`contents/${path}?ref=${ref}`).content, 'base64').toString();
 const requireThat = (condition, message) => {
@@ -47,14 +48,18 @@ export function recoveryBase(api, sha, config, version) {
       JSON.stringify(Object.keys(config.packages)) === '["."]',
     'Release-Vorbereitung unterstützt nur ein Root-Paket mit v-Tags.',
   );
-  requireThat(stableVersion.test(version), 'Keine eindeutige stabile Manifestversion.');
+  requireThat(releaseVersion.test(version), 'Keine eindeutige stabile oder Beta-Manifestversion.');
+  const prerelease = Boolean(Version.parse(version).preRelease);
   const tags = api(`git/matching-refs/tags/v${version}`, { paginate: true });
   const releases = api('releases?per_page=100', { paginate: true });
   const tagExists = tags.some((tag) => tag.ref === `refs/tags/v${version}`);
   const matching = releases.filter((release) => release.tag_name === `v${version}`);
   if (tagExists || matching.length) {
     requireThat(
-      tagExists && matching.length === 1 && !matching[0].draft && !matching[0].prerelease,
+      tagExists &&
+        matching.length === 1 &&
+        !matching[0].draft &&
+        matching[0].prerelease === prerelease,
       'Manifestversion ist nur teilweise oder uneindeutig veröffentlicht.',
     );
     return undefined;
@@ -83,7 +88,10 @@ export function recoveryBase(api, sha, config, version) {
   const published = releases
     .filter(
       (release) =>
-        !release.draft && !release.prerelease && /^v\d+\.\d+\.\d+$/.test(release.tag_name),
+        !release.draft &&
+        release.tag_name.startsWith('v') &&
+        releaseVersion.test(release.tag_name.slice(1)) &&
+        release.prerelease === Boolean(Version.parse(release.tag_name.slice(1)).preRelease),
     )
     .sort((a, b) => Version.parse(b.tag_name.slice(1)).compare(Version.parse(a.tag_name.slice(1))));
   const latest = published[0];
@@ -112,7 +120,12 @@ export function recoveryBase(api, sha, config, version) {
     'Changelog enthält zusätzliche Änderungen außerhalb des unveröffentlichten Abschnitts.',
   );
   const previous = Version.parse(version);
-  const next = new Version(previous.major, previous.minor, previous.patch + 1).toString();
+  const next = new PrereleaseVersioningStrategy({
+    prerelease: config.prerelease === true,
+    prereleaseType: config['prerelease-type'] ?? 'beta.1',
+  })
+    .bump(previous, [])
+    .toString();
   return { sha: baseline, version: next, tag: latest.tag_name };
 }
 

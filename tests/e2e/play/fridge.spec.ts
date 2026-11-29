@@ -12,7 +12,8 @@ async function enter(page: Page) {
 
   expect(fridge(hanging).fridge?.state).toBe('hanging');
   expect(hanging.pixel.visible).toBe(true);
-  expect(hanging.pixel.visualFrame).toBe(15);
+  expect(hanging.pixel.visualTexture).toBe('overhaul-pixel-movement');
+  expect(hanging.pixel.visualFrame).toBe(6);
   await page.clock.runFor(200);
   expect((await observe(page)).pixel.x).toBeCloseTo(hanging.pixel.x, 1);
   await until(page, (s) => fridge(s).fridge?.state === 'opening');

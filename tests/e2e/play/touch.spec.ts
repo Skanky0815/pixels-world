@@ -2,7 +2,7 @@ import { test, expect, state, until } from '../support/support';
 import { startTouch } from '../support/touch-support';
 import { seedRoundRandom, useIdleFrames, advanceRoundTo } from '../support/round-clock';
 
-test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
 test(
   'Touch: Start sowie Bewegung und Sprung mit zwei Fingern',
@@ -109,12 +109,15 @@ test('Touch: Rotation löst Finger, behält die Runde und alle Ziele passen in d
 
   await touch.press('right');
   await page.clock.runFor(100);
-  await page.setViewportSize({ width: 844, height: 390 });
+  await page.setViewportSize({ width: 667, height: 375 });
   await page.clock.runFor(100);
   expect((await state(page)).generation).toBe(before.generation);
   await expect(page.locator('[data-control="right"]')).toHaveAttribute('aria-pressed', 'false');
   await touch.cancel();
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.orientation-guard')).toBeVisible();
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator('.orientation-guard')).toBeHidden();
   const dimensions = await page.locator('[data-control]').evaluateAll((buttons) =>
     buttons.map((button) => ({
       hidden: (button as HTMLButtonElement).hidden,

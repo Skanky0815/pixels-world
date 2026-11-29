@@ -431,14 +431,14 @@ html:not(.follow-camera) #game > .room-selection-return {
   }
 }
 
-/* A finished compact round places its album notice above the input row. */
-@media (orientation: landscape) and (max-height: 380px) {
+/* Finished touch rounds keep notices beside the result, clear of dialogue and menu. */
+@media (orientation: landscape) and (max-height: 550px) {
   .follow-camera body main:has(#play-area):has(.mobile-result:not([hidden])) {
     #play-area .album-banner {
       top: var(--overlay-top);
       bottom: auto;
       left: calc(50% + var(--camera-pixel-half, 48px) + var(--overlay-gap));
-      right: var(--overlay-right);
+      right: calc(var(--overlay-right) + 52px);
       width: auto;
       max-width: none;
       min-height: 0;

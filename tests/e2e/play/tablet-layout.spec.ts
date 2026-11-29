@@ -46,7 +46,7 @@ async function waitForCanvasFit(page: Page) {
     .toMatchObject({ fit: true });
 }
 
-async function tabletGeometry(page: Page, landscape: boolean) {
+async function tabletGeometry(page: Page) {
   await waitForCanvasFit(page);
   const room = await bounds(page, '#game');
   const content = await bounds(page, '#game-content');
@@ -65,18 +65,15 @@ async function tabletGeometry(page: Page, landscape: boolean) {
   expect(canvas.x + canvas.width).toBeLessThanOrEqual(room.x + room.width + 4);
   expect(canvas.y).toBeGreaterThanOrEqual(room.y - 4);
   expect(canvas.y + canvas.height).toBeLessThanOrEqual(room.y + room.height + 4);
-  expect((await state(page)).camera.zoom).toBe(landscape ? 1.35 : 1);
+  expect((await state(page)).camera.zoom).toBe(1.35);
   expect(room).toEqual(content);
-  const header = await bounds(page, 'main > header');
-  const footer = await bounds(page, 'main > footer');
-
-  expect(header.y + header.height).toBeLessThanOrEqual(content.y);
-  expect(content.y + content.height).toBeLessThanOrEqual(footer.y);
-  expect(footer.y + footer.height).toBeLessThanOrEqual(page.viewportSize()!.height + 1);
+  expect(room).toEqual({ x: 0, y: 0, ...page.viewportSize()! });
+  await expect(page.locator('main > header h1')).toBeHidden();
+  await expect(page.locator('main > footer')).toBeHidden();
   expect(await page.locator('canvas').evaluate((n) => getComputedStyle(n).imageRendering)).toBe(
     'pixelated',
   );
-  await expect(page.locator('.mobile-hud')).toBeVisible();
+  await expect(page.locator('.mobile-hud')).toBeHidden();
   expect((await state(page)).charmDisplay.canvasTextVisible).toBe(false);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
@@ -119,29 +116,25 @@ test.describe('Tablet-Touch-Oberfläche', () => {
       await startTablet(page);
       const before = await state(page);
 
-      await tabletGeometry(page, true);
+      await tabletGeometry(page);
       await tabletMenu(page);
       await page.setViewportSize({ width: viewport.height, height: viewport.width });
-      await page.clock.runFor(64);
-      await tabletGeometry(page, false);
-      await tabletMenu(page);
-      await test
-        .info()
-        .attach('tablet-hochformat', { body: await page.screenshot(), contentType: 'image/png' });
+      await expect(page.locator('.orientation-guard')).toBeVisible();
+      const paused = await state(page);
+
+      await page.clock.runFor(2000);
+      expect((await state(page)).round.elapsedMs).toBe(paused.round.elapsedMs);
       expect((await state(page)).generation).toBe(before.generation);
-      expect((await state(page)).goal).toEqual(before.goal);
-      await page.locator('[data-control="jump"]').tap();
-      await until(page, (s) => !s.pixel.grounded);
-      await until(page, (s) => s.pixel.grounded);
-      await reset(page);
-      await tabletGeometry(page, false);
       await page.setViewportSize(viewport);
+      await expect(page.locator('.orientation-guard')).toBeHidden();
       await page.clock.runFor(64);
-      await tabletGeometry(page, true);
+      await tabletGeometry(page);
+      await reset(page);
+      await tabletGeometry(page);
       await test
         .info()
         .attach('tablet-querformat', { body: await page.screenshot(), contentType: 'image/png' });
-      await page.setViewportSize({ width: 390, height: 844 });
+      await page.setViewportSize({ width: 844, height: 390 });
       const phone = await bounds(page, '[data-control="right"]');
 
       expect(phone.width).toBe(48);
@@ -153,9 +146,11 @@ test.describe('Tablet-Touch-Oberfläche', () => {
 test.describe('Hybrid-Gerät', () => {
   test.use({ hasTouch: true, isMobile: false, viewport: { width: 1440, height: 900 } });
 
-  test('Breiter Touch-Laptop behält Touch-HUD und Tastaturbedienung', async ({ page }) => {
+  test('Breiter Touch-Laptop behält transparente Eingaben und Tastaturbedienung', async ({
+    page,
+  }) => {
     await startTablet(page);
-    await tabletGeometry(page, true);
+    await tabletGeometry(page);
     const before = await state(page);
 
     await page.keyboard.down('ArrowRight');
@@ -163,7 +158,7 @@ test.describe('Hybrid-Gerät', () => {
     await page.keyboard.up('ArrowRight');
     await page.locator('[data-control="jump"]').click();
     await until(page, (s) => !s.pixel.grounded);
-    await tabletGeometry(page, true);
+    await tabletGeometry(page);
     expect((await state(page)).generation).toBe(before.generation);
   });
 });

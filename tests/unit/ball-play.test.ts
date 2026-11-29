@@ -62,3 +62,28 @@ test('Gespiegelte Fundorte begrenzen Ball und Kontaktfläche auf das Regal', () 
     }
   }
 });
+
+// eslint-disable-next-line max-lines-per-function -- Späte Wiederholungen dürfen weder den Ballweg noch Pixels bereits abgeschlossene Ausrichtung zurücksetzen.
+test('Ballspiel wiederholt sich bis zur Heimkehr und endet ohne Positionssprung', () => {
+  for (const time of [4500, 5200, 6800, 7500]) {
+    const repeated = ballPlayPose(time, false);
+    const first = ballPlayPose(time % 3000, false);
+
+    assert.equal(repeated.ball, first.ball);
+    assert.equal(repeated.frame, first.frame);
+    assert.equal(repeated.alignment, 1);
+    assert.notEqual(repeated.phase, 'settle');
+  }
+
+  for (const boundary of [3000, 6000, BALL_PLAY_DURATION - 800, BALL_PLAY_DURATION]) {
+    const before = ballPlayPose(boundary - 1, false);
+    const after = ballPlayPose(boundary, false);
+
+    assert.ok(Math.abs(before.ball - after.ball) < 0.1);
+    assert.ok(Math.abs(before.step - after.step) < 0.1);
+    assert.equal(after.alignment, 1);
+  }
+
+  assert.equal(ballPlayPose(BALL_PLAY_DURATION, false).phase, 'settle');
+  assert.equal(ballPlayPose(BALL_PLAY_DURATION, false).ball, 0);
+});

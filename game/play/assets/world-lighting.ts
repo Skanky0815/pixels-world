@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { drawCeilingLight, paintCeilingLight, drawWallSwitch } from './ceiling-light';
 import type { RoomDefinition } from '../content/definitions';
 import type { LampLight } from './character-rendering';
 import type { RoundSnapshot } from '../domain/round-controller';
@@ -11,6 +12,7 @@ import {
 } from './daylight';
 import { windowPanes } from './window-panes';
 import { monitorLightBounds } from './monitor-view';
+import { backdropPadding } from '../follow-camera-preview';
 
 export interface Lighting {
   mode: LightMode;
@@ -19,10 +21,20 @@ export interface Lighting {
   window: boolean;
   lamp: boolean;
   monitor: boolean;
+  ceiling: number;
 }
 
+// eslint-disable-next-line max-lines-per-function -- Alle Standardwerte des gemeinsamen Lichtzustands stehen in einer vollständigen Initialisierung.
 export function defaultLighting(): Lighting {
-  return { mode: 'day', automatic: true, time: 0, window: true, lamp: true, monitor: true };
+  return {
+    mode: 'day',
+    automatic: true,
+    time: 0,
+    window: true,
+    lamp: true,
+    monitor: true,
+    ceiling: 0,
+  };
 }
 
 const lightingStates = new WeakMap<Phaser.Scene, Lighting>();
@@ -83,17 +95,25 @@ function paint(
   room: RoomDefinition,
   lamps: readonly LampLight[],
   state: Lighting,
+  padding: number,
 ) {
-  ctx.clearRect(0, 0, room.width, room.height);
+  const width = room.width + padding * 2;
+  const height = room.height + padding;
+
+  ctx.save();
+  ctx.translate(padding, 0);
+  ctx.clearRect(-padding, 0, width, height);
   ctx.fillStyle = colorCss(daylightAt(state.time).ambient);
-  ctx.fillRect(0, 0, room.width, room.height);
+  ctx.fillRect(-padding, 0, width, height);
 
   if (state.window) windowLight(ctx, room, state.time);
 
   if (state.lamp) paintLamps(ctx, lamps);
 
   if (state.monitor) paintMonitor(ctx, room);
+  paintCeilingLight(ctx, room, state.ceiling, padding);
   clearWindowTint(ctx, room);
+  ctx.restore();
 }
 
 // eslint-disable-next-line max-lines-per-function -- Maske, Bedienung und echte Lampenbewegung werden mit derselben Szene aufgebaut und vollständig abgemeldet.
@@ -104,9 +124,16 @@ export function installWorldLighting(
   state: Lighting = defaultLighting(),
 ) {
   lightingStates.set(scene, state);
-  const advance = (round: RoundSnapshot, delta: number) => {
+  drawCeilingLight(scene, room);
+  const rocker = drawWallSwitch(scene, room);
+
+  const advance = (round: RoundSnapshot, goalProgress: number, delta: number, lightOn: boolean) => {
+    rocker.setRotation(lightOn ? 0.1 : -0.1);
+
+    if (lightOn) state.ceiling = Math.min(1, state.ceiling + Math.max(0, delta) / 500);
+
     if (!state.automatic) return;
-    state.time = roundDaylightTime(round, state.time, delta);
+    state.time = roundDaylightTime(round, goalProgress);
     state.mode = DAYLIGHT_STOPS[Math.min(3, Math.floor(state.time))].mode;
   };
 
@@ -114,11 +141,12 @@ export function installWorldLighting(
   const key = `overhaul-light-${scene.sys.settings.key}`;
 
   if (scene.textures.exists(key)) scene.textures.remove(key);
-  const texture = scene.textures.createCanvas(key, room.width, room.height);
+  const padding = backdropPadding(room.width);
+  const texture = scene.textures.createCanvas(key, room.width + padding * 2, room.height + padding);
 
   if (!texture) throw new Error('Lichtmaske konnte nicht erstellt werden');
   const overlay = scene.add
-    .image(0, 0, key)
+    .image(-padding, 0, key)
     .setOrigin(0)
     .setDepth(13.5)
     .setBlendMode(Phaser.BlendModes.MULTIPLY);
@@ -143,7 +171,7 @@ export function installWorldLighting(
     if (signature === previous) return;
     previous = signature;
     scene.events.emit('window-daylight', daylightAt(state.mode === 'off' ? 0 : state.time));
-    paint(texture.context, room, current, state);
+    paint(texture.context, room, current, state, padding);
     texture.refresh();
   };
 

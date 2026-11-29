@@ -19,10 +19,10 @@
       "logicalHeight": 26,
       "density": 2,
       "baselinePath": "assets/objects/bedroom/bedroom-curtain-tear.png",
-      "source": "sources/bedroom-curtain-source-v2.png",
-      "columns": 2,
+      "source": "sources/curtain-tears-overlay-source-v2.png",
+      "columns": 1,
       "rows": 1,
-      "cell": 1
+      "cell": 0
     },
     {
       "key": "sleep-pad",
@@ -365,10 +365,10 @@
       "logicalHeight": 20,
       "density": 4,
       "baselinePath": "assets/objects/curtain/curtain-tear.png",
-      "source": "sources/curtains-source-v1.png",
-      "columns": 2,
-      "rows": 2,
-      "cell": 2
+      "source": "sources/curtain-tears-overlay-source-v2.png",
+      "columns": 1,
+      "rows": 1,
+      "cell": 0
     },
     {
       "key": "dish-cup",

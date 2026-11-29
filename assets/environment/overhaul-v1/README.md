@@ -276,3 +276,22 @@ Die Export-PNGs behalten unveränderte binäre Alpha-/Maßverträge. Im Spiel gl
 `contour-smoothing.ts` die Konturen einmalig zusammen mit den Figuren. Die
 [Renderingstrategie](../../rendering-strategy.md#freigegebene-konturglättung)
 beschreibt die25/50/75%-Abdeckung, Atlasgrenzen, Cache und DEV-Vergleich.
+
+## Vorhangrisse ohne Stoffpatch
+
+Beide Riss-Texturen verwenden `sources/curtain-tears-overlay-source-v2.png`:
+nur dunkle Einschnitte mit einzelnen neutralen Fransen auf transparentem Grund,
+keine farbigen Stoffstücke. [Prompt und Referenzrollen](sources/curtain-tears-overlay-prompt-v2.md)
+sind erhalten; der vorhandene Katalogexport erzeugt beide benötigten Rastermaße.
+Risse werden nur innerhalb der sichtbaren Stoffinnenfläche verteilt und folgen
+dem Vorhang auch beim kurzen Ausweichen nach Fremdtreffern.
+
+## Längere Liegefläche und niedrigere Beine · 29.11.2026
+
+Der v5-Master bleibt die Materialreferenz. Der Raum verwendet nun eine 300 Pixel
+lange Auflage ab x=344, y=386. Die Bildprojektion beginnt 44 Pixel darüber und
+endet weiterhin an der vorderen Bodenebene y=486: längere Liegefläche, niedrigere
+Beine, unveränderter Fußkontakt. Unter der physischen Auflage bleiben 60 Pixel
+für Pixels 52 Pixel hohen Körper. Die historischen v5-Anker oben beschreiben
+die frühere Raumdarstellung. Die Größenprobe mit liegender Sara ist ein separater
+Entwurf und keine Aufnahme aus dem Spiel.

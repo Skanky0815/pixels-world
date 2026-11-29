@@ -11,7 +11,7 @@ test('Master-Figurentexturen bleiben im Pilotbudget und unter 2048 Pixeln je Ach
     'assets/pixel/overhaul-pilot-v1/movement-v1.png',
     'assets/pixel/overhaul-pilot-v1/interactions-v1.png',
     'assets/pixel/overhaul-pilot-v1/charm-v1.png',
-    'assets/sara/overhaul-proportions-v2/sara-idle-walk-v1.png',
+    'assets/sara/unified-v1/sara-base-v1.png',
   ];
   let decoded = 0;
   let download = 0;
@@ -27,28 +27,28 @@ test('Master-Figurentexturen bleiben im Pilotbudget und unter 2048 Pixeln je Ach
 });
 
 test('New Sara proportions retain complete silhouettes, fixed soles and a stable torso across idle and walk', () => {
-  const directory = 'assets/sara/overhaul-proportions-v2/';
-  const data = JSON.parse(fs.readFileSync(`${directory}animation-metadata-v1.json`, 'utf8'));
-  const sheet = PNG.sync.read(fs.readFileSync(`${directory}sara-idle-walk-v1.png`));
-  assert.equal(sheet.width, 1536);
-  assert.equal(sheet.height, 1728);
+  const directory = 'assets/sara/unified-v1/';
+  const data = JSON.parse(fs.readFileSync(`${directory}metadata-v1.json`, 'utf8')).base;
+  const sheet = PNG.sync.read(fs.readFileSync(`${directory}sara-base-v1.png`));
+  assert.equal(sheet.width, 1280);
+  assert.equal(sheet.height, 2048);
   assert.equal(data.idleVisibleHeight * data.displayScale, 240);
   assert.equal(new Set(data.clips.walk.frames).size, 8);
   const torsoCenters = [];
   for (let frame = 0; frame < data.frames; frame++) {
-    let left = 384,
+    let left = 320,
       right = -1,
-      top = 576,
+      top = 512,
       bottom = -1;
     const torsoRows = [];
-    for (let y = 0; y < 576; y++) {
-      let rowLeft = 384,
+    for (let y = 0; y < 512; y++) {
+      let rowLeft = 320,
         rowRight = -1;
-      for (let x = 0; x < 384; x++) {
+      for (let x = 0; x < 320; x++) {
         const alpha =
           sheet.data[
-            ((Math.floor(frame / data.columns) * 576 + y) * sheet.width +
-              (frame % data.columns) * 384 +
+            ((Math.floor(frame / data.columns) * 512 + y) * sheet.width +
+              (frame % data.columns) * 320 +
               x) *
               4 +
               3
@@ -62,10 +62,10 @@ test('New Sara proportions retain complete silhouettes, fixed soles and a stable
         rowLeft = Math.min(rowLeft, x);
         rowRight = Math.max(rowRight, x);
       }
-      if (y >= 275 && y <= 309 && rowRight >= rowLeft) torsoRows.push((rowLeft + rowRight) / 2);
+      if (y >= 231 && y <= 265 && rowRight >= rowLeft) torsoRows.push((rowLeft + rowRight) / 2);
     }
-    assert.ok(left > 2 && right < 381 && top > 2, `Cropped silhouette ${frame}`);
-    assert.equal(bottom, 539, `Floating supporting boot ${frame}`);
+    assert.ok(left > 2 && right < 317 && top > 2, `Cropped silhouette ${frame}`);
+    assert.equal(bottom, 495, `Floating supporting boot ${frame}`);
     if (frame === 0) assert.equal(bottom - top + 1, 480);
     assert.equal(torsoRows.length, 35, `Incomplete hoodie ${frame}`);
     torsoCenters.push(torsoRows.reduce((sum, value) => sum + value, 0) / torsoRows.length);

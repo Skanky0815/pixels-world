@@ -1,59 +1,64 @@
 import type Phaser from 'phaser';
 import type { EndingPose } from '../domain/ending-presentation';
 import type { RenderedFrame } from './character-rendering';
-import data from '../../../assets/sara/production-v1/metadata-v1.json';
-import reactions from '../../../assets/sara/production-v1/sara-reactions-0-v1.png?url';
-import ending0 from '../../../assets/sara/production-v1/sara-endings-0-v1.png?url';
-import ending1 from '../../../assets/sara/production-v1/sara-endings-1-v1.png?url';
+import data from '../../../assets/sara/unified-v1/metadata-v1.json';
+import reactions from '../../../assets/sara/unified-v1/sara-reactions-v1.png?url';
+import contacts from '../../../assets/sara/unified-v1/sara-contacts-v1.png?url';
+import actions from '../../../assets/sara/unified-v1/sara-actions-v1.png?url';
 
 export function preloadSaraProduction(scene: Phaser.Scene) {
   scene.load.spritesheet('sara-reactions-v2', reactions, data.sets['reactions-0']);
-  scene.load.spritesheet('sara-ending-0-v2', ending0, data.sets['endings-0']);
-  scene.load.spritesheet('sara-ending-1-v2', ending1, data.sets['endings-1']);
+  scene.load.spritesheet('sara-ending-0-v2', contacts, data.sets['contacts-0']);
+  scene.load.spritesheet('sara-switch-v1', actions, data.sets['actions-0']);
 }
 
 const reactionGeometry = {
   texture: 'sara-reactions-v2',
-  origin: data.sets['reactions-0'].origin,
-  scale: data.sets['reactions-0'].displayScale,
-  frameRate: 3,
+  origin: data.base.origin,
+  scale: data.base.displayScale,
   repeat: 0,
 };
 
+// eslint-disable-next-line max-lines-per-function -- Alle Reaktionen teilen den neuen Master, dieselbe Geometrie und ihre echte aktive Zeit.
 export function reactionClips() {
   return Object.fromEntries(
     ['calm', 'annoyed', 'angry'].map((name) => [
       `sara-react-${name}`,
-      { ...reactionGeometry, frames: data.clips[name as 'calm'].frames },
+      {
+        ...reactionGeometry,
+        frameRate: data.clips[name as 'calm'].frameRate,
+        frames: data.clips[name as 'calm'].frames,
+      },
     ]),
   );
 }
 
-function rendered(
-  texture: string,
-  frame: number,
-  set: (typeof data.sets)['endings-0'],
-): RenderedFrame {
-  return { texture, frame, scale: set.displayScale, origin: set.origin };
+const contactFrames: Record<'head' | 'belly', Record<number, number>> = {
+  head: { 6: 0, 7: 1, 8: 2, 9: 3, 16: 4, 17: 5, 18: 6, 11: 7 },
+  belly: { 0: 8, 1: 9, 2: 10, 3: 11, 6: 12, 7: 13, 8: 14, 5: 15 },
+};
+const sulkFrames: Record<number, number> = { 12: 0, 16: 1, 17: 2, 18: 3, 14: 4, 15: 5 };
+
+function rendered(texture: string, frame: number): RenderedFrame {
+  return { texture, frame, scale: data.base.displayScale, origin: data.base.origin };
 }
 
-// eslint-disable-next-line max-lines-per-function -- Vollständige Abschlussposen folgen denselben semantischen Kopf-/Bauch-/Misserfolgsframes wie der bestehende Ablauf.
 export function saraEndingFrame(pose: EndingPose): RenderedFrame {
-  if (pose.kind === 'sulk')
-    return rendered('sara-reactions-v2', pose.frame < 14 ? 9 : 10, data.sets['reactions-0']);
-  const source =
-    pose.kind === 'head'
-      ? [0, 1, 2, 4, 5, data.contacts.head.restingFrame][Math.max(0, Math.min(5, pose.frame - 6))]
-      : [0, 1, 2, 8, 9, 11][Math.max(0, Math.min(5, pose.frame))];
-  const second = source >= 8;
+  if (pose.kind === 'sulk') return rendered('sara-switch-v1', sulkFrames[pose.frame] ?? 5);
 
   return rendered(
-    `sara-ending-${second ? 1 : 0}-v2`,
-    source % 8,
-    data.sets[second ? 'endings-1' : 'endings-0'],
+    'sara-ending-0-v2',
+    contactFrames[pose.kind][pose.frame] ?? data.contacts[pose.kind].restingFrame,
   );
 }
 
 export function saraContactGap(pose: EndingPose) {
   return pose.kind === 'sulk' ? pose.gap : data.contacts[pose.kind].gap;
+}
+
+export function saraSwitchFrame(progress: number): RenderedFrame {
+  const frames = data.clips.switch.frames;
+  const index = Math.max(0, Math.min(frames.length - 1, Math.floor(progress * frames.length)));
+
+  return rendered('sara-switch-v1', frames[index]);
 }

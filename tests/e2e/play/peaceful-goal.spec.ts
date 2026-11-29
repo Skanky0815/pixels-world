@@ -3,7 +3,7 @@ import { climbToBall } from './goal-support';
 import { changeLanguage } from '../support/pause-support';
 import { PEACEFUL_GOAL_LINES } from '../../../game/play/content/peaceful-goal';
 import { copy, resolveText } from '../../../game/shared/i18n/locale';
-import saraProduction from '../../../assets/sara/production-v1/metadata-v1.json' with { type: 'json' };
+import saraProduction from '../../../assets/sara/unified-v1/metadata-v1.json' with { type: 'json' };
 
 test(
   'Friedlicher Fund: sofortiger Satz, Sprachwechsel und Abschluss ohne Minispiel',

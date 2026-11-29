@@ -4,7 +4,7 @@ export const CHARM_ACTIONS = {
     moment: 'Anschmiegen nach einer geschafften Folge',
     approach: 700,
     cycle: 2800,
-    x: 52,
+    x: 64,
   },
   headbutt: {
     label: 'Köpfchen geben',

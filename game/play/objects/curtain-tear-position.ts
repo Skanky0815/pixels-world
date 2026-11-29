@@ -5,6 +5,14 @@ export interface TearMark {
   readonly y: number;
 }
 
+/** Transparent hems and side fringes are outside the usable fabric surface. */
+export function curtainFabricArea(area: Bounds): Bounds {
+  const x = Math.min(area.width / 4, Math.max(2, Math.ceil(area.width * 0.12)));
+  const y = Math.min(area.height / 4, Math.max(2, Math.ceil(area.height * 0.03)));
+
+  return { x: area.x + x, y: area.y + y, width: area.width - x * 2, height: area.height - y * 2 };
+}
+
 export function curtainTearSize(area: Bounds, maximumMarks = 1) {
   const normal = { width: Math.min(24, area.width), height: Math.min(40, area.height) };
   const capacity =

@@ -51,7 +51,7 @@ for (const room of ['living-room', 'cozy-remix']) {
     await expectActiveAudio(page, 0.56, true);
     const active = await state(page);
 
-    expect(active.pixel).toMatchObject({ animation: 'retch', bodyWidth: 52, bodyHeight: 52 });
+    expect(active.pixel).toMatchObject({ animation: 'retch', bodyWidth: 24, bodyHeight: 52 });
     expect(active.albumDiscovery).toBeNull();
     await until(page, (s) => s.pixel.animationFrame !== active.pixel.animationFrame);
 

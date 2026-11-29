@@ -91,7 +91,7 @@ async function clearDialogue(page: Page) {
     (await page.locator('.mobile-dialogue').getAttribute('data-dialogue-side')) === 'right';
   const panel = (await page.locator('.mobile-dialogue').boundingBox())!;
   const canvas = (await page.locator('canvas').boundingBox())!;
-  const { inputs, below } = await dialogueControlBounds(page, s.result !== null);
+  const { inputs } = await dialogueControlBounds(page, s.result !== null);
   const viewLeft = s.camera.x + (s.camera.width - s.camera.width / s.camera.zoom) / 2;
   const actorLeft = Math.min(
     s.pixel.visualX - s.pixel.displayWidth / 2,
@@ -109,31 +109,16 @@ async function clearDialogue(page: Page) {
   if (rightSide) expect(canvas.x + canvas.width - panel.x - panel.width).toBeCloseTo(8, 0);
   else expect(panel.x - canvas.x).toBeCloseTo(8, 0);
 
-  if (page.viewportSize()!.height <= 380) {
-    const actorRight = Math.max(
-      s.pixel.visualX + s.pixel.displayWidth / 2,
-      s.sara.x + s.sara.displayHeight / 3,
-    );
-    const screenRight =
-      canvas.x + ((actorRight - viewLeft) * s.camera.zoom * canvas.width) / s.camera.width;
-
-    if (rightSide) {
-      expect(Math.max(...inputs.map((box) => box.x + box.width)) + 4).toBeLessThanOrEqual(
-        screenLeft,
-      );
-      expect(Math.max(...inputs.map((box) => box.x + box.width)) + 7).toBeLessThanOrEqual(panel.x);
-    } else {
-      expect(screenRight + 4).toBeLessThanOrEqual(Math.min(...inputs.map((box) => box.x)));
-      expect(panel.x + panel.width + 7).toBeLessThanOrEqual(
-        Math.min(...inputs.map((box) => box.x)),
-      );
-    }
-
-    for (const box of inputs) {
-      expect(box.y).toBeGreaterThanOrEqual(canvas.y);
-      expect(box.y + box.height).toBeLessThanOrEqual(canvas.y + canvas.height);
-    }
-  } else expect(panel.y + panel.height + 7).toBeLessThanOrEqual(below.y);
+  for (const box of inputs) {
+    expect(box.y).toBeGreaterThanOrEqual(canvas.y);
+    expect(box.y + box.height).toBeLessThanOrEqual(canvas.y + canvas.height);
+    expect(
+      panel.x + panel.width + 7 <= box.x ||
+        box.x + box.width + 7 <= panel.x ||
+        panel.y + panel.height + 7 <= box.y ||
+        box.y + box.height + 7 <= panel.y,
+    ).toBe(true);
+  }
 
   if (rightSide) {
     const actorRight = Math.max(

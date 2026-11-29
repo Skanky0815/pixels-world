@@ -119,7 +119,7 @@ test(
     expect(complete.sara.animationKey).toBe('sara-ending-belly');
     await expectEndingPause(page);
     await until(page, (s) => s.ending.complete);
-    expect((await state(page)).sara.frame).toBe(3);
+    expect((await state(page)).sara.frame).toBe(15);
     await page.screenshot({ path: test.info().outputPath('foreground-belly-contact.png') });
     await expectResult(page, 'success');
     expect(await page.evaluate(() => Object.isFrozen(window.__pixelTest?.reconciliation))).toBe(
@@ -223,9 +223,9 @@ test(
     expect(failed.chaos).toEqual(frozen.chaos);
     expect(failed.objects).toEqual(frozen.objects);
     expect(failed.ending.kind).toBe('sulk');
-    expect((await state(page)).sara.texture).toBe('sara-reactions-v2');
+    expect((await state(page)).sara.texture).toBe('sara-switch-v1');
     expect((await state(page)).sara.animationKey).toBe('sara-ending-sulk');
-    expect((await state(page)).sara.frame).toBe(10);
+    expect((await state(page)).sara.frame).toBe(5);
     expect((await state(page)).sara.soleY).toBe(486);
     const held = (await state(page)).sara;
 
@@ -377,7 +377,7 @@ async function expectEndingPause(page: Page) {
   const reduced = page.getByRole('checkbox', { name: 'Bewegung reduzieren' });
 
   await reduced.check();
-  expect((await state(page)).sara.frame).toBe(3);
+  expect((await state(page)).sara.frame).toBe(15);
   expect((await state(page)).pixel.visualX).toBe(paused.pixel.visualX);
   await page.clock.runFor(1000);
   expect((await state(page)).ending).toEqual(paused.ending);

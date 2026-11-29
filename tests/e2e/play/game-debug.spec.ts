@@ -177,7 +177,7 @@ test('Debug: gleicher Seed wiederholt Reaktion und erste Pfeileingabe', async ({
 
 // eslint-disable-next-line max-lines-per-function -- Die deklarative Gruppe begrenzt die Geräteemulation auf diesen mobilen Debug-Ablauf.
 test.describe('Debug auf Touch-Geräten', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
   test('Footer öffnet einen lesbaren Dialog; Szenarien funktionieren per Touch', async ({
     page,
@@ -192,7 +192,12 @@ test.describe('Debug auf Touch-Geräten', () => {
     await untilDebug(page, (s) => s.reconciliation.stage === 'reading');
     const bounds = await dialog(page).boundingBox();
 
-    expect(bounds && bounds.x >= 0 && bounds.width <= 390 && bounds.height <= 844).toBe(true);
+    expect(
+      bounds &&
+        bounds.x >= 0 &&
+        bounds.width <= page.viewportSize()!.width &&
+        bounds.height <= page.viewportSize()!.height,
+    ).toBe(true);
     await testInfo.attach('mobile-debug-dialog', {
       body: await dialog(page).screenshot(),
       contentType: 'image/png',
@@ -210,7 +215,7 @@ for (const [mobile, hasTouch] of [
     test.use({
       hasTouch,
       isMobile: mobile,
-      viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 },
+      viewport: mobile ? { width: 844, height: 390 } : { width: 1280, height: 900 },
     });
     test('Vier Herzen bleiben dem gespielten Grad zugeordnet', async ({
       page,

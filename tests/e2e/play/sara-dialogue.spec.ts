@@ -21,7 +21,7 @@ for (const room of ['living-room', 'cozy-remix'] as const) {
   // eslint-disable-next-line max-lines-per-function -- Desktop-Wohnzimmer und schmale Touch-Leseecke teilen denselben vollständigen Runden- und Sprachvertrag.
   test.describe(`Saras Dialog im ${room}`, () => {
     if (room === 'cozy-remix')
-      test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+      test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
     test(
       'Raumkontext, Lesepause, Sprachwechsel und neue Variante nach Neustart',

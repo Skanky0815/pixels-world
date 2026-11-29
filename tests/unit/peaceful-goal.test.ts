@@ -4,7 +4,7 @@ import { PeacefulGoal } from '../../game/play/domain/peaceful-goal.ts';
 import { ChaosScore } from '../../game/play/domain/chaos.ts';
 import { chaosEvent } from '../../game/play/domain/chaos-event.ts';
 import { RoundController } from '../../game/play/domain/round-controller.ts';
-import { HomecomingSequence } from '../../game/play/domain/homecoming.ts';
+import { HomecomingSequence, HOMECOMING_TIMING } from '../../game/play/domain/homecoming.ts';
 import { Reconciliation } from '../../game/play/domain/reconciliation.ts';
 import { roundResult } from '../../game/play/domain/round-result.ts';
 import { PEACEFUL_GOAL_LINES, PEACEFUL_FOOD_LINES } from '../../game/play/content/peaceful-goal.ts';
@@ -83,7 +83,7 @@ test('Freundlicher Dialog bleibt bis zur Bestätigung; Auswertung braucht keine 
     null,
     copy(key),
   );
-  home.advance(2100);
+  home.advance(HOMECOMING_TIMING.entering + HOMECOMING_TIMING.reacting);
   assert.equal(home.snapshot().selection?.peaceful, true);
   assert.equal(roundResult(finished, home.snapshot(), charm.snapshot()), null);
   home.confirm();

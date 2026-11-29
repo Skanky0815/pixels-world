@@ -46,7 +46,7 @@ for (const mobile of [false, true]) {
     test.use({
       hasTouch: mobile,
       isMobile: mobile,
-      viewport: mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 },
+      viewport: mobile ? { width: 844, height: 390 } : { width: 1280, height: 900 },
     });
     test('Leeres Album zeigt Raum-Tabs und geheimnisvolle Plätze ohne Spoiler @smoke', async ({
       page,
@@ -54,27 +54,39 @@ for (const mobile of [false, true]) {
       await loadIntro(page);
       await (await introAction(page, 'album')).click();
       const album = page.locator('.album-screen');
+      const pageSize = mobile ? 6 : 9;
 
       await expect(album).toBeVisible();
       await expect(album.locator('.album-overall')).toHaveText(
         `Insgesamt: 0 von ${albumEntries(true).length}`,
       );
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(9);
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(pageSize);
       await album.getByRole('button', { name: 'Nächste Seite', exact: true }).click();
-      await expect(album.locator('.album-pagination')).toContainText('Seite 2 von 2');
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(5);
+      await expect(album.locator('.album-pagination')).toContainText(
+        mobile ? 'Seite 2 von 3' : 'Seite 2 von 2',
+      );
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(mobile ? 6 : 5);
+
+      if (mobile) {
+        await album.getByRole('button', { name: 'Nächste Seite', exact: true }).click();
+        await expect(album.locator('.album-pagination')).toContainText('Seite 3 von 3');
+        await expect(album.locator('.album-tile:disabled')).toHaveCount(2);
+      }
+
       await expect(
         album.getByRole('button', { name: 'Nächste Seite', exact: true }),
       ).toBeDisabled();
+
+      if (mobile) await album.getByRole('button', { name: 'Vorige Seite', exact: true }).click();
       await album.getByRole('button', { name: 'Vorige Seite', exact: true }).click();
       await expect(album.locator('img')).toHaveCount(0);
       await expect(album).not.toContainText(/Vase|Sofa|Vorhang|Katzengras|Bücher/);
       await album.getByRole('tab', { name: 'Schlafzimmer', exact: true }).click();
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(9);
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(pageSize);
       await expect(album.locator('img')).toHaveCount(0);
       await expect(album).not.toContainText('Dieser Raum hat noch keine Album-Einträge.');
       await album.getByRole('tab', { name: 'Arbeitszimmer', exact: true }).click();
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(9);
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(pageSize);
       await expect(album.locator('img')).toHaveCount(0);
       await expect(album).not.toContainText('Dieser Raum hat noch keine Album-Einträge.');
       await expect(album.locator('.album-overall')).toHaveText(
@@ -87,7 +99,7 @@ for (const mobile of [false, true]) {
         'true',
       );
       await page.keyboard.press('ArrowLeft');
-      await expect(album.locator('.album-tile')).toHaveCount(9);
+      await expect(album.locator('.album-tile')).toHaveCount(pageSize);
       const before = await state(page);
 
       await page.clock.runFor(2000);
@@ -442,8 +454,10 @@ test.describe('Mobile Buchseiten', () => {
         JSON.stringify({ version: 1, discovered: ['couch.cozy'] }),
       ),
     );
+    await page.setViewportSize({ width: 844, height: 390 });
     await start(page);
     await openAlbum(page);
+    await page.setViewportSize({ width: 390, height: 844 });
     const album = page.locator('.album-screen');
 
     await expect(page.locator('.pause-menu')).toBeHidden();
@@ -514,7 +528,7 @@ async function bannerFits(page: Page) {
 }
 
 test.describe('Album-Banner auf dem Handy', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
   test('Einzelfund bleibt bei Drehung erreichbar und respektiert reduzierte Bewegung', async ({
     page,
   }) => {
@@ -552,6 +566,13 @@ test.describe('Album-Banner auf dem Handy', () => {
     ]) {
       await page.setViewportSize(viewport);
       await page.clock.runFor(100);
+
+      if (viewport.width < viewport.height) {
+        await expect(page.locator('.orientation-guard')).toBeVisible();
+        continue;
+      }
+
+      await expect(page.locator('.orientation-guard')).toBeHidden();
       await bannerFits(page);
       const resized = await state(page);
 
@@ -561,6 +582,8 @@ test.describe('Album-Banner auf dem Handy', () => {
       });
     }
 
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('.orientation-guard')).toBeHidden();
     await test
       .info()
       .attach('album-banner-quer', { body: await page.screenshot(), contentType: 'image/png' });
@@ -577,7 +600,7 @@ test.describe('Album-Banner auf dem Handy', () => {
     await bannerFits(page);
     await waitForBanner(page, '');
     await expect(banner).toBeHidden();
-    await page.setViewportSize({ width: 390, height: 844 });
+    await page.setViewportSize({ width: 844, height: 390 });
     await page.clock.runFor(100);
     await page.locator('.room-selection-return').focus();
     await page.keyboard.press('Space');

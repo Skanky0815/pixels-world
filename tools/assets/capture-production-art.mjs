@@ -14,8 +14,21 @@ const { values } = parseArgs({
   options: {
     url: { type: 'string', default: 'http://127.0.0.1:5405/pixels-world/' },
     dist: { type: 'string', default: 'dist' },
+    only: { type: 'string' },
+    room: { type: 'string', default: 'living-room' },
   },
 });
+const selected = new Set(values.only?.split(',') ?? []);
+const roomIds = ['living-room', 'kitchen', 'bedroom', 'study'];
+assert.ok(
+  [...selected].every((name) => [...roomIds, 'banner', 'pixel-and-sara', 'album'].includes(name)),
+  'Unknown capture target',
+);
+assert.ok(roomIds.includes(values.room), 'Unknown character capture room');
+assert.ok(
+  values.room === 'living-room' || (values.only && !selected.has('album')),
+  'Album route requires the living room',
+);
 const origin = new URL(values.url.endsWith('/') ? values.url : `${values.url}/`);
 assert.ok(
   ['127.0.0.1', 'localhost', '[::1]'].includes(origin.hostname),
@@ -43,7 +56,7 @@ inventory(dist);
 buildFiles.sort(([a], [b]) => a.localeCompare(b));
 const metadata = {
   source: 'Native PNG screenshots of the local production build; no compositing or image edits',
-  command: `node tools/assets/capture-production-art.mjs --url ${origin.href} --dist ${values.dist}`,
+  command: `node tools/assets/capture-production-art.mjs --url ${origin.href} --dist ${values.dist}${values.only ? ` --only ${values.only} --room ${values.room}` : ''}`,
   viewport,
   deviceScaleFactor: 1,
   browser: 'Chromium / Playwright',
@@ -186,6 +199,8 @@ async function capture(session, filename, selector = '#game') {
 }
 async function rooms() {
   for (const room of ['living-room', 'kitchen', 'bedroom', 'study']) {
+    if (values.only && !selected.has(room) && !(room === 'living-room' && selected.has('banner')))
+      continue;
     const session = await openRoom(room);
     if (room === 'kitchen') {
       await session.page.keyboard.down('ArrowRight');
@@ -194,8 +209,8 @@ async function rooms() {
       await session.page.clock.runFor(1200);
       session.actions.push('450 ms echter Sprung nach rechts zum Hocker', '1200 ms Landung');
     }
-    await capture(session, `assets/landing/${room}.png`);
-    if (room === 'living-room') {
+    if (!values.only || selected.has(room)) await capture(session, `assets/landing/${room}.png`);
+    if (room === 'living-room' && (!values.only || selected.has('banner'))) {
       await press(session.page, 'ArrowRight', 3000);
       await press(session.page, 'ArrowUp', 900);
       await session.page.clock.runFor(100);
@@ -213,16 +228,17 @@ async function rooms() {
   }
 }
 async function charactersAndAlbum() {
-  const session = await openRoom('living-room');
+  const session = await openRoom(values.room);
   const page = session.page;
-  await press(page, 'ArrowRight', 420);
+  if (values.room === 'living-room') {
+    await press(page, 'ArrowRight', 420);
+    session.actions.push('420 ms rechts neben das Sofa');
+  }
   await page.clock.runFor(5000);
-  session.actions.push('420 ms rechts neben das Sofa', '5000 ms echte automatische Kratzaktion');
+  session.actions.push('5000 ms normale Spielzeit im gewählten Raum');
   await until(
     page,
-    async () =>
-      (await page.locator('.mobile-dialogue').isVisible()) &&
-      (await page.locator('.mobile-hint').textContent())?.includes('Weiter'),
+    async () => (await page.locator('.mobile-hint').textContent())?.includes('Weiter'),
     'Sara dialogue and Pixel seated',
     1000,
     160_000,
@@ -230,7 +246,16 @@ async function charactersAndAlbum() {
   session.actions.push(
     'Normale Produktionsrunde bis zur Heimkehr durch Browser-Uhr vorgerückt; kein Debug-/Kurzrundenprofil',
   );
-  await capture(session, 'assets/landing/pixel-and-sara.png');
+  await page.clock.runFor(1800);
+  session.actions.push(
+    'Schaltbewegung abgeschlossen; Deckenlicht eingeschaltet; 1800 ms für auslaufenden Phasenhinweis',
+  );
+  if (!values.only || selected.has('pixel-and-sara'))
+    await capture(session, 'assets/landing/pixel-and-sara.png');
+  if (values.only && !selected.has('album')) {
+    await session.context.close();
+    return;
+  }
   await press(page, 'Space');
   const arrows = { '←': 'ArrowLeft', '↑': 'ArrowUp', '→': 'ArrowRight', '↓': 'ArrowDown' };
   for (let attempt = 0; attempt < 240; attempt++) {
@@ -269,11 +294,21 @@ async function charactersAndAlbum() {
 }
 try {
   await rooms();
-  await charactersAndAlbum();
-  writeFileSync(
-    resolve(root, 'assets/landing/capture-metadata-v2.json'),
-    JSON.stringify(metadata, null, 2) + '\n',
-  );
+  if (!values.only || selected.has('pixel-and-sara') || selected.has('album'))
+    await charactersAndAlbum();
+  const metadataFile = resolve(root, 'assets/landing/capture-metadata-v2.json');
+  let output = metadata;
+  if (values.only) {
+    output = JSON.parse(readFileSync(metadataFile, 'utf8'));
+    const { captures, ...provenance } = metadata;
+    const replacement = new Map(
+      captures.map((capture) => [capture.file, { ...capture, provenance }]),
+    );
+    output.captures = output.captures.map((capture) => replacement.get(capture.file) ?? capture);
+    output.provenancePolicy =
+      'Per-capture provenance overrides the shared provenance for individually refreshed images.';
+  }
+  writeFileSync(metadataFile, JSON.stringify(output, null, 2) + '\n');
 } finally {
   await browser.close();
 }

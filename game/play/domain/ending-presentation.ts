@@ -50,7 +50,9 @@ export class EndingPresentation {
     });
   }
 }
-export type EndingPose = NonNullable<ReturnType<EndingPresentation['pose']>>;
+export type EndingPose = Omit<NonNullable<ReturnType<EndingPresentation['pose']>>, 'frame'> & {
+  readonly frame: number;
+};
 
 function belly(pose: CharmPose) {
   return pose.sheet === 'charm' && pose.frame >= 6;
