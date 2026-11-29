@@ -4,7 +4,7 @@ import { advanceRoundTo } from '../support/round-clock';
 import type { Page } from '@playwright/test';
 import { observe, move as moveAny } from './kitchen-support';
 
-const dev = 'http://127.0.0.1:4176/play.html';
+const dev = 'http://127.0.0.1:4179/play.html';
 
 test.use({ viewport: { width: 1366, height: 900 } });
 

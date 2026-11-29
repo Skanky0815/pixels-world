@@ -130,6 +130,8 @@ die beiden lokalen Lichtquellen werden im Arbeitszimmer über reale Regler
 geschaltet und mit festen Bildausschnitten gegengeprüft. Die vier Tageszeiten,
 eine echte Regler-Zwischenstufe und getrenntes Außen-/Fensterlicht werden
 ebenfalls über sichtbare Bildausschnitte geprüft. Die E2E-DEV-Testinstanz
-verwendet dafür explizit den E2E-Modus und denselben unveränderlichen Observer.
+verwendet dafür auf Port 4179 explizit den E2E-Modus und denselben unveränderlichen
+Observer. Der normale DEV-Testserver auf Port 4176 bleibt ohne E2E-Observer;
+die Debug-Prüfungen sichern diese Trennung weiterhin ab.
 Produktionsisolation und die übrigen klassischen Kamera-/Dialogfälle bleiben
 eigenständige Gegenprüfungen.
