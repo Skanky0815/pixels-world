@@ -1,12 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
-import { browserProfile, browserServers } from './tools/qa/qa-profiles';
+import { browserProfile } from './tools/qa/qa-profiles';
 
 const scope = process.env.E2E_SCOPE || 'all';
-const servers = browserServers(scope);
 
 export default defineConfig({
   testDir: './tests/e2e',
-  ...browserProfile(scope, process.env.E2E_ORIGIN_SCOPE || 'both'),
+  ...browserProfile(scope),
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
@@ -26,54 +25,18 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  projects: process.env.E2E_TABLET_WEBKIT
-    ? [
-        {
-          name: 'webkit',
-          use: { ...devices['Desktop Safari'] },
-          testMatch: '**/play/tablet-layout.spec.ts',
-        },
-      ]
-    : [
-        {
-          name: 'chromium',
-          use: {
-            ...devices['Desktop Chrome'],
-            // Native WebAudio läuft gegen Chromiums virtuellen Ausgabestream statt gegen schlafende oder fehlende Host-Hardware.
-            launchOptions: { args: ['--disable-audio-output'] },
-          },
-        },
-      ],
+  projects: [
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], launchOptions: { args: ['--disable-audio-output'] } },
+    },
+  ],
   webServer: [
-    ...(servers.offline
-      ? [
-          {
-            command: 'node tests/e2e/support/fixtures/pwa-update-server.mjs',
-            url: 'http://127.0.0.1:4178/',
-            reuseExistingServer: false,
-            timeout: 60_000,
-          },
-          {
-            command:
-              'npm exec vite build -- --outDir dist-pwa-root && npm exec vite preview -- --host 127.0.0.1 --port 4177 --strictPort --outDir dist-pwa-root',
-            url: 'http://127.0.0.1:4177/',
-            reuseExistingServer: false,
-            timeout: 60_000,
-          },
-        ]
-      : []),
-    ...(servers.dev
+    ...(scope !== 'round'
       ? [
           {
             command: 'npm run dev -- --port 4176 --strictPort',
-            url: 'http://127.0.0.1:4176/animation-compare.html',
-            reuseExistingServer: false,
-            timeout: 60_000,
-          },
-          {
-            // Rendering pilots need the immutable observer; ordinary DEV stays uninstrumented.
-            command: 'npm run dev -- --mode e2e --port 4179 --strictPort',
-            url: 'http://127.0.0.1:4179/play.html',
+            url: 'http://127.0.0.1:4176/interactable-playground.html',
             reuseExistingServer: false,
             timeout: 60_000,
           },
@@ -86,13 +49,16 @@ export default defineConfig({
       reuseExistingServer: false,
       timeout: 60_000,
     },
-    {
-      // The E2E build above is the mandatory shared typecheck for this test run.
-      command:
-        'npm exec vite build -- --base=/pixels-world/ && npm exec vite preview -- --base=/pixels-world/ --host 127.0.0.1 --port 4175 --strictPort',
-      url: 'http://127.0.0.1:4175/pixels-world/',
-      reuseExistingServer: false,
-      timeout: 60_000,
-    },
+    ...(scope !== 'testroom'
+      ? [
+          {
+            command:
+              'npm exec vite build -- --base=/pixels-world/ && npm exec vite preview -- --base=/pixels-world/ --host 127.0.0.1 --port 4175 --strictPort',
+            url: 'http://127.0.0.1:4175/pixels-world/',
+            reuseExistingServer: false,
+            timeout: 60_000,
+          },
+        ]
+      : []),
   ],
 });

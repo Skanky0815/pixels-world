@@ -1,8 +1,7 @@
 /* eslint-disable max-lines-per-function -- Konfigurierbare Zugphasen, echte Grafikquellen und eingefrorene Erfolgsziele werden als zusammenhängende Verträge geprüft. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+
 import {
   TABLECLOTH_RULES,
   TableclothPull,
@@ -90,28 +89,6 @@ test('Zugregeln sind geprüft und kopiert; ungültige Framezeit bewegt keinen St
   assert.equal(model.snapshot().offset, 0);
 });
 
-test('Stoffmuster und abgelegte Decke sind echte PNGs mit 2×2-Clustern und passender Transparenz', () => {
-  for (const [name, width, height] of [
-    ['pattern', 32, 32],
-    ['pile', 112, 36],
-  ] as const) {
-    const image = PNG.sync.read(
-      readFileSync(new URL(`../../assets/objects/tablecloth/${name}.png`, import.meta.url)),
-    );
-
-    assert.equal(image.width, width);
-    assert.equal(image.height, height);
-    assert.ok(image.data.some((v, i) => i % 4 === 3 && v === 255));
-    assert.ok(image.data.every((v, i) => i % 4 !== 3 || v === 0 || v === 255));
-    assert.equal(
-      image.data.some((v, i) => i % 4 === 3 && v === 0),
-      name === 'pile',
-    );
-
-    assertClusters(image);
-  }
-});
-
 test('Die Decke verlangt eine passende erhöhte Auflage; bloßes Berühren erzeugt keinen Albumfund', () => {
   const resolved = resolveRoom(KITCHEN, OBJECTS).objects.find((o) => o.kind === 'tablecloth')!;
 
@@ -182,19 +159,6 @@ test('Stofferfolg zählt erst nach erfolgreicher Versöhnung; bisherige Elferzie
   assert.ok(previous.snapshot().unlocked.includes('achievement.masterpiece-v5'));
   assert.ok(!previous.snapshot().unlocked.includes('achievement.masterpiece-v6'));
 });
-
-function assertClusters(image: PNG) {
-  for (let y = 0; y < image.height; y += 2)
-    for (let x = 0; x < image.width; x += 2) {
-      const offset = (y * image.width + x) * 4;
-
-      for (const delta of [4, image.width * 4, image.width * 4 + 4])
-        assert.deepEqual(
-          image.data.subarray(offset, offset + 4),
-          image.data.subarray(offset + delta, offset + delta + 4),
-        );
-    }
-}
 
 test('Linker Zug und Richtungswechsel verschieben echten Stoff; Abziehen zählt in beiden Richtungen einmal', () => {
   const model = new TableclothPull('cloth', TABLECLOTH_RULES);

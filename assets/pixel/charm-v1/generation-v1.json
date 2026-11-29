@@ -2,7 +2,7 @@
   "generator": "OpenAI built-in image_gen",
   "references": [
     "../pixel-idle-master.png",
-    "../pixel-sheet-preview.png"
+    "https://github.com/Skanky0815/pixels-world/blob/71ac2970adab5efb76f9498e2f3a0af1434b7a7c/assets/pixel/pixel-sheet-preview.png"
   ],
   "sources": [
     {
@@ -17,7 +17,6 @@
     }
   ],
   "export": {
-    "command": "node tools/assets/prepare-charm-sprites.mjs",
     "file": "charm-sheet-v1.png",
     "cell": 48,
     "columns": 6,
@@ -25,17 +24,11 @@
     "baseline": 46,
     "maxWidth": 42,
     "maxHeight": 30,
-    "alignment": "Common per-action scale; fixed left inset 3 and baseline 46. Nearest neighbour; source RGBA samples retained; alpha-component threshold 32."
+    "alignment": "Common per-action scale; fixed left inset 3 and baseline 46. Nearest neighbour; source RGBA samples retained; alpha-component threshold 32.",
+    "historicalCommand": "node tools/assets/prepare-charm-sprites.mjs"
   },
   "frames": {
-    "headbutt": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
+    "headbutt": [0, 1, 2, 3, 4, 5],
     "belly": {
       "lower": 6,
       "side": 7,
@@ -64,5 +57,6 @@
       "height": 96
     }
   },
-  "masterSha256": "507848bd46873fda35560c3031785afd2ebc05ba91790c25e0323bd28b40ef68"
+  "masterSha256": "507848bd46873fda35560c3031785afd2ebc05ba91790c25e0323bd28b40ef68",
+  "status": "Historische Herkunft; alte Laufzeitexports und Exportwerkzeuge in #432 entfernt. Aktuelle Produktion siehe Familien-README."
 }

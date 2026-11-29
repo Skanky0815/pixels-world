@@ -1,5 +1,5 @@
 import type { CDPSession, Page } from '@playwright/test';
-import { expect, loadIntro, until } from './support';
+import { expect } from './support';
 import type { ControlAction } from '../../../game/play/input/pointer-actions';
 
 type Finger = { id: number; x: number; y: number };
@@ -64,14 +64,4 @@ export class TouchDriver {
       touchPoints: [...this.fingers.values()],
     });
   }
-}
-
-export async function startTouch(page: Page, path = '/') {
-  await loadIntro(page, path);
-  const touch = await TouchDriver.create(page);
-
-  await touch.tap('jump');
-  await until(page, (s) => s.started && s.pixel.grounded);
-
-  return touch;
 }

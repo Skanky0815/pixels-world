@@ -28,7 +28,11 @@ test('Albumfunde und sämtliche Erfolgsfassungen besitzen eindeutige gemeinsame 
     assert.ok(presentation, id);
     assert.equal(presentation.id, id);
     assert.ok(Object.isFrozen(presentation));
-    assert.deepEqual(readFileSync(new URL(presentation.image)).subarray(0, 8), pngHeader, id);
+    const imageFile = presentation.image.startsWith('/downloads/')
+      ? new URL(`../../public${presentation.image}`, import.meta.url)
+      : new URL(presentation.image);
+
+    assert.deepEqual(readFileSync(imageFile).subarray(0, 8), pngHeader, id);
   }
 });
 

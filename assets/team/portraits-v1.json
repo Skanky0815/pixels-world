@@ -2,13 +2,10 @@
   "generator": "OpenAI built-in image_gen",
   "purpose": "Team portraits for issue #169; separate from gameplay sprites",
   "export": {
-    "command": "node tools/assets/prepare-team-portraits.mjs",
-    "size": [
-      128,
-      128
-    ],
+    "size": [128, 128],
     "resampling": "nearest neighbour, center samples",
-    "alpha": "sampled unchanged from generated sources"
+    "alpha": "sampled unchanged from generated sources",
+    "historicalCommand": "node tools/assets/prepare-team-portraits.mjs"
   },
   "references": {
     "rico": "https://avatars.githubusercontent.com/u/2514318?v=4",
@@ -37,5 +34,6 @@
       "finalPrompt": "Edit the cute Pixel cat bust portrait in image 1. Change the head and upper-chest VIEW DIRECTION to match the approved in-game Pixel master in image 2: a clearly sideways / three-quarter cat looking toward the RIGHT edge of the image, with the nose and muzzle visibly pointing right, nearer eye prominent and farther eye naturally less visible. Do not keep a symmetrical frontal face. The sitting master’s exact head turn is the pose guide; this is still a head-and-chest team PORTRAIT, not a full-body sitting sprite. Preserve the second attempt’s compact cuddly proportions, rounded cream cheeks, short muzzle, appropriately small ears, green eyes with dark upper rims, pink nose and inner ears, gray-brown tabby stripes, fluffy cream chest, pale whiskers, warm chunky low-resolution pixel-art style and transparent square framing. Let the chest turn naturally with the head. Keep a friendly calm curious cat expression, no human smile, no clothing or glasses, no props. The whole ears and chest fit with transparent breathing room. True transparent background, no text, no border or watermark.",
       "refinementBrief": "Second draft rounded the cheeks and shortened muzzle/ears to match the in-game master; final draft turns the portrait toward the right like the master."
     }
-  ]
+  ],
+  "status": "Historische Herkunft; alte Laufzeitexports und Exportwerkzeuge in #432 entfernt. Aktuelle Produktion siehe Familien-README."
 }

@@ -7,7 +7,7 @@ import {
   removePlaygroundObject,
   recipeForPlayground,
 } from '../../game/play/content/playground-layout.ts';
-import { playgroundRecipe, playgroundRecipeIds } from '../e2e/play/playground-recipe-data.ts';
+import { playgroundRecipe, playgroundRecipeIds } from '../e2e/testroom/playground-recipe-data.ts';
 const empty = () => buildPlaygroundRecipe({ base: 'empty', id: 'custom', objects: [] });
 const vase = {
   id: 'vase',

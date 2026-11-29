@@ -1,9 +1,16 @@
-# Arbeitszimmer-Gegenstände und Poster
+# study · Quellen und aktuelle Grafiken
 
-Mit dem integrierten Bildwerkzeug erzeugte Rastergrafiken zur lokalen Abnahme von #59. [Vollständige Prompts und Referenzrollen](generation-prompts.md); unveränderte Originale unter `sources/`. Die verstreuten Zustände wurden jeweils aus der intakten Quelle erzeugt. Die Motive gehören zum abgestimmten nerdigen Arbeitszimmer; Lampe und Bücher verwenden weiterhin ihre bestehenden Quellen.
+Die aktuellen Spiel- und Albumgrafiken stammen aus der [gemeinsamen Weltproduktion](../../environment/overhaul-v1/README.md).
+Export: `node tools/assets/prepare-world-overhaul.mjs --complete`.
+Maße, Zustände, Quellenrechtecke und Prüfsummen stehen im dortigen Katalog und Exportmanifest.
 
-Export: `node tools/assets/prepare-study-assets.mjs`. Alpha-Inhaltsrechteck, Nearest-Neighbour, binäres Alpha ab 192 und identische 2×2-Cluster. Papierstapel 48×36, verstreute Papiere 96×24, Stiftebecher 28×42, gekippter Becher mit Stiften 88×26, Poster jeweils 108×112.
+Zugeordnete Schlüssel: `study-paper`, `study-paper-fallen`, `study-pen-cup`, `study-pen-cup-spilled`, `picture-poster-space`, `picture-poster-arcade`.
 
-Poster zeigen eine Weltraumkatze und ein Retro-Spielmotiv auf Papier mit Klebestreifen, ohne Holzrahmen. Sie nutzen den bestehenden Bildkontakt, Wackeln, Fall, einmalige Wertung und Reset. Eigene Albumkennungen und ein neuer Poster-Erfolg ergänzen die Sammlung; veröffentlichte Erfolgsfassungen bleiben erhalten. Weitere Poster werden im Katalog mit Raumbezug `study` eingetragen und stehen dann automatisch für beide vorhandenen Wand-Slots zur Verfügung.
+Die früheren kleinen Laufzeitexports und ihre abgelösten Exportskripte sind in #432
+entfernt. Hier verbleibende Originale, Prompts und ausgewählte Geometriereferenzen
+dokumentieren die Herkunft; sie werden nicht zusätzlich als alte Spielgrafik geladen.
 
-Papier verwendet das bestehende Bücher-Umkippmodell, der Stiftebecher das bestehende Behältermodell. Beide nehmen Körperkontakte entgegen und können andere Gegenstände anstoßen. Die gemeinsame Kontaktbegrenzung, einmalige Schadenshistorie, Pause und Reset bleiben zuständig. [Möbel und feste Bildanker](../../environment/study/README.md).
+Unveränderte Originale liegen unter `sources/`.
+Vollständige Prompts: [generation-prompts.md](generation-prompts.md).
+
+Bestandsentscheidung und vollständiges Bildinventar: [Bildbereinigung](../../../docs/qa/image-cleanup.md).

@@ -30,7 +30,7 @@ case "$*" in
     jq -n --arg sha "$GITHUB_SHA" --arg status "$status" --arg event "$event" --arg conclusion "${MOCK_CONCLUSION:-success}" \
       '{workflow_runs:[{id:7,head_sha:$sha,head_branch:"main",event:$event,status:$status,conclusion:$conclusion}]}' \
       | jq "${MOCK_MUTATION:-.}" ;;
-  'workflow run qa.yml --repo example/game --ref main -f scope=smoke')
+  'workflow run qa.yml --repo example/game --ref main -f scope=all')
     [ "$MOCK_SCENARIO" != dispatch-error ] || exit 1
     echo dispatch >> "$FIXTURE/dispatches" ;;
   *) echo "Unerwarteter gh-Aufruf: $*" >&2; exit 99 ;;

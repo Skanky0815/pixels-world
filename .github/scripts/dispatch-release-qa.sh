@@ -20,7 +20,7 @@ sha=$(jq -r '.head.sha' <<< "$pr")
 # API 2026-03-10 returns the created run, avoiding races with concurrent dispatches.
 dispatch=$(gh api --method POST -H 'X-GitHub-Api-Version: 2026-03-10' \
   "repos/$GITHUB_REPOSITORY/actions/workflows/qa.yml/dispatches" \
-  -f ref="$branch" -f 'inputs[scope]=smoke')
+  -f ref="$branch" -f 'inputs[scope]=all')
 run_id=$(jq -er '.workflow_run_id | numbers | select(. > 0 and floor == .)' <<< "$dispatch")
 run_url="${GITHUB_SERVER_URL:-https://github.com}/$GITHUB_REPOSITORY/actions/runs/$run_id"
 jq -e --arg url "$run_url" '.html_url == $url' <<< "$dispatch" > /dev/null

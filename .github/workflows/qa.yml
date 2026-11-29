@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: Vollprüfung, gemeinsame Smoke-Auswahl oder gezielter Anwendungsbereich
+        description: Testzimmer und genau ein Spieldurchlauf
         type: choice
-        options: [all, smoke, landing, play, both, integration]
+        options: [all, testroom, round]
         default: all
         required: true
       repetitions:
@@ -137,7 +137,6 @@ jobs:
     if: needs.select.result == 'success' && needs.select.outputs.scope != 'none'
     env:
       E2E_SCOPE: ${{ matrix.job.scope }}
-      E2E_ORIGIN_SCOPE: ${{ matrix.job.origin }}
     name: Playwright (${{ matrix.job.label }}, Chromium, Teil ${{ matrix.job.shard }}/${{ matrix.job.total }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -178,7 +177,7 @@ jobs:
           set -- --repeat-each="$E2E_REPEATS" --shard="$SHARD/$SHARD_TOTAL"
           npm run test:e2e -- "$@"
       - name: Geprüften Pages-Build bereitstellen
-        if: matrix.job.area == 'all' && matrix.job.shard == 1 && env.E2E_FULL_ROUND == '1'
+        if: matrix.job.area == 'round' && env.E2E_FULL_ROUND == '1'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qa-pages-dist-${{ github.sha }}
@@ -299,7 +298,7 @@ jobs:
           SELECTION_RESULT: ${{ needs.select.result }}
         run: |
           test "$SELECTION_RESULT" = success
-          case "$E2E_SCOPE" in none|landing|play|both|smoke|integration|all) ;; *) exit 1 ;; esac
+          case "$E2E_SCOPE" in none|testroom|round|all) ;; *) exit 1 ;; esac
           case "$QUALITY_REQUIRED" in
             true) test "$QUALITY_RESULT" = success ;;
             false) test "$QUALITY_RESULT" = skipped; test "$E2E_SCOPE" = none ;;

@@ -86,46 +86,34 @@ unmittelbar an Node übergeben; `test:unit` enthält bereits den gesamten Glob:
 
 ```sh
 node --experimental-strip-types --test tests/unit/input-state.test.ts
-npm run test:e2e -- tests/e2e/play/couch.spec.ts --grep 'Sofa:'
+npm run test:e2e -- tests/e2e/testroom/couch.spec.ts --grep 'Sofa:'
 ```
 
-Für Anwendungsschnittstellen den betroffenen Integrationstest einbeziehen;
-Importregeln lassen sich mit `npm run check:imports` und
-`node --test tests/ci/import-boundaries.test.mjs` gesondert prüfen.
-Die Bereichs-, Debug-, Vollrunden- und Reportskripte stehen in `package.json`.
-Ein gewähltes Profil kann Fälle filtern; Profil und tatsächlich gesammelte Fälle
-abgleichen. Produktionszeiten und bewusste Stabilitätswiederholungen sind über
-`test:e2e:full` beziehungsweise `--repeat-each` möglich. Retries bleiben ausgeschaltet.
-
-Playwright startet eigene Server. Ports und Wiederverwendung stehen in
-[playwright.config.ts](playwright.config.ts); fremde Server nicht übernehmen und
-die benötigten Ports freihalten. Der persönliche Dev-Server bleibt unabhängig.
-Zusätzliches Tablet-WebKit benötigt `npx playwright install webkit`, danach
-`npm run test:e2e:tablet:webkit`. Emulation ersetzt keine echte Geräteprüfung.
-Browser-/Clock-/Beobachterregeln: [arc42](docs/arc42/README.md#browser-prüfvertrag).
-
-### Bildreferenzen und Gegenproben
-
-Referenzbilder liegen beim Spec. Fehlende oder abweichende Referenzen werden im
-normalen Lauf nicht automatisch akzeptiert. Bei Browser-Updates macOS und Linux
-visuell prüfen; Linux-Referenzen mit dem im [QA-Workflow](.github/workflows/qa.yml)
-festgeschriebenen Image auf `linux/amd64` erzeugen. Beide neuen Bilder und ihren
-Diff vor dem Commit ansehen:
+Der Browserumfang ist bewusst auf Steuerung und Objekte im Testzimmer sowie
+**genau einen vollständigen Spieldurchlauf** begrenzt (#434). Alte DEV-Raum-,
+Animationsvorschau-, Landingpage-/PWA-Browsermatrizen und wiederholte Raumabschlüsse
+sind entfernt. Das reduziert die Prüfdeckung bewusst; deren historische Ergebnisse
+sind keine aktuelle Abnahme. Manuelle Veröffentlichungs- und Geräteprüfungen bleiben
+nötig. Unit-Tests, Import-/Release-Gates, Lint, Typprüfung und Build bleiben erhalten.
 
 ```sh
-npm run test:e2e -- tests/e2e/play/round.spec.ts tests/e2e/play/ball-play.spec.ts --grep 'Der Rundentimer|Ballfund:' --update-snapshots
-E2E_FULL_ROUND=1 npm run test:e2e -- tests/e2e/play/round.spec.ts tests/e2e/play/ball-play.spec.ts --grep 'Der Rundentimer|Ballfund:' --repeat-each=3
+npm run test:e2e:testroom
+npm run test:e2e:round
+npm run test:e2e:full
 ```
 
-Die Gegenproben müssen am Bildvergleich scheitern; niemals mit einer
-Referenzaktualisierung kombinieren. Ihre erlaubte Instrumentierung steht in
-[arc42](docs/arc42/README.md#browser-prüfvertrag), Umsetzung und Toleranzen in
-[character-visuals.ts](tests/e2e/play/character-visuals.ts):
+`test:e2e:full` verwendet für denselben einzelnen Durchlauf Produktionszeiten.
+Alle verbleibenden Browserfälle laufen im finalen `check:pr`; die CI verteilt nur
+das Testzimmer und führt den Spieldurchlauf einmal separat aus. Automatische Retries
+bleiben ausgeschaltet. Der [QA-Vertrag](docs/qa/browser-tests.md) dokumentiert die
+behaltenen und entfernten Prüffamilien.
 
-```sh
-E2E_VISUAL_FAULT=missing-sara npm run test:e2e -- tests/e2e/play/round.spec.ts --grep 'Der Rundentimer'
-E2E_VISUAL_FAULT=pixel-size npm run test:e2e -- tests/e2e/play/ball-play.spec.ts --grep 'Ballfund:'
-```
+Playwright startet eigene Server; Ports stehen in [playwright.config.ts](playwright.config.ts).
+Der persönliche DEV-Server bleibt unabhängig. Touch wird im Testzimmer über echte
+Browser-Eingaben emuliert und ersetzt keine Hardwareprüfung. Automatische feste
+Charakter-Bildreferenzen und ihre ausschließlich dafür verwendeten Gegenproben sind
+entfernt. Neue Grafikabnahmen erfolgen anhand aktueller Aufnahmen und der manuellen
+[Grafikmatrix](docs/qa/visual-overhaul.md).
 
 ### Ergebnisse auswerten
 
@@ -144,7 +132,7 @@ zusätzlich in Markdown spiegeln.
 ### Manueller Spieltest
 
 Automatisierte Fälle nicht als zweite Schrittfolge abschreiben. Bei Änderungen
-die betroffenen Abläufe anhand der [Spiel-Specs](tests/e2e/play) und
+die betroffenen Abläufe anhand der [Testzimmer-Specs](tests/e2e/testroom) und
 [Kontaktaufbauten](tests/e2e/support/fixtures/playground-recipes.json) wählen;
 für vollständige Küchenrunden die [Runden-Rezepte](game/play/content/round-recipes.json)
 über die [Spielwiese](#objektkontakte-und-spielwiese) laden. Bei Bewegung/Physik mindestens:
@@ -183,8 +171,8 @@ beginnen und nach einem Folgerelease zurückkehren. Erst **Später**, dann bewus
 **Jetzt aktualisieren** wählen; Album/Einstellungen, zweiten Tab und Offline→Online
 prüfen. Ein anderer Tab darf keine eigene Neustartfreigabe ersetzen. Zusätzlich
 Offline-Spiel über die Optionen vorbereiten und die App ohne Verbindung erneut öffnen.
-Automatisierte A→B-Prüfungen verwenden echte Browserzeit und Service Worker statt
-der pausierten Gameplay-Uhr; Quelle: [pwa-update.spec.ts](tests/e2e/integration/pwa-update.spec.ts).
+Die frühere automatisierte A→B-Browsermatrix ist im reduzierten Prüfvertrag entfallen.
+Diese Geräte- und Updateprüfung bleibt Teil der manuellen Release-Abnahme.
 
 ## Lokale Prüfung vor Push
 

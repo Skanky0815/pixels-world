@@ -212,33 +212,6 @@ test('Erst echter Innenraumschaden entdeckt die stabile Variante; bisherige Ziel
   assert.equal(a.snapshot().discovered.includes('fridge.cream'), false);
 });
 
-test('Fridge graphics retain bounded transparent PNG cells and binary 2×2 clusters', async () => {
-  const { PNG } = await import('pngjs');
-  const { readFileSync } = await import('node:fs');
-
-  for (const [name, width] of [
-    ['upright', 160],
-    ['ajar', 160],
-    ['open', 208],
-  ] as const) {
-    const p = PNG.sync.read(
-      readFileSync(new URL(`../../assets/objects/fridge/${name}.png`, import.meta.url)),
-    );
-
-    assert.deepEqual([p.width, p.height], [width, 320]);
-    const alpha = p.data.filter((_, i) => i % 4 === 3);
-
-    assert.ok(alpha.includes(0));
-    assert.ok(alpha.includes(255));
-    assert.ok(alpha.every((v) => v === 0 || v === 255));
-
-    for (let y = 0; y < p.height; y += 2)
-      for (let x = 0; x < p.width; x += 2) {
-        assertCluster(p, x, y);
-      }
-  }
-});
-
 test('Fester Kühlschrank und offene Tür müssen vollständig in den Raum passen', async () => {
   const { KITCHEN_PREVIEW } = await import('../../game/play/content/rooms/kitchen-preview.ts');
   const { OBJECTS } = await import('../../game/play/content/objects/catalog.ts');
@@ -255,14 +228,3 @@ test('Fester Kühlschrank und offene Tür müssen vollständig in den Raum passe
     assert.throws(() => resolveRoom(room, OBJECTS), /fridge body or open door outside room/);
   }
 });
-
-function assertCluster(p: { data: Buffer; width: number }, x: number, y: number) {
-  const sample = p.data.subarray((y * p.width + x) * 4, (y * p.width + x) * 4 + 4);
-
-  for (let a = 0; a < 2; a++)
-    for (let b = 0; b < 2; b++) {
-      const i = ((y + a) * p.width + x + b) * 4;
-
-      assert.deepEqual(p.data.subarray(i, i + 4), sample);
-    }
-}

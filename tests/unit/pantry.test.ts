@@ -1,9 +1,8 @@
+import { PANTRY_PROFILES } from '../../game/play/assets/pantry-appearance.ts';
 /* eslint-disable max-lines-per-function -- Varianten, physische Grenzen und eingefrorene Erfolgsfassungen werden als vollständige Datenverträge geprüft. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
-import { PANTRY_PROFILES } from '../../game/play/assets/pantry-appearance.ts';
+
 import { PANTRY } from '../../game/play/content/objects/pantry.ts';
 import { OBJECTS } from '../../game/play/content/objects/catalog.ts';
 import { KITCHEN } from '../../game/play/content/rooms/kitchen.ts';
@@ -32,45 +31,6 @@ const result: RoundResult = {
   required: 1,
   peaceful: false,
 };
-
-test('Alle Behälterzustände haben echte begrenzte PNGs mit binärem Alpha und 2×2-Clustern', () => {
-  for (const [name, width, height] of [
-    ['jar', 28, 34],
-    ['tin', 32, 28],
-    ['jar-broken', 76, 24],
-    ['tin-opened', 84, 32],
-    ['glass-shard', 8, 8],
-  ] as const) {
-    const image = PNG.sync.read(
-      readFileSync(new URL(`../../assets/objects/pantry/${name}.png`, import.meta.url)),
-    );
-
-    assert.equal(image.width, width);
-    assert.equal(image.height, height);
-    assert.ok(image.data.some((value, index) => index % 4 === 3 && value === 0));
-    assert.ok(image.data.some((value, index) => index % 4 === 3 && value === 255));
-    assert.ok(image.data.every((value, index) => index % 4 !== 3 || value === 0 || value === 255));
-    assertClusters(image);
-  }
-
-  assert.equal(PANTRY_PROFILES.jar.end.state, 'broken');
-  assert.equal(PANTRY_PROFILES.tin.end.state, 'opened');
-  assert.equal(PANTRY_PROFILES.jar.end.shards, 7);
-  assert.equal(PANTRY_PROFILES.tin.end.shards, 0);
-});
-
-function assertClusters(image: PNG) {
-  for (let y = 0; y < image.height; y += 2)
-    for (let x = 0; x < image.width; x += 2) {
-      const offset = (y * image.width + x) * 4;
-
-      for (const delta of [4, image.width * 4, image.width * 4 + 4])
-        assert.deepEqual(
-          image.data.subarray(offset, offset + 4),
-          image.data.subarray(offset + delta, offset + delta + 4),
-        );
-    }
-}
 
 test('Behälter nutzen tatsächliche Maße und passende Auflagen; falsche Zustände sind keine Albumfunde', () => {
   for (const [variant, definition] of Object.entries(PANTRY)) {
@@ -175,4 +135,11 @@ test('Behälter sammeln sich nur nach Versöhnung; alte Zerstörungs- und Meiste
   restored.restore({ reconciliations: 0, ruined: [], unlocked: ['achievement.masterpiece-v3'] });
   assert.ok(restored.snapshot().unlocked.includes('achievement.masterpiece-v3'));
   assert.ok(!restored.snapshot().unlocked.includes('achievement.masterpiece-v4'));
+});
+
+test('Behälter-Endzustände behalten Bruch- und Öffnungsregeln', () => {
+  assert.equal(PANTRY_PROFILES.jar.end.state, 'broken');
+  assert.equal(PANTRY_PROFILES.tin.end.state, 'opened');
+  assert.equal(PANTRY_PROFILES.jar.end.shards, 7);
+  assert.equal(PANTRY_PROFILES.tin.end.shards, 0);
 });

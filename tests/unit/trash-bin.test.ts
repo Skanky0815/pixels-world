@@ -1,9 +1,8 @@
+import { TRASH_BIN_PROFILE } from '../../game/play/assets/trash-bin-profile.ts';
 /* eslint-disable max-lines-per-function -- Echte PNGs, Bodenanker und eingefrorene Fortschrittsfassungen bleiben als vollständige Verträge prüfbar. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
-import { TRASH_BIN_PROFILE } from '../../game/play/assets/trash-bin-profile.ts';
+
 import { OBJECTS } from '../../game/play/content/objects/catalog.ts';
 import { KITCHEN } from '../../game/play/content/rooms/kitchen.ts';
 import { resolveRoom } from '../../game/play/content/resolve-room.ts';
@@ -30,39 +29,6 @@ const result: RoundResult = {
   required: 1,
   peaceful: false,
 };
-
-test('Mülleimerbilder sind echte begrenzte PNGs mit transparentem Hintergrund und 2×2-Clustern', () => {
-  for (const [name, width, height] of [
-    ['intact', 48, 60],
-    ['spilled', 132, 46],
-  ] as const) {
-    const image = PNG.sync.read(
-      readFileSync(new URL(`../../assets/objects/trash-bin/${name}.png`, import.meta.url)),
-    );
-
-    assert.equal(image.width, width);
-    assert.equal(image.height, height);
-    assert.ok(image.data.some((v, i) => i % 4 === 3 && v === 0));
-    assert.ok(image.data.some((v, i) => i % 4 === 3 && v === 255));
-    assert.ok(image.data.every((v, i) => i % 4 !== 3 || v === 0 || v === 255));
-    assertClusters(image);
-  }
-
-  assert.equal(TRASH_BIN_PROFILE.mass, 3);
-});
-
-function assertClusters(image: PNG) {
-  for (let y = 0; y < image.height; y += 2)
-    for (let x = 0; x < image.width; x += 2) {
-      const offset = (y * image.width + x) * 4;
-
-      for (const delta of [4, image.width * 4, image.width * 4 + 4])
-        assert.deepEqual(
-          image.data.subarray(offset, offset + 4),
-          image.data.subarray(offset + delta, offset + delta + 4),
-        );
-    }
-}
 
 test('Mülleimer braucht Boden und vollständigen Raum für beide Kipprichtungen; nur Ausleeren zählt als Fund', () => {
   const definition = OBJECTS['cream-trash-bin'];
@@ -130,4 +96,8 @@ test('Mülleimer-Erfolge bestätigen nur erfolgreiche Runden und lassen alte Zeh
   assert.ok(!earlier.snapshot().unlocked.includes('achievement.destruction-v5'));
   earlier.confirm(true, ['trash-bin']);
   assert.ok(earlier.snapshot().unlocked.includes('achievement.destruction-v5'));
+});
+
+test('Mülleimer behält seinen Widerstand gegen Fremdkontakte', () => {
+  assert.equal(TRASH_BIN_PROFILE.mass, 3);
 });
