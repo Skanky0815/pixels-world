@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.9.0](https://github.com/Skanky0815/pixels-world/compare/v0.8.0...v0.9.0) (2026-11-29)
+
+
+### Features
+
+* **album:** filter achievements by completion status ([a4815da](https://github.com/Skanky0815/pixels-world/commit/a4815da84f94773398a33c116bf9da0650fba573)), closes [#397](https://github.com/Skanky0815/pixels-world/issues/397)
+* **album:** integrate collection into the application shell ([e290ba9](https://github.com/Skanky0815/pixels-world/commit/e290ba917bcbe168011adb9e3f4fdaaf28b65419)), closes [#396](https://github.com/Skanky0815/pixels-world/issues/396)
+* **album:** limit collection access to the main menu ([c8c9ab2](https://github.com/Skanky0815/pixels-world/commit/c8c9ab2239e6364efc5bc233ab99fc7f256b949b)), closes [#398](https://github.com/Skanky0815/pixels-world/issues/398)
+* **art:** add responsive rendering and lighting pilot ([f40e6c2](https://github.com/Skanky0815/pixels-world/commit/f40e6c214ec6e123f7e98ad4c38c66189bbcf13a)), closes [#404](https://github.com/Skanky0815/pixels-world/issues/404) [#408](https://github.com/Skanky0815/pixels-world/issues/408)
+* **art:** define approved visual standard and development pilot ([ee936c7](https://github.com/Skanky0815/pixels-world/commit/ee936c7ff3cdc1432ffeafaf086586fe4611389b)), closes [#403](https://github.com/Skanky0815/pixels-world/issues/403)
+* **art:** refresh character, apartment and UI visuals ([397feae](https://github.com/Skanky0815/pixels-world/commit/397feae1090a2de79f1736a8ef600bbb83555a2b)), closes [#180](https://github.com/Skanky0815/pixels-world/issues/180) [#405](https://github.com/Skanky0815/pixels-world/issues/405) [#406](https://github.com/Skanky0815/pixels-world/issues/406) [#407](https://github.com/Skanky0815/pixels-world/issues/407) [#409](https://github.com/Skanky0815/pixels-world/issues/409)
+* **bedroom:** add a playable bedroom with rest and laundry interactions ([630dacb](https://github.com/Skanky0815/pixels-world/commit/630dacb2783a56398333736b92dcfd6f86e43142))
+* **feedback:** group overlapping damage notifications ([dd6e2d7](https://github.com/Skanky0815/pixels-world/commit/dd6e2d7e678fb06712064ad09547b06e90be42b1)), closes [#402](https://github.com/Skanky0815/pixels-world/issues/402)
+* **feedback:** show damage notifications near Pixel ([40a5f4a](https://github.com/Skanky0815/pixels-world/commit/40a5f4aeee6aaa3f19e52e81e372f935d7ab1b21)), closes [#401](https://github.com/Skanky0815/pixels-world/issues/401)
+* **navigation:** use shared header for main menu access ([a732633](https://github.com/Skanky0815/pixels-world/commit/a732633508facaf684a73662b4842a71d987d1ad)), closes [#394](https://github.com/Skanky0815/pixels-world/issues/394)
+* **round:** choose the next action from the round outcome ([35c7933](https://github.com/Skanky0815/pixels-world/commit/35c793357254f0e934691b24eaed96c3c9ab11e8)), closes [#399](https://github.com/Skanky0815/pixels-world/issues/399)
+* **shell:** share application frame across game screens ([f305d91](https://github.com/Skanky0815/pixels-world/commit/f305d9195d69c8c148eff6cd388cf0d4594d71f6)), closes [#392](https://github.com/Skanky0815/pixels-world/issues/392) [#393](https://github.com/Skanky0815/pixels-world/issues/393)
+* **study:** add a playable study with a windowsill toy and desk interactions ([c3d2b66](https://github.com/Skanky0815/pixels-world/commit/c3d2b66addaea19999ec81c6452bad6808f849d1)), closes [#59](https://github.com/Skanky0815/pixels-world/issues/59)
+
+
+### Bug Fixes
+
+* **input:** keep keyboard controls available during active rounds ([0ee2859](https://github.com/Skanky0815/pixels-world/commit/0ee2859c17ee7d8d89fcd27e0228b6aceff52e3d)), closes [#395](https://github.com/Skanky0815/pixels-world/issues/395)
+
 ## [0.8.0](https://github.com/Skanky0815/pixels-world/compare/v0.7.0...v0.8.0) (2026-11-26)
 
 
