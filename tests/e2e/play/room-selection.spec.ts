@@ -153,7 +153,8 @@ for (const viewport of [
 
         for (const choice of await rooms.locator('[data-room-choice]').all()) {
           await choice.scrollIntoViewIfNeeded();
-          await expect(choice).toBeInViewport({ ratio: 1 });
+          // Native scroll offsets round fractional row heights by less than one pixel.
+          await expect(choice).toBeInViewport({ ratio: 0.99 });
         }
 
         await rooms.locator('[data-room-start]').scrollIntoViewIfNeeded();
@@ -172,6 +173,13 @@ for (const viewport of [
         await returnToMenu(page);
         await page.locator('[data-pause-resume]').tap();
         await rooms.locator('[data-room-start]').tap();
+
+        if (viewport.width < viewport.height) {
+          await expect(page.locator('.orientation-guard')).toBeVisible();
+          await page.setViewportSize({ width: 844, height: 390 });
+          await expect(page.locator('.orientation-guard')).toBeHidden();
+        }
+
         await expect(page.locator('.start-screen')).toBeVisible();
         await page.locator('[data-start-rooms]').tap();
         await until(page, (s) => !s.intro.visible);

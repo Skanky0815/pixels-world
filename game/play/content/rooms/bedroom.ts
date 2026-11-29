@@ -26,7 +26,7 @@ export const BEDROOM = {
   objectSlots: [BEDROOM_BOOK_SLOTS],
   navigationClearances: [
     { x: 0, y: 416, width: 212, height: 52 },
-    { x: 292, y: 340, width: 64, height: 128 },
+    { x: 292, y: 340, width: 52, height: 128 },
     { x: 356, y: 164, width: 334, height: 176 },
   ],
   floor: {
@@ -52,7 +52,7 @@ export const BEDROOM = {
     {
       id: 'bedroom-lower-shelf',
       asset: 'wood-shelf',
-      bounds: { x: 700, y: 270, width: 90, height: 16 },
+      bounds: { x: 700, y: 286, width: 90, height: 16 },
       durability: { stability: 'normal' },
       slots: BEDROOM_LOWER_SLOTS,
     },
@@ -75,7 +75,7 @@ export const BEDROOM = {
       asset: 'wood-shelf',
       appearance: 'bed',
       durability: { stability: 'stable' },
-      bounds: { x: 356, y: 370, width: 264, height: 22 },
+      bounds: { x: 344, y: 386, width: 300, height: 22 },
     },
     {
       id: 'wardrobe',

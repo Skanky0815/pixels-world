@@ -157,6 +157,10 @@ test.describe('Pause auf Touch-Geräten', () => {
     await returnToMenu(page);
     await page.locator('[data-pause-resume]').tap();
     await expect(page.locator(menu)).not.toBeVisible();
+    await expect(page.locator('.orientation-guard')).toBeVisible();
+    expect((await state(page)).active).toBe(false);
+    await page.setViewportSize({ width: 844, height: 390 });
+    await expect(page.locator('.orientation-guard')).toBeHidden();
     expect((await state(page)).active).toBe(true);
   });
 });

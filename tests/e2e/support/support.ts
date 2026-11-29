@@ -1,4 +1,5 @@
 import { test as base, expect, type Page } from '@playwright/test';
+import { openMainMenu } from './menu-entry';
 
 import type { GameTestState } from '../../../game/play/test-state';
 
@@ -52,8 +53,7 @@ async function state(page: Page): Promise<RoomTestState> {
 }
 
 export async function introAction(page: Page, action: 'options' | 'album') {
-  if (!(await page.locator('.game-menu .pause-actions').isVisible()))
-    await page.locator('.pause-toggle').click();
+  if (!(await page.locator('.game-menu .pause-actions').isVisible())) await openMainMenu(page);
 
   return page.locator(action === 'album' ? '[data-pause-album]' : '[data-menu-settings]');
 }

@@ -276,9 +276,9 @@ async function resizeFeedbackViewport(
 
 for (const viewport of [
   { width: 1280, height: 900, touch: false },
-  { width: 390, height: 844, touch: true },
+  { width: 844, height: 390, touch: true },
   { width: 568, height: 320, touch: true },
-  { width: 320, height: 400, touch: true },
+  { width: 320, height: 400, touch: false },
 ]) {
   // eslint-disable-next-line max-lines-per-function -- Dieselbe Schadenskette wird in vier echten Geräteansichten geprüft.
   test.describe(`Schadensketten ${viewport.width}×${viewport.height}`, () => {

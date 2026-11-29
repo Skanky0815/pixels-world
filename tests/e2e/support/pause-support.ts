@@ -1,8 +1,9 @@
 import type { Page } from '@playwright/test';
 import { expect } from './support';
+import { openMainMenu } from './menu-entry';
 
 export async function openPause(page: Page) {
-  await page.locator('.pause-toggle').click();
+  await openMainMenu(page);
   await page.locator('[data-menu-settings]').click();
   await expect(page.locator('.pause-menu')).toBeVisible();
 }
@@ -28,7 +29,7 @@ export async function returnToMenu(page: Page) {
 export async function openAlbum(page: Page) {
   const actions = page.locator('.game-menu .pause-actions');
 
-  if (!(await actions.isVisible())) await page.locator('main > header .pause-toggle').click();
+  if (!(await actions.isVisible())) await openMainMenu(page);
   await page.locator('[data-pause-album]').click();
   await expect(page.locator('.album-screen')).toBeVisible();
 }

@@ -1,0 +1,984 @@
+{
+  "source": "sources/sara-inbetweens-source-v1.png",
+  "sourceCuts": [
+    0,
+    353,
+    693,
+    970,
+    1247,
+    1619
+  ],
+  "alphaThreshold": 192,
+  "sampling": "nearest-neighbor; original RGB; standing-calibrated scale per action family; fixed soles and body anchors",
+  "base": {
+    "frameWidth": 384,
+    "frameHeight": 576,
+    "columns": 5,
+    "frames": 15,
+    "displayScale": 0.5,
+    "idleVisibleHeight": 480,
+    "soleRow": 539,
+    "origin": {
+      "x": 0.5,
+      "y": 0.9375
+    },
+    "sourceScale": 1.3953488372093024,
+    "sourceBounds": [
+      {
+        "left": 144,
+        "right": 250,
+        "top": 10,
+        "bottom": 353
+      },
+      {
+        "left": 478,
+        "right": 582,
+        "top": 10,
+        "bottom": 353
+      },
+      {
+        "left": 809,
+        "right": 914,
+        "top": 10,
+        "bottom": 353
+      },
+      {
+        "left": 145,
+        "right": 250,
+        "top": 373,
+        "bottom": 716
+      },
+      {
+        "left": 446,
+        "right": 591,
+        "top": 372,
+        "bottom": 715
+      },
+      {
+        "left": 800,
+        "right": 924,
+        "top": 374,
+        "bottom": 716
+      },
+      {
+        "left": 144,
+        "right": 250,
+        "top": 735,
+        "bottom": 1077
+      },
+      {
+        "left": 472,
+        "right": 583,
+        "top": 733,
+        "bottom": 1078
+      },
+      {
+        "left": 775,
+        "right": 923,
+        "top": 735,
+        "bottom": 1077
+      },
+      {
+        "left": 142,
+        "right": 252,
+        "top": 1102,
+        "bottom": 1439
+      },
+      {
+        "left": 477,
+        "right": 582,
+        "top": 1096,
+        "bottom": 1439
+      },
+      {
+        "left": 802,
+        "right": 915,
+        "top": 1096,
+        "bottom": 1439
+      }
+    ],
+    "sourceOriginsX": [
+      185.04,
+      517.58,
+      849.44,
+      185.46,
+      518.64,
+      850.72,
+      185.34,
+      519.84,
+      852.1,
+      187.02,
+      518.54,
+      852.16
+    ],
+    "horizontalAnchor": "hoodie torso; translation only; one shared scale",
+    "alphaThreshold": 192,
+    "alpha": [
+      0,
+      255
+    ],
+    "clips": {
+      "idle": {
+        "label": "Neue Proportionen · Idle / Blinzeln",
+        "frames": [
+          0,
+          0,
+          1,
+          12,
+          13,
+          14,
+          13,
+          12,
+          3,
+          0,
+          0,
+          0
+        ],
+        "frameRate": 4
+      },
+      "walk": {
+        "label": "Neue Proportionen · Laufen",
+        "frames": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "frameRate": 8
+      }
+    },
+    "additions": [
+      {
+        "target": 12,
+        "frame": 0,
+        "bounds": {
+          "left": 156,
+          "right": 260,
+          "top": 25,
+          "bottom": 345
+        },
+        "scale": 1.4953271028037383,
+        "anchorX": 198.06521739130434,
+        "fixedRegion": {
+          "reference": 0,
+          "top": 310
+        }
+      },
+      {
+        "target": 13,
+        "frame": 1,
+        "bounds": {
+          "left": 437,
+          "right": 542,
+          "top": 25,
+          "bottom": 345
+        },
+        "scale": 1.4953271028037383,
+        "anchorX": 480.9347826086956,
+        "fixedRegion": {
+          "reference": 0,
+          "top": 310
+        }
+      },
+      {
+        "target": 14,
+        "frame": 2,
+        "bounds": {
+          "left": 718,
+          "right": 823,
+          "top": 25,
+          "bottom": 345
+        },
+        "scale": 1.4953271028037383,
+        "anchorX": 763.4347826086956,
+        "fixedRegion": {
+          "reference": 0,
+          "top": 310
+        }
+      }
+    ],
+    "file": "sara-idle-walk-v2.png"
+  },
+  "sets": {
+    "reactions-0": {
+      "file": "sara-reactions-v2.png",
+      "sourceFrames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "frameWidth": 320,
+      "frameHeight": 544,
+      "columns": 6,
+      "frames": 18,
+      "displayScale": 0.5,
+      "soleRow": 511,
+      "origin": {
+        "x": 0.5,
+        "y": 0.9411764705882353
+      },
+      "sourceScale": 1.3296398891966759,
+      "sourceBounds": [
+        {
+          "left": 154,
+          "right": 266,
+          "top": 9,
+          "bottom": 369,
+          "cell": {
+            "x": 0,
+            "y": 0,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 444,
+          "right": 566,
+          "top": 9,
+          "bottom": 369,
+          "cell": {
+            "x": 341,
+            "y": 0,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 752,
+          "right": 870,
+          "top": 7,
+          "bottom": 369,
+          "cell": {
+            "x": 683,
+            "y": 0,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 152,
+          "right": 267,
+          "top": 392,
+          "bottom": 753,
+          "cell": {
+            "x": 0,
+            "y": 384,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 456,
+          "right": 569,
+          "top": 392,
+          "bottom": 753,
+          "cell": {
+            "x": 341,
+            "y": 384,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 761,
+          "right": 874,
+          "top": 392,
+          "bottom": 753,
+          "cell": {
+            "x": 683,
+            "y": 384,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 153,
+          "right": 265,
+          "top": 779,
+          "bottom": 1137,
+          "cell": {
+            "x": 0,
+            "y": 768,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 456,
+          "right": 570,
+          "top": 779,
+          "bottom": 1137,
+          "cell": {
+            "x": 341,
+            "y": 768,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 757,
+          "right": 873,
+          "top": 778,
+          "bottom": 1137,
+          "cell": {
+            "x": 683,
+            "y": 768,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 150,
+          "right": 265,
+          "top": 1162,
+          "bottom": 1521,
+          "cell": {
+            "x": 0,
+            "y": 1152,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 454,
+          "right": 571,
+          "top": 1162,
+          "bottom": 1521,
+          "cell": {
+            "x": 341,
+            "y": 1152,
+            "width": 341,
+            "height": 384
+          }
+        },
+        {
+          "left": 760,
+          "right": 874,
+          "top": 1162,
+          "bottom": 1521,
+          "cell": {
+            "x": 683,
+            "y": 1152,
+            "width": 341,
+            "height": 384
+          }
+        }
+      ],
+      "sourceOriginsX": [
+        198.21153846153845,
+        503.96153846153845,
+        806.9038461538462,
+        198.40384615384616,
+        503.9230769230769,
+        805.75,
+        197.6153846153846,
+        503.09615384615387,
+        807.7692307692307,
+        198.1346153846154,
+        503.40384615384613,
+        806.9230769230769
+      ],
+      "additions": [
+        {
+          "target": 12,
+          "frame": 3,
+          "bounds": {
+            "left": 155,
+            "right": 259,
+            "top": 360,
+            "bottom": 680
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 201.52590436718444
+        },
+        {
+          "target": 13,
+          "frame": 4,
+          "bounds": {
+            "left": 439,
+            "right": 543,
+            "top": 360,
+            "bottom": 680
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 485.0020039329873
+        },
+        {
+          "target": 14,
+          "frame": 5,
+          "bounds": {
+            "left": 721,
+            "right": 825,
+            "top": 360,
+            "bottom": 680
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 769.3164447861895
+        },
+        {
+          "target": 15,
+          "frame": 12,
+          "bounds": {
+            "left": 153,
+            "right": 258,
+            "top": 1261,
+            "bottom": 1588
+          },
+          "scale": 1.4634146341463414,
+          "anchorX": 201.75207179699493
+        },
+        {
+          "target": 16,
+          "frame": 13,
+          "bounds": {
+            "left": 434,
+            "right": 540,
+            "top": 1261,
+            "bottom": 1588
+          },
+          "scale": 1.4634146341463414,
+          "anchorX": 484.9093176153966
+        },
+        {
+          "target": 17,
+          "frame": 14,
+          "bounds": {
+            "left": 717,
+            "right": 823,
+            "top": 1260,
+            "bottom": 1588
+          },
+          "scale": 1.4634146341463414,
+          "anchorX": 768.3678411385026
+        }
+      ]
+    },
+    "endings-0": {
+      "file": "sara-endings-0-v2.png",
+      "sourceFrames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frameWidth": 320,
+      "frameHeight": 544,
+      "columns": 4,
+      "frames": 8,
+      "displayScale": 0.5,
+      "soleRow": 511,
+      "origin": {
+        "x": 0.5,
+        "y": 0.9411764705882353
+      },
+      "sourceScale": 1.3150684931506849,
+      "sourceBounds": [
+        {
+          "left": 76,
+          "right": 192,
+          "top": 12,
+          "bottom": 376,
+          "cell": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 384
+          }
+        },
+        {
+          "left": 315,
+          "right": 443,
+          "top": 23,
+          "bottom": 376,
+          "cell": {
+            "x": 256,
+            "y": 0,
+            "width": 256,
+            "height": 384
+          }
+        },
+        {
+          "left": 557,
+          "right": 709,
+          "top": 38,
+          "bottom": 376,
+          "cell": {
+            "x": 512,
+            "y": 0,
+            "width": 256,
+            "height": 384
+          }
+        },
+        {
+          "left": 801,
+          "right": 975,
+          "top": 80,
+          "bottom": 376,
+          "cell": {
+            "x": 768,
+            "y": 0,
+            "width": 256,
+            "height": 384
+          }
+        },
+        {
+          "left": 20,
+          "right": 215,
+          "top": 467,
+          "bottom": 754,
+          "cell": {
+            "x": 0,
+            "y": 384,
+            "width": 256,
+            "height": 384
+          }
+        },
+        {
+          "left": 278,
+          "right": 472,
+          "top": 467,
+          "bottom": 754,
+          "cell": {
+            "x": 256,
+            "y": 384,
+            "width": 256,
+            "height": 384
+          }
+        },
+        {
+          "left": 544,
+          "right": 728,
+          "top": 467,
+          "bottom": 754,
+          "cell": {
+            "x": 512,
+            "y": 384,
+            "width": 256,
+            "height": 384
+          }
+        },
+        {
+          "left": 796,
+          "right": 985,
+          "top": 467,
+          "bottom": 754,
+          "cell": {
+            "x": 768,
+            "y": 384,
+            "width": 256,
+            "height": 384
+          }
+        }
+      ],
+      "sourceOriginsX": [
+        121.96153846153847,
+        377.96153846153845,
+        633.9615384615385,
+        889.9615384615385,
+        121.96153846153847,
+        377.96153846153845,
+        633.9615384615385,
+        889.9615384615385
+      ],
+      "additions": [
+        {
+          "target": 3,
+          "frame": 6,
+          "bounds": {
+            "left": 96,
+            "right": 281,
+            "top": 704,
+            "bottom": 956
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 196.79766431789167
+        },
+        {
+          "target": 6,
+          "frame": 7,
+          "bounds": {
+            "left": 383,
+            "right": 565,
+            "top": 705,
+            "bottom": 956
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 480.61601910387634
+        },
+        {
+          "target": 7,
+          "frame": 8,
+          "bounds": {
+            "left": 671,
+            "right": 849,
+            "top": 705,
+            "bottom": 956
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 764.6086956521739
+        }
+      ]
+    },
+    "endings-1": {
+      "file": "sara-endings-1-v2.png",
+      "sourceFrames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "frameWidth": 320,
+      "frameHeight": 544,
+      "columns": 4,
+      "frames": 8,
+      "displayScale": 0.5,
+      "soleRow": 511,
+      "origin": {
+        "x": 0.5,
+        "y": 0.9411764705882353
+      },
+      "sourceScale": 1.3150684931506849,
+      "sourceBounds": [
+        {
+          "left": 29,
+          "right": 217,
+          "top": 850,
+          "bottom": 1133,
+          "cell": {
+            "x": 0,
+            "y": 768,
+            "width": 256,
+            "height": 372
+          }
+        },
+        {
+          "left": 287,
+          "right": 473,
+          "top": 851,
+          "bottom": 1133,
+          "cell": {
+            "x": 256,
+            "y": 768,
+            "width": 256,
+            "height": 372
+          }
+        },
+        {
+          "left": 545,
+          "right": 729,
+          "top": 851,
+          "bottom": 1133,
+          "cell": {
+            "x": 512,
+            "y": 768,
+            "width": 256,
+            "height": 372
+          }
+        },
+        {
+          "left": 799,
+          "right": 985,
+          "top": 851,
+          "bottom": 1133,
+          "cell": {
+            "x": 768,
+            "y": 768,
+            "width": 256,
+            "height": 372
+          }
+        },
+        {
+          "left": 42,
+          "right": 206,
+          "top": 1223,
+          "bottom": 1524,
+          "cell": {
+            "x": 0,
+            "y": 1140,
+            "width": 256,
+            "height": 396
+          }
+        },
+        {
+          "left": 304,
+          "right": 442,
+          "top": 1176,
+          "bottom": 1524,
+          "cell": {
+            "x": 256,
+            "y": 1140,
+            "width": 256,
+            "height": 396
+          }
+        },
+        {
+          "left": 570,
+          "right": 691,
+          "top": 1152,
+          "bottom": 1524,
+          "cell": {
+            "x": 512,
+            "y": 1140,
+            "width": 256,
+            "height": 396
+          }
+        },
+        {
+          "left": 828,
+          "right": 950,
+          "top": 1152,
+          "bottom": 1523,
+          "cell": {
+            "x": 768,
+            "y": 1140,
+            "width": 256,
+            "height": 396
+          }
+        }
+      ],
+      "sourceOriginsX": [
+        121.96153846153847,
+        377.96153846153845,
+        633.9615384615385,
+        889.9615384615385,
+        121.96153846153847,
+        377.96153846153845,
+        633.9615384615385,
+        889.9615384615385
+      ],
+      "additions": [
+        {
+          "target": 2,
+          "frame": 9,
+          "bounds": {
+            "left": 97,
+            "right": 281,
+            "top": 984,
+            "bottom": 1233
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 195.4144853772633
+        },
+        {
+          "target": 4,
+          "frame": 10,
+          "bounds": {
+            "left": 390,
+            "right": 565,
+            "top": 983,
+            "bottom": 1233
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 479.47994327519865
+        },
+        {
+          "target": 5,
+          "frame": 11,
+          "bounds": {
+            "left": 678,
+            "right": 851,
+            "top": 985,
+            "bottom": 1233
+          },
+          "scale": 1.4953271028037383,
+          "anchorX": 764.6086956521739
+        }
+      ],
+      "corrections": [
+        {
+          "source": "sources/sara-belly-contact-source-v2.png",
+          "sourceFrame": 0,
+          "target": 2,
+          "bounds": {
+            "left": 41,
+            "right": 303,
+            "top": 149,
+            "bottom": 541
+          },
+          "scale": 0.9248554913294798,
+          "anchorX": 170.08251231115815,
+          "patch": {
+            "left": 0,
+            "right": 320,
+            "top": 0,
+            "bottom": 544,
+            "lowerRight": 320,
+            "taperTop": 544
+          }
+        },
+        {
+          "source": "sources/sara-belly-contact-source-v2.png",
+          "sourceFrame": 4,
+          "target": 4,
+          "bounds": {
+            "left": 33,
+            "right": 307,
+            "top": 724,
+            "bottom": 1120
+          },
+          "scale": 0.9248554913294798,
+          "anchorX": 169.0813797883829,
+          "patch": {
+            "left": 0,
+            "right": 320,
+            "top": 0,
+            "bottom": 544,
+            "lowerRight": 320,
+            "taperTop": 544
+          }
+        },
+        {
+          "source": "sources/sara-belly-contact-source-v2.png",
+          "sourceFrame": 5,
+          "target": 5,
+          "bounds": {
+            "left": 373,
+            "right": 648,
+            "top": 727,
+            "bottom": 1120
+          },
+          "scale": 0.9248554913294798,
+          "anchorX": 509.00073983706034,
+          "patch": {
+            "left": 0,
+            "right": 320,
+            "top": 0,
+            "bottom": 544,
+            "lowerRight": 320,
+            "taperTop": 544
+          }
+        }
+      ]
+    }
+  },
+  "clips": {
+    "calm": {
+      "set": "reactions-0",
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frameRate": 3,
+      "holdLast": true
+    },
+    "annoyed": {
+      "set": "reactions-0",
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "frameRate": 3,
+      "holdLast": true
+    },
+    "angry": {
+      "set": "reactions-0",
+      "frames": [
+        8,
+        12,
+        13,
+        14,
+        10,
+        11
+      ],
+      "frameRate": 7,
+      "holdLast": true
+    },
+    "head": {
+      "sourceFrames": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "frameRate": 4,
+      "holdLast": true
+    },
+    "belly": {
+      "sourceFrames": [
+        0,
+        1,
+        2,
+        8,
+        9,
+        8,
+        9,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "frameRate": 4,
+      "holdLast": true
+    },
+    "rise": {
+      "sourceFrames": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "frameRate": 4,
+      "holdLast": true
+    },
+    "sulk": {
+      "set": "reactions-0",
+      "frames": [
+        9,
+        9,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "frameRate": 3,
+      "holdLast": true
+    }
+  },
+  "contacts": {
+    "head": {
+      "gap": 70,
+      "restingFrame": 4
+    },
+    "belly": {
+      "gap": 53,
+      "restingFrame": 11
+    }
+  }
+}

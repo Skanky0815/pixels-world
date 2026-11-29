@@ -1,9 +1,10 @@
+import { homecomingEntry, ENTRY_DURATION_MS } from './homecoming-entry.ts';
 import { SARA_ANIMATIONS } from '../content/sara-reactions.ts';
 import { selectSaraDialogue, type DialogueMemory } from './sara-dialogue.ts';
 import { angerFor } from './chaos.ts';
 import type { ReactionDamageFact } from './reaction-damage.ts';
 
-export const HOMECOMING_TIMING = { entering: 1200, reacting: 900 } as const;
+export const HOMECOMING_TIMING = { entering: ENTRY_DURATION_MS, reacting: 900 } as const;
 const DIALOGUE_AT_MS = HOMECOMING_TIMING.entering + HOMECOMING_TIMING.reacting;
 
 export type HomecomingStage = 'waiting' | 'entering' | 'reacting' | 'dialogue' | 'complete';
@@ -11,6 +12,7 @@ export type SaraAnimation = (typeof SARA_ANIMATIONS)[keyof typeof SARA_ANIMATION
 export type ReactionSelection = ReturnType<typeof selectReaction>;
 export type HomecomingSnapshot = ReturnType<HomecomingSequence['snapshot']>;
 interface ReactionContext {
+  readonly switchStopProgress?: number;
   readonly roomId?: string;
   readonly memory?: DialogueMemory;
   readonly damage?: ReactionDamageFact | null;
@@ -109,7 +111,7 @@ export class HomecomingSequence {
       stage,
       elapsedMs: this.elapsedMs,
       selection: this.selection,
-      entryProgress: Math.min(1, this.elapsedMs / HOMECOMING_TIMING.entering),
+      ...homecomingEntry(this.elapsedMs, this.selection !== null, this.context.switchStopProgress),
       animationKey: this.animationFor(stage),
     });
   }
@@ -129,7 +131,7 @@ export class HomecomingSequence {
   private animationFor(stage: HomecomingStage): SaraAnimation {
     if (stage === 'entering') return SARA_ANIMATIONS.enter;
 
-    if (stage === 'reacting' || stage === 'dialogue')
+    if (stage === 'reacting' || stage === 'dialogue' || stage === 'complete')
       return this.selection?.animationKey ?? SARA_ANIMATIONS.idle;
 
     return SARA_ANIMATIONS.idle;

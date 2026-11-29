@@ -64,7 +64,7 @@ test(
 
 // eslint-disable-next-line max-lines-per-function -- Die Gerätegruppe hält den echten Pflanzenvorfall und Sprachwechsel auf demselben schmalen Touch-Bildschirm zusammen.
 test.describe('Pflanzenreaktion auf Touch', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
   test('Umgekippter Topf liefert konkrete DE/EN-Zeile ohne Neuauswahl', async ({
     page,

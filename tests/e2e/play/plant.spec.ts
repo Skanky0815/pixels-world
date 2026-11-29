@@ -29,7 +29,7 @@ test('Katzengras: Wartezeit, Knabberanimation und Wackeln; Weglaufen verhindert 
   expect(first.pixel).toMatchObject({
     displayWidth: 80,
     displayHeight: 80,
-    bodyWidth: 52,
+    bodyWidth: 24,
     bodyHeight: 52,
   });
   const plantId = first.objects.find((o) => o.kind === 'plant')!.id;

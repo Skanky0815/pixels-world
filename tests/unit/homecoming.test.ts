@@ -93,7 +93,7 @@ test('Eintritt, Reaktion, Dialog und Abschluss erfolgen einmalig mit stabiler Au
   const complete = sequence.snapshot();
 
   assert.equal(complete.stage, 'complete');
-  assert.equal(complete.animationKey, SARA_ANIMATIONS.idle);
+  assert.equal(complete.animationKey, SARA_ANIMATIONS.annoyed);
   assert.deepEqual(complete.selection, selected);
   assert.equal(Object.isFrozen(complete), true);
   sequence.advance(5000);

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { AlbumCollection, ALBUM_STORAGE_KEY } from '../../game/play/album/collection.ts';
 import { RoundAlbum } from '../../game/play/album/round.ts';
 import { RoundController } from '../../game/play/domain/round-controller.ts';
-import { HomecomingSequence } from '../../game/play/domain/homecoming.ts';
+import { HomecomingSequence, HOMECOMING_TIMING } from '../../game/play/domain/homecoming.ts';
 import { Reconciliation } from '../../game/play/domain/reconciliation.ts';
 import { roundResult } from '../../game/play/domain/round-result.ts';
 import { CHARM_TIMING } from '../../game/play/content/reconciliation.ts';
@@ -35,7 +35,7 @@ function game(score = 25, goalReached = false) {
 
   round.advance(1, score, true, goalReached);
   home.start(score, () => 0);
-  home.advance(2100);
+  home.advance(HOMECOMING_TIMING.entering + HOMECOMING_TIMING.reacting);
   home.confirm();
   charm.start(score);
 

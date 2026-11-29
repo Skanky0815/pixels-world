@@ -1,4 +1,6 @@
 export const de = {
+  rotateDeviceTitle: 'Bitte drehe dein Gerät',
+  rotateDeviceMessage: 'Spiele im Querformat. Deine laufende Runde pausiert, bis du zurückdrehst.',
   feedbackRestResult: 'Ausgeschlafen. Alles heil. ♥',
   saraBedroomCalm: 'Ein Bett, ein Kissen und eine sehr zufriedene Katze.',
   saraBedroomAnnoyed: 'Du hast es dir wohl gemütlich gemacht, Pixel.',
@@ -343,6 +345,12 @@ export const de = {
   landingPlay: 'Jetzt spielen →',
   landingPlayNote: 'Direkt im Browser · ohne Konto · Tastatur & Touch',
   landingRoomAlt: 'Pixel erkundet Saras Wohnzimmer mit Sofa, Regalen und Vorhang.',
+  landingRoomsEyebrow: 'SARAS WOHNUNG',
+  landingRoomsTitle: 'Vier Räume. Vier Gelegenheiten für Chaos.',
+  landingRoomsLiving: 'Sofa, Regale und ein Vorhang. Alles voller Möglichkeiten.',
+  landingRoomsKitchen: 'Vom Hocker zum Kühlschrank – und hoffentlich bis zum Futternapf.',
+  landingRoomsBedroom: 'Ein gemütliches Bett, frische Wäsche und ein Platz zum Dösen.',
+  landingRoomsStudy: 'Schreibtisch, Bücher und ein Lieblingsplatz am Fenster.',
   landingRoomCaption: 'Ein gemütlicher Nachmittag. Noch.',
   landingAlbumEyebrow: 'KLEINE SCHANDTATEN. BLEIBENDE ERINNERUNGEN.',
   landingAchievementsTitle: 'Kleine Katze. Große Erfolge.',
@@ -368,7 +376,7 @@ export const de = {
   landingCharm:
     'Wenn Sara heimkommt, ist dein liebster Blick gefragt. Gewinne mit einer kleinen Pfeiltastenfolge ihr Herz zurück.',
   landingSaraAlt:
-    'Sara kommentiert das zerkratzte Sofa mit ihrem Porträt im Dialog; Pixel sitzt neben ihr.',
+    'Sara und Pixel im nächtlichen Arbeitszimmer mit eingeschaltetem Deckenlicht und Dialogporträt.',
   landingSaraCaption: 'Für diesen Blick kann man doch nicht böse sein. Oder?',
   landingCastEyebrow: 'PIXEL & SARA',
   landingCastTitle: 'Ein gutes Team. Meistens.',

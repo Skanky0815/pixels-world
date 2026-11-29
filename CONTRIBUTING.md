@@ -273,14 +273,12 @@ E2E-Builds enthalten diese Diagnoseoberflächen nicht. Der Raumparameter im Spie
 funktioniert in DEV/E2E, die Ladescreen-Vorschau nur in DEV. Menü und normale Eingabe bleiben
 unabhängig davon prüfbar; die versteckte Taste R startet nach Spielbeginn neu.
 
-| Einstieg                       | Verwendung                                                                                                           |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `/play.html?room=cozy-remix`   | Wohnzimmer-Inhaltsvariante; in Produktion ignoriert                                                                  |
-| `/animation-compare.html`      | Animationen, gemeinsame Fußanker, Größen, Pause und Einzelschritt; auch über **DEV · Animationen** im Footer         |
-| `/ball-play-preview.html`      | Ballspiel, Zeitregler, Nahansicht, Pause und reduzierte Bewegung; gemeinsames Zeitprofil mit dem Spiel               |
-| `/portrait-preview.html`       | DE/EN, lange Texte, Desktop-/Handygrößen und fehlende Porträts vergleichen                                           |
-| `/charm-preview.html`          | Annäherung, nächste Spieleraktion, Reset, Pause und ruhige Posen unabhängig von der Runde abstimmen                  |
-| `/play.html?loading-preview=1` | Reale Ladeansicht mit Fortschrittsregler, Fehleransicht und reduzierter Bewegung; **Zum Spiel** beendet die Vorschau |
+| Einstieg                       | Verwendung                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/play.html?room=cozy-remix`   | Wohnzimmer-Inhaltsvariante; in Produktion ignoriert                                                                                                     |
+| `/animation-compare.html`      | Aktuelle Spielgrafiken, Lichtschalter, Charme, Abschlussposen und Ballspiel; Größen, Pause und Einzelschritt; auch über **DEV · Animationen** im Footer |
+| `/portrait-preview.html`       | DE/EN, lange Texte, Desktop-/Handygrößen und fehlende Porträts vergleichen                                                                              |
+| `/play.html?loading-preview=1` | Reale Ladeansicht mit Fortschrittsregler, Fehleransicht und reduzierter Bewegung; **Zum Spiel** beendet die Vorschau                                    |
 
 Assetquellen und Exporte: [Pixel](assets/pixel/README.md), [Sara](assets/sara/README.md),
 [Charme](assets/pixel/charm-v1/README.md), [Dialogporträts](assets/dialogue-portraits/README.md),

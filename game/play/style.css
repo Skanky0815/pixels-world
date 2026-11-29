@@ -9,8 +9,7 @@
   background: #b59576;
 }
 #game:focus-visible {
-  outline: 2px solid #edc37c;
-  outline-offset: 4px;
+  outline: none;
 }
 canvas {
   display: block;

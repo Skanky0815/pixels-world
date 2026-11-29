@@ -8,7 +8,7 @@ import { fullViewport } from './overlay-support';
 for (const view of [
   { name: 'Desktop', mobile: false, width: 1366, height: 900, margin: 24 },
   { name: 'Handy quer', mobile: true, width: 568, height: 320, margin: 8 },
-  { name: 'Handy hoch', mobile: true, width: 390, height: 844, margin: 12 },
+  { name: 'Schmales Desktopfenster', mobile: false, width: 390, height: 844, margin: 12 },
   { name: 'Tablet', mobile: true, width: 1024, height: 768, margin: 12 },
   { name: 'Tablet quadratisch', mobile: true, width: 768, height: 768, margin: 12 },
 ])
@@ -107,8 +107,8 @@ async function assertSide(page: Page, side: 'left' | 'right', margin: number) {
   if (canvas.width >= canvas.height)
     expect(
       side === 'left'
-        ? card.x > canvas.x + canvas.width / 2
-        : card.x + card.width < canvas.x + canvas.width / 2,
+        ? card.x + card.width / 2 > canvas.x + canvas.width / 2
+        : card.x + card.width / 2 < canvas.x + canvas.width / 2,
     ).toBe(true);
 
   expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);

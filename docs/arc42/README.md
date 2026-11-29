@@ -73,7 +73,11 @@ Gemeinsame Kontaktregeln verbinden sie ohne dauerhafte Paar-Whitelist.
 
 Landingpage und Spiel teilen reine Grundlagen, keine Anwendungslogik. Vite setzt
 statisches HTML und getrennte Einstiege zu einer Website zusammen. DEV- und
-E2E-Helfer werden an ausdrücklichen Buildgrenzen isoliert.
+E2E-Helfer werden an ausdrücklichen Buildgrenzen isoliert. Die Landingpage stellt
+Wohnzimmer, Küche, Schlafzimmer und Arbeitszimmer in vier übersetzten Raumkarten
+mit echten Spielaufnahmen vor. Ihr Charaktermotiv zeigt die Arbeitszimmer-Heimkehr
+bei eingeschaltetem Deckenlicht; selektive Neuaufnahmen behalten die Herkunft der
+übrigen Bilder in den Aufnahmemetadaten.
 
 ## 5. Bausteinsicht
 
@@ -143,7 +147,8 @@ Das Spiel ergänzt Titel und Steuerhinweise aus `play/ui/shell/`; Album/Menü bl
 Spielaktionen. Eine gemeinsame `application-shell` enthält Header, `#game-content`
 und Footer. Menü, Levelauswahl, Spiel und die reguläre Albumansicht werden
 in denselben Content-Host eingehängt. Header und Footer bleiben dieselben direkten
-Kinder von `main` und sind auch während einer Runde sichtbar. Die Hülle füllt die
+Kinder von `main`. Auf dem Desktop sind sie auch während einer Runde sichtbar;
+auf Touch-Geräten entfällt während des Spiels im Querformat ihre sichtbare Leiste. Nur der Hauptmenü-Button liegt dann oben rechts über dem Inhalt. Die Hülle füllt die
 verfügbare Viewporthöhe; die violette Inhaltsfläche sowie Menü und Levelauswahl
 füllen die Resthöhe zwischen Header und Footer. Bei längeren Menüseiten scrollt
 nur deren Inhalt, der gemeinsame Rahmen bleibt stehen. Das Album verwendet eine
@@ -156,18 +161,20 @@ Einführung, Levelwahl, Optionen, Runde und Ergebnis besitzen keinen direkten
 Albumzugang. Escape kehrt zum Hauptmenü zurück und fokussiert dort die Albumaktion.
 Die Runde bleibt bis zum ausdrücklichen Fortsetzen pausiert. Die Folgekamera füllt
 dieselbe Inhaltsfläche; auch die klassische Raumübersicht bleibt durch deren Höhe
-begrenzt. Touchflächen und Spieloverlays bleiben am Spielhost. Im sehr flachen
-Querformat stehen Richtungstasten und Sprung neben dem scrollbar bleibenden
-Dialog; die Anordnung spiegelt dessen Raumanker links oder rechts. Die Kamera
-hält beide Figuren zwischen Inhalt und Touchflächen sichtbar; Touchzielgrößen
-bleiben erhalten. Am Rundenende gibt es genau eine primäre Folgeaktion;
+begrenzt. Touchflächen und Spieloverlays bleiben am Spielhost. Die Richtungstasten
+stehen im laufenden Touchspiel immer unten links, Sprung/Weiter unten rechts.
+Die größere Dialogkarte verwendet mindestens 16 px Schrift und bleibt bei Bedarf
+scrollbar; die Kamera hält die Figuren auf der textfreien Seite sichtbar.
+Touchzielgrößen und Safe Areas bleiben erhalten. Die Lichtmaske deckt dieselbe
+zusätzliche Wand-/Bodenfläche wie der Kamerahintergrund ab, damit auch außerhalb
+der logischen Raumgrenzen kein heller Nachtstreifen entsteht. Am Rundenende gibt es genau eine primäre Folgeaktion;
 Bewegungstasten und der dann redundante HUD-Phasenhinweis sind in allen
-Orientierungen ausgeblendet. Die schmale Hochformatkarte behält einen lesbaren
+Orientierungen ausgeblendet. Die schmale Hochformatkarte in Desktopfenstern behält einen lesbaren
 Scrollbereich für Ausgang und Ergebnisdetails. Im kompakten Querformat erscheint
 der Albumhinweis über der Ergebnisaktion auf der dem Dialog gegenüberliegenden
 Seite; im kleinen Hochformat hält eine kompaktere Darstellung beide Flächen frei.
-Der Hauptmenü-Button im gemeinsamen Header ist der einzige sichtbare Einstieg
-ins Hauptmenü; Levelauswahl und Menüunterseiten haben keine eigenen Rückbuttons
+Der Hauptmenü-Button im gemeinsamen Header führt ins Hauptmenü; im Drehen-Hinweis
+steht dieselbe Aktion zur Verfügung. Levelauswahl und Menüunterseiten haben keine eigenen Rückbuttons
 dorthin. Der Headerwechsel aus Optionen oder Information stellt den gemerkten
 Menüfokus wieder her. Eine pausierte Runde wird nur durch Fortsetzen beziehungsweise
 Escape wieder aufgenommen; Raumwechsel und Neustart behalten ihre Bestätigung.
@@ -252,8 +259,39 @@ Runde erfordern Bestätigung; Abbrechen verändert den Durchlauf nicht.
 Zielerreichung oder Deadline schließen die Chaosphase einmalig ab und frieren
 Score und `endReason` ein. Nur ein Zielabschluss startet die visuelle Ball-/Fresssequenz;
 sie vergibt keinen weiteren Schaden. Danach beginnt Saras Heimkehr, beim Timerende
-sofort. Pixels Rückkehr zu Sara verwendet Bewegungseingaben statt Körperteleportation;
-alle anderen Schäden und Weltkörper bleiben gesperrt. Bestätigung ist erst am Sitzanker möglich.
+sofort. Der verbleibende Sonnenuntergang folgt dem aktiven Fortschritt der Zielaktion
+(Ball, Fressen oder Ruhen): kräftiges Orange geht in Violett über, Nacht beginnt
+mit Saras Auftritt. Sara hält dann am Wandschalter neben dem Türrahmen,
+hebt den Arm, drückt und setzt den Weg fort. Erst der Druck schaltet das warme
+Deckenlicht zu; Fensterlicht, Tischlampen und Monitor bleiben eigene Quellen.
+Pausen halten Licht, Armclip und Zielaktion gemeinsam an. Deckenleuchte und
+Schalter sind körperlose Dekoration ohne Schaden oder Kontakte. Pixels Rückkehr zu Sara verwendet Bewegungseingaben statt Körperteleportation;
+alle anderen Schäden und Weltkörper bleiben gesperrt.
+Pixels Körper ist 24 statt 52 Pixel breit bei unveränderter Höhe, damit die
+Auflage näher bei den sichtbaren Pfoten liegt. Der perspektivische Fußanker
+folgt beim Absteigen oder Fallen stetig nach unten, statt während des
+Perspektivwechsels auf einer Höhe stehenzubleiben. Neue Landungen übernehmen
+den tatsächlichen Auflageanker. Landungen und Kantenablösung verwenden die unveränderte Arcade-Kollision mit
+der schmaleren Fußfläche; es gibt keine Durchfall-Sonderregel für Plattformen. Wäschekörbe rollen
+mit eigener Geschwindigkeit; Pixel kann ohne Sprung aus ihnen herauslaufen.
+Das Schlafzimmerbett ist 300 statt 264 Pixel lang und liegt auf y=386 statt 370.
+Die geringere Beinhöhe lässt unter dem Körper weiterhin 60 Pixel frei; Pixels
+52 Pixel hoher Körper passt hindurch. Sichtbare Matratze und physische Auflage
+verwenden denselben neuen Anker. Das untere Schlafzimmerregal liegt auf y=286 und ist damit wieder 100 Pixel über
+der Bettauflage erreichbar. Die Khakivorhänge lassen sich auf ihrer gesamten
+sichtbaren 216-Pixel-Länge greifen, auch aus einem senkrechten Sprung ohne
+zusätzliche Laufrichtung. Tischdecke und Kühlschrank behalten ihre Aufwärtstaste.
+Ein Korbeinstieg verlangt Pixels Mitte innerhalb
+der Öffnung, bloßes Streifen am Rand fängt sie nicht ein.
+Der Kleiderstapel verwendet in allen drei Zuständen Faktor 2/3; sichtbare Größe
+und Stoßfläche werden zusammen verkleinert, der Auflageanker bleibt fest.
+Beim Zerwühlen zählt die sichtbare Pfotenreichweite; bereits zerwühlte Wäsche
+behält den Fortschritt bis zum nächsten Kontakt. Körbe beschleunigen und wechseln
+ihre Richtung stetig, ihre Neigung folgt der tatsächlichen Fahrt. Sie bewegen
+sich nur beim aktiven Bewegen von innen: Ausstieg oder Stillstand beendet die
+horizontale Fahrt sofort. Eine begonnene Kippfolge endet anschließend am Ort.
+Nur eine tatsächlich im Korb sitzende Pixel wird von seiner Vorderwand verdeckt;
+beim Vorbeilaufen und nach dem Ausstieg liegt Pixel vor dem Korb. Bestätigung ist erst am Sitzanker möglich.
 
 `HomecomingSequence` wählt eine Reaktion aus finalem Score und tatsächlichem
 Schadens-/Raumkontext. Dialoge haben keine erzwungene Lesefrist. Danach fordert
@@ -408,6 +446,11 @@ skalaren Griffvertrag; Vorhang, Tischdecke und Kühlschrank behalten ihre ausdr�
 Priorität und ihre unterschiedlichen Greifregeln. Sonderaktionen wie der
 Kühlschrank-Innenbesuch bleiben beim jeweiligen Modell.
 
+Vorhangrisse sind transparente Schnitt-Overlays ohne umliegenden Stoffpatch.
+Die Platzierung verwendet die innere sichtbare Stofffläche mit Randabstand,
+auch bei kurzen Vorhängen und voller Schadenszahl. Risse folgen dem seitlichen
+Ausweichen des Vorhangs nach Fremdtreffern; Pause und Reset teilen seinen Zustand.
+
 `ImpactWorld` verarbeitet aktuelle Bounds, Masse und Bewegung über `impactBody()`
 und `receiveImpact()`. Relative swept AABBs erkennen echte Fallwege; ruhendes
 Aufliegen und parallele Bewegung sind kein neuer Stoß. Ein kausaler Stoßpfad
@@ -437,9 +480,15 @@ festgehalten. Werte, Profile und Bearbeitungsschritte stehen bei
 
 ### Dialoge, Kamera und Overlays
 
-Die Standardkamera folgt Pixel im Contentbereich zwischen gemeinsamem Header und
-Footer. HUD, Dialoge, Banner und Touchflächen liegen über diesem Spielbereich;
-Menüaktionen bleiben im Header.
+Die Standardkamera folgt Pixel auf dem Desktop im Contentbereich zwischen Header
+und Footer. Auf Touch-Geräten im Querformat füllt sie die gesamte verfügbare
+dynamische Browserfläche. Titel, Footer und permanenter HUD-Block sind ausgeblendet;
+Menü-Icon und transparente Steuertasten liegen innerhalb der Safe Areas darüber.
+Dialoge, Banner und Ergebnisaktionen bleiben bei Bedarf über dem Spiel erreichbar.
+Ein nativer Drehen-Dialog sperrt das Spiel auf Handy und Tablet im Hochformat.
+`PlayActivity` pausiert unabhängig von Menü-, Fokus- und Tab-Pause; Rückdrehen
+verwirft Hintergrundzeit und löst gehaltene Eingaben. Menü und Raumauswahl dürfen
+weiterhin im Hochformat bedient werden.
 `?camera=room` bleibt die ausdrückliche Vergleichsansicht des vollständigen Raums.
 Quadratische Fenster zählen als Querformat. Resize und Rotation erhalten die Szene
 und lösen Eingaben; ein spielweiter `ResizeObserver` aktualisiert Phasers Skalierung.
@@ -454,7 +503,7 @@ von Breite/grobem Zeiger zwischen Canvas- und DOM-Texten um.
 `OverlayLayout` misst tatsächliche Menü-, Touch-, Banner- und Rückkehrflächen auch
 nach Sprachwechsel. Priorität: Safe Areas und Bedienung, Banner, dann scrollbar
 begrenzter Dialog. Querformat setzt das Banner zwischen die unteren Touchgruppen,
-Hochformat darüber; die Dialogkarte hält die Kameramitte frei. Banner übernehmen
+Hochformat auf schmalen Desktopfenstern darüber; die Dialogkarte hält die Kameramitte frei. Banner übernehmen
 keinen Fokus und sperren keine Eingaben. Hauptmenü, Optionen, Information,
 Bestätigung, Levelwahl und Album bleiben eigene Screens innerhalb der gemeinsamen
 Seitenhülle. Einstellungsfeedback verändert den Fokus nicht und behauptet keine

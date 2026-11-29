@@ -42,7 +42,7 @@ for (const room of ['living-room', 'kitchen', 'bedroom', 'study']) {
 
       expect(state.room.id).toBe(room);
       expect(state.room.artReady).toBe(true);
-      expect(state.pixel.bodyWidth).toBe(52);
+      expect(state.pixel.bodyWidth).toBe(24);
       expect(state.pixel.bodyHeight).toBe(52);
 
       for (const object of [...state.vases, ...state.lamps, ...state.dishes, ...state.pantry]) {

@@ -11,7 +11,7 @@ test('Master-Figurentexturen bleiben im Pilotbudget und unter 2048 Pixeln je Ach
     'assets/pixel/overhaul-pilot-v1/movement-v1.png',
     'assets/pixel/overhaul-pilot-v1/interactions-v1.png',
     'assets/pixel/overhaul-pilot-v1/charm-v1.png',
-    'assets/sara/overhaul-proportions-v2/sara-idle-walk-v1.png',
+    'assets/sara/inbetweens-v1/sara-idle-walk-v2.png',
   ];
   let decoded = 0;
   let download = 0;
@@ -27,10 +27,10 @@ test('Master-Figurentexturen bleiben im Pilotbudget und unter 2048 Pixeln je Ach
 });
 
 test('New Sara proportions retain complete silhouettes, fixed soles and a stable torso across idle and walk', () => {
-  const directory = 'assets/sara/overhaul-proportions-v2/';
-  const data = JSON.parse(fs.readFileSync(`${directory}animation-metadata-v1.json`, 'utf8'));
-  const sheet = PNG.sync.read(fs.readFileSync(`${directory}sara-idle-walk-v1.png`));
-  assert.equal(sheet.width, 1536);
+  const directory = 'assets/sara/inbetweens-v1/';
+  const data = JSON.parse(fs.readFileSync(`${directory}metadata-v1.json`, 'utf8')).base;
+  const sheet = PNG.sync.read(fs.readFileSync(`${directory}sara-idle-walk-v2.png`));
+  assert.equal(sheet.width, 1920);
   assert.equal(sheet.height, 1728);
   assert.equal(data.idleVisibleHeight * data.displayScale, 240);
   assert.equal(new Set(data.clips.walk.frames).size, 8);

@@ -12,14 +12,10 @@ export const publishedPages = {
   'update.html': 'game/landingpage/update.html',
 };
 const developmentPages = Object.fromEntries(
-  [
-    'animation-compare',
-    'overhaul-pilot',
-    'interactable-playground',
-    'portrait-preview',
-    'ball-play-preview',
-    'charm-preview',
-  ].map((name) => [`${name}.html`, `game/dev/${name}.html`]),
+  ['animation-compare', 'interactable-playground', 'portrait-preview'].map((name) => [
+    `${name}.html`,
+    `game/dev/${name}.html`,
+  ]),
 );
 
 async function servePage(server: ViteDevServer, url: string, source: string) {

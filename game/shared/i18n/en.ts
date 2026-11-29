@@ -1,5 +1,7 @@
 import type { de } from './de';
 export const en: Record<keyof typeof de, string> = {
+  rotateDeviceTitle: 'Please rotate your device',
+  rotateDeviceMessage: 'Play in landscape. Your current round pauses until you rotate back.',
   feedbackRestResult: 'Well rested. Everything in one piece. ♥',
   saraBedroomCalm: 'A bed, a pillow and one very happy cat.',
   saraBedroomAnnoyed: 'You certainly made yourself comfortable, Pixel.',
@@ -334,6 +336,12 @@ export const en: Record<keyof typeof de, string> = {
   landingPlay: 'Play now →',
   landingPlayNote: 'In your browser · no account · keyboard & touch',
   landingRoomAlt: 'Pixel explores Sara’s living room with a sofa, shelves and a curtain.',
+  landingRoomsEyebrow: 'SARA’S APARTMENT',
+  landingRoomsTitle: 'Four rooms. Four chances for chaos.',
+  landingRoomsLiving: 'A sofa, shelves and a curtain. So many possibilities.',
+  landingRoomsKitchen: 'From the stool to the fridge – and hopefully to the food bowl.',
+  landingRoomsBedroom: 'A cozy bed, fresh laundry and a place for a nap.',
+  landingRoomsStudy: 'A desk, books and a favorite spot by the window.',
   landingRoomCaption: 'A quiet afternoon. For now.',
   landingAlbumEyebrow: 'LITTLE MISDEEDS. LASTING MEMORIES.',
   landingAchievementsTitle: 'Little cat. Big achievements.',
@@ -358,7 +366,7 @@ export const en: Record<keyof typeof de, string> = {
   landingCharm:
     'When Sara gets home, put on your sweetest face. Win her heart back with a short arrow-key sequence.',
   landingSaraAlt:
-    'Sara comments on the scratched sofa with her portrait in the dialogue; Pixel sits beside her.',
+    'Sara and Pixel in the study at night, with the ceiling light on and her portrait in the dialogue.',
   landingSaraCaption: 'Who could stay angry at that face? Right?',
   landingCastEyebrow: 'PIXEL & SARA',
   landingCastTitle: 'A great team. Mostly.',

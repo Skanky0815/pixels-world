@@ -91,7 +91,7 @@ test('Neustart während des Ballspiels entfernt den Ablauf und seine spätere He
 
 // eslint-disable-next-line max-lines-per-function -- Beide Bewegungspräferenzen teilen denselben echten Touch-Weg und die Gerätekonfiguration.
 test.describe('Ballspiel mit Touch', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
   for (const reduced of [false, true]) {
     test(`Fund und Spielmoment mit ${reduced ? 'reduzierter' : 'normaler'} Bewegung`, async ({

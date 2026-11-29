@@ -32,12 +32,21 @@ for (const room of rooms)
             ? { x: 608, y: 180, width: 144, height: 288 }
             : room.id === 'kitchen' && id === 'kitchen-door-shelf'
               ? { ...bounds, y: 170 }
-              : room.id === 'bedroom' && id === 'bed'
-                ? { ...bounds, y: 370 }
-                : bounds,
+              : room.id === 'bedroom' && id === 'bedroom-lower-shelf'
+                ? { ...bounds, y: 286 }
+                : room.id === 'bedroom' && id === 'bed'
+                  ? { x: 344, y: 386, width: 300, height: 22 }
+                  : bounds,
       })),
     );
-    assert.deepEqual(room.objects, before.objects);
+    assert.deepEqual(
+      room.objects,
+      before.objects.map((object: { id: string; placement: object }) =>
+        room.id === 'living-room' && object.id === 'curtain'
+          ? { ...object, placement: { ...object.placement, x: 716 } }
+          : object,
+      ),
+    );
     assert.equal(room.goal.x, before.goal.x);
     assert.equal(room.goal.surfaceId, before.goal.surfaceId);
     assert.equal(room.goal.kind, before.goal.kind);
@@ -60,9 +69,13 @@ test('Neue Objektkunst erhält veröffentlichte Varianten, Objektarten und Kolli
     assert.equal(current.kind, before.kind, before.id);
     const expected = ['cozy-couch', 'worn-couch'].includes(before.id)
       ? { ...before.geometry, seatRise: 80 }
-      : before.geometry;
+      : before.id === 'warm-curtain'
+        ? { ...before.geometry, width: 80 }
+        : before.id === 'short-khaki-curtain'
+          ? { ...before.geometry, height: 216 }
+          : before.geometry;
 
-    // Gewünschte Bodenkorrektur: beide Sofas stehen 18 Pixel tiefer; alle anderen Maße bleiben fest.
+    // Gewünschte Bodenkorrektur und freier Wandstreifen am Lichtschalter; übrige Maße bleiben fest.
     assert.deepEqual('geometry' in current ? current.geometry : null, expected, before.id);
   }
 });

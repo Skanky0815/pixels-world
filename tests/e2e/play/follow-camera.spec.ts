@@ -68,17 +68,15 @@ test('Kameraversuch: Vorhang und Rotation behalten Runde und Raumgrenzen', async
   expect(top).toBeGreaterThanOrEqual(-1);
   expect(top + camera.height / camera.zoom).toBeLessThanOrEqual(541);
   await page.setViewportSize({ width: 390, height: 844 });
-  const content = (await page.locator('#game-content').boundingBox())!;
+  await expect(page.getByRole('dialog', { name: 'Bitte drehe dein Gerät' })).toBeVisible();
+  const paused = await state(page);
 
-  await until(
-    page,
-    (s) =>
-      s.camera.zoom === 1 &&
-      Math.abs(s.camera.width / s.camera.height - content.width / content.height) < 0.01,
-  );
-  await fillsViewport(page);
+  await page.clock.runFor(5000);
+  expect((await state(page)).round.elapsedMs).toBe(paused.round.elapsedMs);
+  expect((await state(page)).pixel.x).toBe(paused.pixel.x);
   expect((await state(page)).started).toBe(true);
   await page.setViewportSize({ width: 844, height: 330 });
+  await expect(page.locator('.orientation-guard')).toBeHidden();
   await until(page, (s) => s.camera.zoom === camera.zoom);
   await fillsViewport(page);
 });
@@ -89,12 +87,19 @@ async function cameraStart(page: Page, room = 'living-room') {
   await until(page, (s) => s.started && s.pixel.grounded);
 }
 
+// eslint-disable-next-line max-lines-per-function -- Canvas-/Host-/Viewportkanten und erreichbare Eingaben bilden eine gemeinsame Flächenprüfung.
 async function fillsViewport(page: Page) {
   const main = (await page.locator('#game-content').boundingBox())!;
   const canvas = (await page.locator('canvas').boundingBox())!;
 
   expect(Math.abs(canvas.width - main.width)).toBeLessThan(2);
   expect(Math.abs(canvas.height - main.height)).toBeLessThan(2);
+  const viewport = page.viewportSize()!;
+
+  expect(main.x).toBe(0);
+  expect(main.y).toBe(0);
+  expect(main.width).toBe(viewport.width);
+  expect(main.height).toBe(viewport.height);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('[data-control="left"]')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('[data-control="jump"]')).toBeInViewport({ ratio: 1 });

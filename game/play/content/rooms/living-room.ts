@@ -76,7 +76,7 @@ export const LIVING_ROOM = {
       variant: 'cozy-couch',
       placement: { mode: 'surface', x: 180, surfaceId: 'floor' },
     },
-    { id: 'curtain', variant: 'warm-curtain', placement: { mode: 'area', x: 728, y: 112 } },
+    { id: 'curtain', variant: 'warm-curtain', placement: { mode: 'area', x: 716, y: 112 } },
     {
       id: 'heirloom-vase',
       variant: 'heirloom-vase',

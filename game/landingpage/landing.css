@@ -156,6 +156,52 @@ body.landing-page {
     sans-serif;
   padding: 12px 14px;
 }
+.landing-rooms {
+  border-top: 1px solid #685044;
+  padding: 62px 0;
+  scroll-margin-top: 24px;
+}
+.landing-room-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.landing-room-card {
+  overflow: hidden;
+  padding: 0;
+}
+.landing-room-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing-room-copy {
+  padding: 20px;
+}
+.landing-room-copy h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.landing-room-copy p {
+  color: #cdbca9;
+  font:
+    16px/1.65 system-ui,
+    sans-serif;
+  margin: 0;
+}
+@media (max-width: 1000px) {
+  .landing-room-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .landing-rooms {
+    padding: 40px 0;
+  }
+  .landing-room-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .landing-loop {
   border-top: 1px solid #685044;
   padding: 62px 0;

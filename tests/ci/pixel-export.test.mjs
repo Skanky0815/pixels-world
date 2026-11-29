@@ -98,3 +98,5 @@ for (const [family, script, names] of families) {
     }
   });
 }
+
+import './sara-inbetweens.test.mjs';

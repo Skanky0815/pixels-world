@@ -7,6 +7,7 @@ import './mobile-landscape.css';
 import './ui/shell/shell.css';
 import './ui/dialogue-box.css';
 import './ui/overlay-layout.css';
+import './ui/touch-viewport.css';
 import { observeGameHost } from './host-resize';
 import { OBJECTS } from './content/objects/catalog';
 import { selectRoom } from './content/rooms';

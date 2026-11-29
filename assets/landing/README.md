@@ -19,13 +19,16 @@ Album-Dialog aufnehmen; der Screenshot wird unverändert eingebunden.
 
 `study.png` zeigt das gestartete Arbeitszimmer des Produktionsbuilds bei 1280×800 mit Raumkamera (`?camera=room`, Normal). Über das Menü Arbeitszimmer wählen, die Runde starten und das Startbanner ausblenden lassen; nur `#game` aufnehmen. Pixel bleibt rechts vor der weißen Tür. Gamingstuhl, abgesenkter Schreibtisch, Regal und Fensterbankziel sind sichtbar. Zufällige Bücher- und Posterbelegung wird unverändert aufgenommen. Die Zimmerauswahl verwendet das Bild mit DE/EN-Bildbeschreibung.
 
-`pixel-and-sara.png` zeigt den Produktionsbuild nach Sofa-Kratzen und Saras
-Heimkehr, mit ihrem gespiegelten Dialogporträt und Pixel neben ihr. Für eine neue
-Aufnahme bei 1280×800 die Runde starten, kurz nach rechts zum Sofa laufen und
-auf eine Kratzaktion warten. Danach bis zur Heimkehr und Pixels Ankunft warten,
-den Dialog noch nicht bestätigen und den Spielbereich `#game` samt aktuellem HTML-Dialog aufnehmen. Browser-Uhr und
-ein Start-Seed dürfen die Aufnahme reproduzierbar machen; Spielzustand oder
-Bildinhalt werden nicht nachträglich verändert.
+`pixel-and-sara.png` zeigt den Produktionsbuild nach Saras Heimkehr im
+Arbeitszimmer bei Nacht: zwei Fenster, das eingeschaltete Deckenlicht, ihr
+Dialogporträt und Pixel neben ihr. Bei 1280×800 über das echte Menü das Arbeitszimmer
+mit Raumkamera wählen, die Runde starten und bis zum normalen Timerende warten.
+Nach Saras Schaltbewegung und Pixels Ankunft den Dialog offen lassen; noch
+1800 ms für den auslaufenden Phasenhinweis verstreichen lassen und `#game`
+aufnehmen. Uhr und dokumentierter Zufall dienen nur der Reproduzierbarkeit;
+Spielzustand und Bildinhalt werden nicht nachträglich verändert.
+Die Raumkarten auf der Landingpage verwenden dieselben vier echten Aufnahmen
+wie die Zimmerauswahl. `bedroom.png` zeigt nun die längere, niedrigere Bettfassung.
 
 ## Aufnahme-Pipeline für den neuen Grafikstand
 
@@ -94,3 +97,21 @@ Quellen: [Open Graph](https://ogp.me/),
 [Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap),
 [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro)
 und [Schema.org VideoGame](https://schema.org/VideoGame).
+
+## Einzelne Aufnahmen erneuern
+
+```sh
+node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-world/ --dist dist --only pixel-and-sara --room study
+```
+
+`--only` nimmt eine kommaseparierte Auswahl aus `living-room`, `kitchen`,
+`bedroom`, `study`, `banner`, `pixel-and-sara` und `album` auf. `--room` wählt
+den Raum für Pixel und Sara; ohne Angabe bleibt die ursprüngliche Wohnzimmerroute.
+Zum Beispiel aktualisiert `--only bedroom,pixel-and-sara --room study` die
+Schlafzimmerkarte und die Arbeitszimmer-Heimkehr. Die Albumroute benötigt das
+Wohnzimmer. Nach einer vollständigen ursprünglichen Aufnahmerunde kann der obige
+Einzelaufruf die Arbeitszimmer-Heimkehr für die Landingpage wiederherstellen.
+
+Die bestehende Aufnahmedokumentation der übrigen Bilder bleibt erhalten; erneuerte
+Aufnahmen tragen eigene Build-, Revisions- und Eingabedaten unter `provenance`.
+Diese Angaben haben für das einzelne Bild Vorrang vor der historischen gemeinsamen Herkunft.

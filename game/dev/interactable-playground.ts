@@ -1,5 +1,6 @@
 import { installPlaygroundEditor } from './playground-editor';
 import Phaser from 'phaser';
+import { installWorldRendering } from '../play/assets/world-rendering';
 import './dev-shell.css';
 import './interactable-playground.css';
 import { PlaygroundScene } from './PlaygroundScene';
@@ -54,6 +55,7 @@ const remembered = {
 
 fillChoices(expected);
 
+installWorldRendering();
 const scene = new PlaygroundScene(render, expected);
 const game = new Phaser.Game({
   type: Phaser.CANVAS,

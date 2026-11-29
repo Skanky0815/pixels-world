@@ -56,14 +56,14 @@ test('Schlafziel: Boden unter dem Bett und Stillstand erforderlich, eigene pausi
   assert.ok(room.goal.x > 340 && room.goal.x < 620);
   assert.ok(room.goal.dwellMs < OBJECTS['bedroom-runner'].rules.delayMs);
   assert.equal(room.objects.find((object) => object.kind === 'lamp')?.config.id, 'bedside-lamp');
-  assert.equal(goal.advance(2000, { ...contact, bottom: 370 }, false), false);
+  assert.equal(goal.advance(2000, { ...contact, bottom: 386 }, false), false);
   assert.equal(goal.advance(1599, contact, false), false);
   assert.equal(goal.advance(1, contact, false), true);
   const rest = new GoalRest();
 
   rest.start();
-  assert.equal(rest.pose().frame, 6);
-  assert.equal(rest.pose().sheet, 'charm');
+  assert.equal(rest.pose().frame, 0);
+  assert.equal(rest.pose().sheet, 'pixel');
   assert.equal(rest.pose().x, 0);
   rest.advance(500);
   const paused = rest.snapshot();
@@ -72,8 +72,9 @@ test('Schlafziel: Boden unter dem Bett und Stillstand erforderlich, eigene pausi
   assert.deepEqual(rest.snapshot(), paused);
   assert.equal(rest.advance(GOAL_REST_DURATION - 500), true);
   assert.equal(rest.advance(100), false);
-  assert.ok(rest.pose().frame >= 8 && rest.pose().frame <= 11);
-  assert.equal(rest.pose(true).frame, 8);
+  assert.equal(rest.pose().frame, 0);
+  assert.equal(rest.pose(true).stretch, 1);
+  assert.equal(rest.pose(true).frame, 0);
 });
 
 test('Schlafzimmer erweitert nur neue Erfolgsfassungen; Teilwäsche zählt nicht als vollständig ruiniert', () => {

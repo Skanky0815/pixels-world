@@ -19,7 +19,7 @@ export interface RenderedFrame {
 export interface CharacterRendering {
   lighting?(
     scene: Phaser.Scene,
-  ): Readonly<{ time: number; automatic: boolean; mode: string }> | null;
+  ): Readonly<{ time: number; automatic: boolean; mode: string; ceiling?: number }> | null;
   windows?(scene: Phaser.Scene): readonly WindowRendering[];
   decoration?(
     scene: Phaser.Scene,
@@ -48,6 +48,7 @@ export interface CharacterRendering {
         repeat: number;
       }
     >;
+    switch?(progress: number): RenderedFrame;
     ending(pose: EndingPose): RenderedFrame;
     contactGap(pose: EndingPose): number;
   };

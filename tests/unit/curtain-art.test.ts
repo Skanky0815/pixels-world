@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import {
   curtainTearPosition,
+  curtainFabricArea,
   curtainTearSize,
   type TearMark,
 } from '../../game/play/objects/curtain-tear-position.ts';
@@ -89,3 +90,68 @@ test('Acht Risse passen auch in beide kurzen Schlafzimmer-Vorhänge ohne Überla
     assert.equal(new Set(marks.map((m) => `${m.x}/${m.y}`)).size, 8);
   }
 });
+
+// eslint-disable-next-line max-lines-per-function -- Beide Produktionsstoffe prüfen sämtliche Risspixel gegen die tatsächliche opake Bildfläche.
+test('Produktionsrisse bleiben auch an Randkontakten vollständig auf sichtbarem Stoff', () => {
+  for (const [name, width, height] of [
+    ['curtain-rust', 80, 356],
+    ['bedroom-curtain', 40, 120],
+  ] as const) {
+    const cloth = PNG.sync.read(
+      readFileSync(
+        new URL(`../../assets/environment/overhaul-v1/exports/${name}.png`, import.meta.url),
+      ),
+    );
+    const area = curtainFabricArea({ x: 0, y: 0, width, height });
+    const size = curtainTearSize(area, 8);
+    const marks: TearMark[] = [];
+
+    for (let stage = 0; stage < 8; stage++) {
+      const mark = curtainTearPosition(
+        area,
+        stage % 2 ? -100 : width + 100,
+        (stage * height) / 8,
+        marks,
+        8,
+      );
+
+      assert.ok(mark);
+      marks.push(mark);
+
+      assertOpaqueCloth(cloth, { width, height }, mark, size);
+    }
+  }
+});
+
+// eslint-disable-next-line max-lines-per-function -- Beide Produktionsraster prüfen gemeinsam transparente Schnittkanten statt Stoffflächen.
+test('Produktionsrisse sind schmale Schnitte mit überwiegend transparentem Umfeld', () => {
+  for (const name of ['curtain-tear', 'bedroom-curtain-tear']) {
+    const image = PNG.sync.read(
+      readFileSync(
+        new URL(`../../assets/environment/overhaul-v1/exports/${name}.png`, import.meta.url),
+      ),
+    );
+    let filled = 0;
+
+    for (let index = 3; index < image.data.length; index += 4) if (image.data[index] > 0) filled++;
+    assert.ok(filled > 0 && filled < image.width * image.height * 0.35);
+  }
+});
+
+// eslint-disable-next-line max-lines-per-function -- Parametrisierte Rasterabtastung prüft die ganze sichtbare Auflage gegen den echten Alphakanal.
+function assertOpaqueCloth(
+  image: PNG,
+  area: { width: number; height: number },
+  mark: TearMark,
+  size: { width: number; height: number },
+) {
+  for (let y = mark.y; y < mark.y + size.height; y += 0.5)
+    for (let x = mark.x - size.width / 2; x < mark.x + size.width / 2; x += 0.5) {
+      const index =
+        (Math.floor((y / area.height) * image.height) * image.width +
+          Math.floor((x / area.width) * image.width)) *
+        4;
+
+      assert.ok(image.data[index + 3] >= 192, `${x}/${y} liegt außerhalb des Stoffs`);
+    }
+}

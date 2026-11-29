@@ -15,9 +15,9 @@ import { observe, until as untilRoom, move, finishCharm } from './kitchen-suppor
 
 for (const viewport of [
   { width: 1280, height: 900, touch: false },
-  { width: 390, height: 844, touch: true },
+  { width: 844, height: 390, touch: true },
   { width: 568, height: 320, touch: true },
-  { width: 320, height: 400, touch: true },
+  { width: 320, height: 400, touch: false },
 ]) {
   test.describe(`Ergebnisnavigation ${viewport.width}×${viewport.height}`, () => {
     test.use({ viewport, hasTouch: viewport.touch, isMobile: viewport.touch });

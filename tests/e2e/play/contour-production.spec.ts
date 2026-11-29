@@ -51,7 +51,7 @@ test('Produktionskonturen glätten Pixel, Sara und Möbel bei unveränderten Kö
   await start(page, '/?camera=room&round-profile=fast');
   const initial = await state(page);
 
-  expect(initial.pixel).toMatchObject({ bodyWidth: 52, bodyHeight: 52, bottom: 468, visualY: 486 });
+  expect(initial.pixel).toMatchObject({ bodyWidth: 24, bodyHeight: 52, bottom: 468, visualY: 486 });
   await useIdleFrames(page);
   await advanceRoundTo(page, initial.round.returnAtMs);
   await until(page, (s) => s.homecoming.stage === 'dialogue' && s.pixelReturn.stage === 'seated');
@@ -76,7 +76,7 @@ test('Produktionskonturen glätten Pixel, Sara und Möbel bei unveränderten Kö
   expect((await state(page)).sara.soleY).toBe(486);
   await reset(page);
   expect((await state(page)).pixel).toMatchObject({
-    bodyWidth: 52,
+    bodyWidth: 24,
     bodyHeight: 52,
     bottom: 468,
     visualY: 486,

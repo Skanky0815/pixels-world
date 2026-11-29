@@ -1,0 +1,123 @@
+.orientation-guard {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  width: 100dvw;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  background: #241f29;
+  color: #fff1cf;
+  text-align: center;
+}
+.orientation-guard[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.orientation-guard > span {
+  color: #e4c182;
+  font-size: 72px;
+}
+.orientation-guard p {
+  max-width: 34ch;
+  line-height: 1.6;
+}
+
+/* Touch gameplay owns the viewport; menus retain their shared navigation shell. */
+@media (any-pointer: coarse) and (min-aspect-ratio: 1/1) {
+  html.follow-camera:not(.menu-open):not(.room-selecting) body:has(#play-area) {
+    padding: 0;
+    height: 100dvh;
+
+    main.application-shell {
+      width: 100%;
+      height: 100%;
+      grid-template-rows: minmax(0, 1fr);
+      gap: 0;
+
+      > .game-header {
+        display: contents;
+      }
+      > .game-header > div:first-child,
+      > .game-header > #rendering-pilot,
+      > .game-footer {
+        display: none;
+      }
+      > .game-header > .game-menu-actions {
+        position: fixed;
+        top: max(8px, env(safe-area-inset-top));
+        right: max(8px, env(safe-area-inset-right));
+        z-index: 20;
+      }
+      > .game-content {
+        grid-row: 1;
+        height: 100%;
+      }
+      #play-area {
+        .mobile-hud:not([hidden]) {
+          display: none;
+        }
+        .touch-directions {
+          display: grid;
+          grid-template-columns: repeat(3, var(--touch-target));
+          gap: var(--touch-gap);
+          left: var(--overlay-left);
+          right: auto;
+          bottom: var(--overlay-bottom);
+        }
+        .touch-actions {
+          left: auto;
+          right: var(--overlay-right);
+          bottom: var(--overlay-bottom);
+          width: 88px;
+        }
+        &:has(.start-screen:not([hidden])) .touch-directions,
+        &:has(.mobile-result:not([hidden])) .touch-directions {
+          display: none;
+        }
+        #game {
+          > .start-screen:not([hidden]) {
+            font-size: 16px;
+            line-height: 1.5;
+          }
+          > .mobile-dialogue:not([hidden]) {
+            width: min(
+              560px,
+              calc(55% - 20px),
+              calc(100% - var(--camera-actor-height, 272px) * 0.75 - 32px)
+            );
+            max-height: calc(
+              100% - var(--overlay-top) - var(--overlay-bottom) -
+                var(--overlay-directions-height, 0px) - var(--overlay-gap)
+            );
+            padding: 16px;
+            font-size: 16px;
+            line-height: 1.5;
+            > .mobile-portrait {
+              float: left;
+              max-width: 48px;
+              margin-right: 12px;
+            }
+          }
+          > :is(.start-screen, .mobile-dialogue)[data-dialogue-side='right']:not([hidden]) {
+            top: calc(var(--overlay-top) + 52px);
+          }
+          > .mobile-dialogue[data-dialogue-side='right']:not([hidden]) {
+            max-height: calc(
+              100% - var(--overlay-top) - 52px - var(--overlay-bottom) -
+                max(var(--overlay-actions-height, 0px), var(--overlay-return-height, 0px)) -
+                var(--overlay-gap)
+            );
+          }
+        }
+      }
+    }
+  }
+}

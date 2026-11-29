@@ -1,0 +1,10 @@
+# Sara schaltet das Licht · 29.11.2026
+
+Eingebautes Imagegen mit transparenter Ausgabe. Referenz: der freigegebene
+Reaktionsatlas `../production-v1/sara-reactions-0-v1.png` für Figur, Kleidung,
+Proportionen und Pixeltextur. Das unveränderte Original liegt unter
+`sources/sara-switch-source-v1.png`.
+
+## Vollständiger Prompt
+
+Create ONE transparent pixel-art animation sprite sheet for the existing game character Sara, based EXACTLY on the supplied reference atlas. Reference role: character identity, proportions, costume, pixel texture and lighting, not a composition to copy. Four FULL BODY poses in exactly ONE ROW of FOUR EQUAL CELLS, reading left to right. Same character size, same planted boots and torso position, same height in all cells. No background, no floor, no shadow, no glow, no text, no separators. Full feet, ponytail and extended hand entirely inside each cell with generous padding. Sara is the adult young woman in the reference: smaller head about four heads tall, black rectangular glasses, green eyes, blonde ponytail with dark roots, dark charcoal hoodie with cream drawstrings, charcoal ripped skinny jeans, chunky black lace-up boots. Keep the original detailed warm pixel-art rendering, no redesign. She faces LEFT throughout in three-quarter side profile. A short light-switch action: frame 1 neutral standing, her near left-facing arm hangs at her side out of pocket, other hand remains in pocket; frame 2 elbow bends and hand reaches forward-left at chest height; frame 3 near arm extended forward-left with index finger touching an imaginary wall switch at chest height, head and eyes glance at fingertip; frame 4 arm half lowered returning toward neutral. Keep head, torso, hips and feet rigidly registered between frames, ONLY arm, hand and subtle eye direction change. Hand reaches about half a torso width beyond the face to the LEFT. Do not draw an actual switch or room; these are separate game sprites. Each pose is a coherent hand-drawn frame, not a rotated limb or stretched stand sprite. Match reference silhouette, face and scale. Use a wide 2:1 canvas with four equally spaced cells, true transparent alpha background.

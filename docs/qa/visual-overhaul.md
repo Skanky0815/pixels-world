@@ -126,9 +126,11 @@ Glasmaske. Parallax folgt der Kamera und ruht bei reduzierter Bewegung.
 Neutral gezeichnete Material-Master dürfen keine alten hellen Tagesstrahlen oder
 emissiv wirkenden Bildschirm-/Lampenpixel erzwingen, wenn die Quelle aus ist.
 
-Für Desktop 1366×900, Tablet 1024×768 sowie Mobile 390×844 und 844×390 sind
+Für Desktop 1366×900, Tablet 1024×768 sowie Mobile 844×390 sind
 Laufen/Springen, Heimkehr/Dialog, Versöhnung und Abschluss im tatsächlichen Spiel
-zu prüfen. Kamera-, Dialog- und Ergebnisflächen bleiben vollständig erreichbar.
+zu prüfen. Auf Touch-Geräten bei 390×844 sowie Tablet-Hochformat wird stattdessen
+die Drehsperre geprüft: laufende Runde pausiert, keine Eingaben oder Hintergrundzeit
+werden nachgeholt, Rückdrehen erhält denselben Durchlauf. Menüs bleiben bedienbar. Kamera-, Dialog- und Ergebnisflächen bleiben vollständig erreichbar.
 Emulation ersetzt keine Installation oder Speicher-/Leistungsmessung auf echten
 mobilen Geräten; diese Ergebnisse nicht aus einem Desktop-Browser ableiten.
 

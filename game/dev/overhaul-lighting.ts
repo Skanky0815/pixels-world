@@ -134,6 +134,7 @@ export function installOverhaulLighting(
     window: true,
     lamp: true,
     monitor: true,
+    ceiling: 0,
   };
   const root = controls(state, abort, scene, installSoftEdges(scene));
 

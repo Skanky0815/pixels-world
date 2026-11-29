@@ -24,12 +24,12 @@ async function bed(page: Page) {
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 404) < 2);
   await move(page, ['Space'], (s) => s.pixel.bottom <= 344);
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 393);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 370) < 2);
+  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 386) < 2);
 }
 
 async function underBed(page: Page) {
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 480);
-  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 620);
+  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 660);
   await move(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 468) < 2);
 }
@@ -61,7 +61,7 @@ test('Regal-Slots: belegte Regale, Bilder und erreichbare Grünlilie verwenden e
   await bed(page);
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 600);
   await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 735);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 270) < 2);
+  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 286) < 2);
   await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 840);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 190) < 2);
   await until(page, (s) => s.plants[0].state === 'tipped');
@@ -155,7 +155,20 @@ test('Khaki-Vorhänge: beide erreichbar, acht getrennte Risse, Pause, Absprung u
     texture: 'bedroom-curtain',
     events: 8,
   });
-  expect((await observe(page)).curtains[1].marks).toHaveLength(8);
+  const tornCloth = (await observe(page)).curtains[1];
+
+  expect(tornCloth.marks).toHaveLength(8);
+
+  for (const mark of tornCloth.marks) {
+    expect(mark.x - tornCloth.markSize.width / 2).toBeGreaterThanOrEqual(tornCloth.tearArea.x);
+    expect(mark.x + tornCloth.markSize.width / 2).toBeLessThanOrEqual(
+      tornCloth.tearArea.x + tornCloth.tearArea.width,
+    );
+    expect(mark.y + tornCloth.markSize.height).toBeLessThanOrEqual(
+      tornCloth.tearArea.y + tornCloth.tearArea.height,
+    );
+  }
+
   await move(page, ['ArrowUp'], (s) => s.pixel.top <= 104);
   await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 206);
   await move(page, ['ArrowUp'], (s) => s.curtains[0].state === 'climbing' && s.pixel.top <= 104);
@@ -269,16 +282,26 @@ test('Schlafzimmer: Wäsche zerwühlen, herunterschieben und Korb durch echte Ke
   page,
 }) => {
   await bedroom(page);
+  expect((await observe(page)).laundry[0].visualWidth).toBe(64);
+  await page.screenshot({ path: test.info().outputPath('waesche-kleiner-gefaltet.png') });
   await bed(page);
-  await move(page, ['ArrowRight'], (s) => s.pixel.x >= 600);
-  await move(page, ['ArrowLeft'], (s) => s.pixel.x <= 510);
-  await move(page, ['ArrowRight'], (s) => s.pixel.x >= 600);
+
+  for (const target of [600, 528, 590, 528, 590]) {
+    const current = await observe(page);
+
+    if (current.laundry[0].stage === 2) break;
+    await move(page, [target > current.pixel.x ? 'ArrowRight' : 'ArrowLeft'], (state) =>
+      target > current.pixel.x ? state.pixel.x >= target : state.pixel.x <= target,
+    );
+  }
+
   await until(page, (s) => s.laundry[0].stage === 2);
   await until(page, (s) => s.laundry[0].y === 468 && s.laundry[1].stage === 2);
   const damaged = await observe(page);
 
   await page.screenshot({ path: test.info().outputPath('bedroom-laundry-basket-spilled.png') });
 
+  expect(damaged.laundry[0].visualWidth).toBeCloseTo((152 * 2) / 3, 5);
   expect(damaged.laundry[0].imageVisualY).toBeCloseTo(486, 2);
   expect(damaged.laundry[1].imageVisualY).toBeCloseTo(492, 2);
   expect(damaged.laundry[0].events).toBe(2);
@@ -305,15 +328,37 @@ test('Schlafzimmer: in den Korb springen, bewegen und jederzeit wieder herausspr
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 690);
   await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 746);
   await until(page, (s) => s.laundry[1].occupied && s.pixel.grounded);
-  await move(page, ['ArrowLeft'], (s) => s.laundry[1].stage >= 1);
+  await move(page, ['ArrowRight'], (s) => s.laundry[1].stage >= 1);
   await move(page, ['Space'], (s) => !s.laundry[1].occupied && s.pixel.velocityY < 0);
   expect((await observe(page)).goal.status).toBe('active');
   await until(page, (s) => s.laundry[1].stage === 2);
   expect((await observe(page)).laundry[1].events).toBe(2);
 });
 
+test('Schlafzimmer: Pixel läuft ohne Sprung aus dem Korb, statt ihn mitzuziehen', async ({
+  page,
+}) => {
+  await bedroom(page);
+  await bed(page);
+  await underBed(page);
+  await move(page, ['ArrowRight'], (s) => s.pixel.x >= 690);
+  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 746);
+  await until(page, (s) => s.laundry[1].occupied && s.pixel.grounded);
+  await move(page, ['ArrowLeft'], (s) => !s.laundry[1].occupied);
+  const released = await observe(page);
+
+  expect(released.pixel.x).toBeLessThan(released.laundry[1].x - 40);
+  expect(released.laundry[1].velocityX).toBe(0);
+  await move(page, ['ArrowLeft'], (s) => s.pixel.x < released.pixel.x - 40);
+  expect((await observe(page)).laundry[1]).toMatchObject({
+    occupied: false,
+    velocityX: 0,
+    x: released.laundry[1].x,
+  });
+});
+
 for (const viewport of [
-  { width: 390, height: 844 },
+  { width: 667, height: 375 },
   { width: 844, height: 390 },
 ]) {
   test.describe(`Schlafzimmer mit Touch ${viewport.width}×${viewport.height}`, () => {
@@ -344,7 +389,7 @@ for (const viewport of [
       await touch.press('right', 1);
       await until(page, (s) => s.pixel.x >= 393);
       await touch.lift(1);
-      await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 370) < 2);
+      await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 386) < 2);
       await touch.press('right', 1);
       await until(page, (s) => s.pixel.x >= 480);
       await touch.lift(1);
@@ -376,3 +421,26 @@ for (const viewport of [
     });
   });
 }
+
+test('Schlafzimmer: Sara drückt den Lichtschalter links neben der Tür', async ({ page }) => {
+  await bedroom(page, true);
+  await catBed(page);
+  await until(page, (s) => s.goalRest.active);
+  expect((await observe(page)).lighting!.ceiling).toBe(0);
+  await until(
+    page,
+    (s) => s.homecoming.switchProgress !== null && s.homecoming.switchProgress >= 0.5,
+  );
+  const pressed = await observe(page);
+
+  expect(pressed.sara.texture).toBe('sara-switch-v1');
+  expect(pressed.sara.frame).toBe(2);
+  expect(pressed.sara.flipX).toBe(true);
+  expect(pressed.sara.x + 70).toBeCloseTo(176, 0);
+  await page.screenshot({ path: test.info().outputPath('lichtschalter-links.png') });
+  await until(page, (s) => s.lighting!.ceiling === 1);
+  const generation = (await observe(page)).generation;
+
+  await move(page, ['r'], (s) => s.generation > generation);
+  expect((await observe(page)).lighting!.ceiling).toBe(0);
+});

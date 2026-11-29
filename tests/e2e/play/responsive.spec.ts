@@ -166,8 +166,8 @@ async function informationMenu(page: Page) {
 }
 
 for (const viewport of [
-  { width: 320, height: 568 },
-  { width: 390, height: 844 },
+  { width: 568, height: 320 },
+  { width: 667, height: 375 },
   { width: 844, height: 390 },
 ]) {
   test(`Chaosmeldung verschiebt kein Layout ${viewport.width}×${viewport.height} @smoke`, async ({
@@ -200,19 +200,19 @@ async function mobileGeometry(page: import('@playwright/test').Page) {
     );
 }
 
-test('Schmales Hochformat: Einführung scrollbar, Start erreichbar und Rotation erhält die Runde', async ({
+test('Schmales Querformat: Einführung scrollbar, Start erreichbar und Größenwechsel erhält die Runde', async ({
   page,
   // eslint-disable-next-line max-lines-per-function -- Einführung, Rotation und Eingabe gehören zu derselben fortgesetzten Runde.
 }) => {
-  await page.setViewportSize({ width: 320, height: 568 });
+  await page.setViewportSize({ width: 568, height: 320 });
   await loadIntro(page);
   await expect(page.locator('.start-prompt')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Weiter', exact: true })).toBeVisible();
   const copy = page.locator('.start-copy');
 
   await expect(copy.locator('h2')).toBeInViewport({ ratio: 1 });
-  // Content may fit completely at 320×568; reserve a separate short viewport for scrolling.
-  await page.setViewportSize({ width: 320, height: 400 });
+  // Reserve a narrower landscape viewport to exercise scrolling.
+  await page.setViewportSize({ width: 400, height: 236 });
   await page.clock.runFor(100);
   expect(await copy.evaluate((node) => node.scrollHeight > node.clientHeight)).toBe(true);
   await copy.hover();
@@ -228,7 +228,7 @@ test('Schmales Hochformat: Einführung scrollbar, Start erreichbar und Rotation 
     )
     .toBeGreaterThan(0);
   await expect(page.locator('.start-prompt')).toBeInViewport({ ratio: 1 });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 667, height: 375 });
   const touch = await startTouch(page);
   const before = await state(page);
 

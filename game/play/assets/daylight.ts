@@ -13,19 +13,19 @@ export const DAYLIGHT_STOPS = [
   {
     mode: 'afternoon',
     label: 'Später Nachmittag',
-    ambient: 0xb8a49d,
-    outside: 0xffc69a,
-    beam: 0xffcb87,
+    ambient: 0xbd917f,
+    outside: 0xff9a58,
+    beam: 0xffad64,
     strength: 0.6,
     direction: -320,
   },
   {
     mode: 'evening',
     label: 'Abenddämmerung',
-    ambient: 0x797b9b,
-    outside: 0x9397ba,
-    beam: 0xc6c4ef,
-    strength: 0.22,
+    ambient: 0x8b689f,
+    outside: 0xae71ce,
+    beam: 0xd3a0ee,
+    strength: 0.32,
     direction: -240,
   },
   {
@@ -78,12 +78,13 @@ export function colorCss(color: number) {
   return `#${color.toString(16).padStart(6, '0')}`;
 }
 
-/** Timer-driven noon→night; an early goal fades through the remaining evening before homecoming. */
-export function roundDaylightTime(round: RoundSnapshot, previous: number, activeDelta: number) {
-  if (round.phase === 'chaos')
-    return Math.max(0, Math.min(3, (3 * round.elapsedMs) / round.returnAtMs));
+/** The remaining sunset follows the goal action exactly; night begins with Sara's entry. */
+export function roundDaylightTime(round: RoundSnapshot, goalProgress = 0) {
+  const daytime = Math.max(0, Math.min(3, (3 * round.elapsedMs) / round.returnAtMs));
+
+  if (round.phase === 'chaos') return daytime;
 
   return round.endReason === 'goal'
-    ? Math.min(3, previous + (Math.max(0, activeDelta) * 3) / 1000)
+    ? daytime + (3 - daytime) * Math.max(0, Math.min(1, goalProgress))
     : 3;
 }

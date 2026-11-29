@@ -1,4 +1,4 @@
-import { curtainTearPosition, curtainTearSize } from './curtain-tear-position';
+import { curtainTearPosition, curtainTearSize, curtainFabricArea } from './curtain-tear-position';
 import type Phaser from 'phaser';
 import type { ImpactBody, ImpactHit } from '../domain/impact-world';
 import { motionPreferences } from '../settings/motion';
@@ -24,6 +24,7 @@ export class Curtain implements Climbable, Destructible {
   readonly id: string;
   readonly climbArea: Bounds;
   private readonly artArea: Bounds;
+  private readonly tearArea: Bounds;
   readonly maximumScore: number;
   private readonly model: CurtainSliding;
   private readonly history = new DamageHistory();
@@ -46,6 +47,7 @@ export class Curtain implements Climbable, Destructible {
     const a = this.climbArea;
 
     this.artArea = Object.freeze({ ...a, height: config.artHeight ?? a.height });
+    this.tearArea = Object.freeze(curtainFabricArea(this.artArea));
 
     this.graphic = scene.add
       .image(a.x, a.y, config.appearance === 'khaki' ? 'bedroom-curtain' : 'curtain-rust')
@@ -77,6 +79,7 @@ export class Curtain implements Climbable, Destructible {
         : 0;
 
     this.graphic.setX(this.climbArea.x + nudge);
+    this.marks.setX(nudge);
     const state = !attached ? 'detached' : context.input.vertical < 0 ? 'climbing' : 'sliding';
     const movementMs = this.measureDescent(context, state);
     const event = this.model.update(movementMs, state, movementMs > 0 && !p.grounded);
@@ -105,7 +108,7 @@ export class Curtain implements Climbable, Destructible {
   private drawDamage(context: InteractionContext) {
     const p = context.pixel;
     const position = curtainTearPosition(
-      this.artArea,
+      this.tearArea,
       p.x,
       p.y,
       this.markPositions(),
@@ -116,7 +119,7 @@ export class Curtain implements Climbable, Destructible {
   }
 
   private addMark(x: number, y: number) {
-    const size = curtainTearSize(this.artArea, this.maximumMarks);
+    const size = curtainTearSize(this.tearArea, this.maximumMarks);
 
     this.marks.add(
       this.graphic.scene.add
@@ -155,13 +158,17 @@ export class Curtain implements Climbable, Destructible {
     return this.history.snapshot();
   }
 
+  // eslint-disable-next-line max-lines-per-function -- Der lesende Beobachter zeigt Stoff-, Innen- und Rissgrenzen samt tatsächlichem Ausweichversatz gemeinsam.
   snapshot() {
     return {
       ...this.model.snapshot(),
       ...this.damageSnapshot(),
       texture: this.graphic.texture.key,
       area: { ...this.climbArea },
-      marks: this.markPositions(),
+      marks: this.markPositions().map((mark) => ({ x: mark.x + this.marks.x, y: mark.y })),
+      markSize: curtainTearSize(this.tearArea, this.maximumMarks),
+      artBounds: { ...this.artArea, x: this.graphic.x },
+      tearArea: { ...this.tearArea, x: this.tearArea.x + this.marks.x },
     };
   }
 
@@ -173,6 +180,7 @@ export class Curtain implements Climbable, Destructible {
     this.previousY = null;
     this.previousSpeed = 0;
     this.marks.removeAll(true);
+    this.marks.setX(0);
   }
 
   destroy() {

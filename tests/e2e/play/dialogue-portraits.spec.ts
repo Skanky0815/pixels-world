@@ -3,7 +3,7 @@ import { seedRoundRandom, useIdleFrames, advanceRoundTo } from '../support/round
 
 // eslint-disable-next-line max-lines-per-function -- Die gemeinsame Touch-Konfiguration umfasst genau den vollständigen Sprecherwechseltest.
 test.describe('Dialogporträts auf dem Handy', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
   test(
     'Sprecherwechsel, Blickrichtung und Bildfehler lassen Text und Weiter erreichbar',

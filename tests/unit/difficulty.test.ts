@@ -15,7 +15,7 @@ import { OBJECTS } from '../../game/play/content/objects/catalog.ts';
 import { resolveRoom } from '../../game/play/content/resolve-room.ts';
 import { ROUND_CONFIG, RoundController } from '../../game/play/domain/round-controller.ts';
 import { Reconciliation } from '../../game/play/domain/reconciliation.ts';
-import { HomecomingSequence } from '../../game/play/domain/homecoming.ts';
+import { HomecomingSequence, HOMECOMING_TIMING } from '../../game/play/domain/homecoming.ts';
 import { roundResult } from '../../game/play/domain/round-result.ts';
 import { ROUND_ENDINGS } from '../../game/play/content/round-endings.ts';
 import {
@@ -176,7 +176,7 @@ for (const difficulty of DIFFICULTIES) {
 
         round.advance(1, score, true, true);
         home.start(score, () => 0);
-        home.advance(2100);
+        home.advance(HOMECOMING_TIMING.entering + HOMECOMING_TIMING.reacting);
         home.confirm();
         charm.start(score, difficulty);
         finish(charm, success);

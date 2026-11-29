@@ -150,7 +150,7 @@ for (const room of ['living-room', 'cozy-remix']) {
 
 // eslint-disable-next-line max-lines-per-function -- Alle drei Grade werden über die sichtbare Optionswahl in derselben mobilen Darstellung gestartet.
 test.describe('Zielhinweis auf Touch-Geräten', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
 
   for (const difficulty of ['easy', 'normal', 'hard'] as const) {
     // eslint-disable-next-line max-lines-per-function -- Mobile Darstellung und sichtbarer Zustand werden gemeinsam geprüft und aufgenommen.

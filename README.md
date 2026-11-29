@@ -43,6 +43,10 @@ Unter **Optionen → Tastatur** lässt sich zusätzlich **WASD** einschalten: **
 Während einer aktiven Runde ist kein erneuter Klick ins Spielfeld nötig.
 Pfeile bleiben parallel aktiv; Leertaste und Esc ändern sich nicht.
 Auf Touch-Geräten erscheinen Bildschirmtasten; die Tastatur bleibt zusätzlich nutzbar.
+Handy und Tablet werden im Querformat gespielt: Das Spiel füllt die verfügbare
+Browserfläche, mit transparenten Steuertasten und dem Menü-Icon oben rechts.
+Beim Drehen ins Hochformat pausiert die Runde bis zum Zurückdrehen. Menüs und
+Raumauswahl lassen sich auch im Hochformat bedienen.
 
 ## Entwickeln und mitmachen
 

@@ -1,4 +1,4 @@
-export const FOOD_EATING_DURATION = 3600;
+export const FOOD_EATING_DURATION = 7200;
 
 /** Active presentation time only; the common MainGoal owns success and round state. */
 export class FoodEating {

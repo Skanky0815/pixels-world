@@ -23,9 +23,9 @@
       "density": 2,
       "width": 36,
       "height": 52,
-      "source": "sources/bedroom-curtain-source-v2.png",
-      "sourceBounds": [1288, 252, 159, 364],
-      "sourceSha256": "3e83aaa0f212c838c9a81c2cbc1a3f030201b9b286d3018561403430782a0f04"
+      "source": "sources/curtain-tears-overlay-source-v2.png",
+      "sourceBounds": [276, 242, 385, 929],
+      "sourceSha256": "fea803d69e1c40052d4ed6fae04ea4f383e6ca47bf64e9bb117cbb8bf5920b01"
     },
     {
       "key": "sleep-pad",
@@ -371,9 +371,9 @@
       "density": 4,
       "width": 48,
       "height": 80,
-      "source": "sources/curtains-source-v1.png",
-      "sourceBounds": [249, 862, 170, 410],
-      "sourceSha256": "34ecdb23bdc4cf88782621bb4d39a9becc7437f5aa1f639e0adbba37b2f64c7e"
+      "source": "sources/curtain-tears-overlay-source-v2.png",
+      "sourceBounds": [276, 242, 385, 929],
+      "sourceSha256": "fea803d69e1c40052d4ed6fae04ea4f383e6ca47bf64e9bb117cbb8bf5920b01"
     },
     {
       "key": "dish-cup",

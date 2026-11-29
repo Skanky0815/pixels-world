@@ -75,3 +75,17 @@ test('Einzelschritt läuft um und Auswahlwechsel setzt nur den Frame zurück', (
   clock.reset();
   assert.equal(clock.canStep, true);
 });
+
+// eslint-disable-next-line max-lines-per-function -- Pause, Einzelschritt und Neustart wirken auf dieselbe Positionszeit wie auf die Animation.
+test('Raumbewegung bleibt bei Pause stehen und folgt Einzelschritt und Neustart', () => {
+  const clock = new PreviewPlayback();
+
+  clock.advance(100);
+  clock.setGlobalPaused(true);
+  clock.advance(1000);
+  assert.equal(clock.elapsedMs(10), 100);
+  clock.step();
+  assert.equal(clock.elapsedMs(10), 200);
+  clock.reset();
+  assert.equal(clock.elapsedMs(10), 0);
+});

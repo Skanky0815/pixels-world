@@ -2,7 +2,8 @@ import type Phaser from 'phaser';
 import { installContourSmoothing } from './contour-smoothing';
 import { installCharacterRendering, type RenderedFrame } from './character-rendering';
 import { renderFrame } from './render-frame';
-import { CHARM_ACTIONS, type CharmPose } from '../domain/charm-motion';
+import type { CharmPose } from '../domain/charm-motion';
+import { charmClip } from './charm-clip';
 import type { CharmPlayback } from './character-rendering';
 import { motionPreferences } from '../settings/motion';
 import type { FigureMetadata } from './figure-metadata';
@@ -18,14 +19,17 @@ import interactionData from '../../../assets/pixel/overhaul-pilot-v1/interaction
 import interactionUrl from '../../../assets/pixel/overhaul-pilot-v1/interactions-v1.png?url';
 import charmData from '../../../assets/pixel/overhaul-pilot-v1/charm-metadata-v1.json';
 import charmUrl from '../../../assets/pixel/overhaul-pilot-v1/charm-v1.png?url';
-import saraData from '../../../assets/sara/overhaul-proportions-v2/animation-metadata-v1.json';
-import saraUrl from '../../../assets/sara/overhaul-proportions-v2/sara-idle-walk-v1.png?url';
+import saraAnimationData from '../../../assets/sara/inbetweens-v1/metadata-v1.json';
+import saraUrl from '../../../assets/sara/inbetweens-v1/sara-idle-walk-v2.png?url';
 import {
   saraEndingFrame,
+  saraSwitchFrame,
   saraContactGap,
   preloadSaraProduction,
   reactionClips,
 } from './sara-production';
+
+const saraData = saraAnimationData.base;
 
 interface Pack {
   texture: string;
@@ -77,24 +81,11 @@ function legacyPixelFrame(index: number) {
   return frame(packs.base, index === 2 ? 2 : 0);
 }
 
-// eslint-disable-next-line max-lines-per-function, complexity -- Semantische aktive Zeit wählt die echten Charmeclips; Anfahrt und Rückweg behalten ihre bestehende Choreografie.
 function charmPose(pose: CharmPose, playback?: CharmPlayback) {
   if (!playback || motionPreferences.snapshot().reduced) return legacyCharmPose(pose);
-  const time = playback.elapsed;
+  const clip = charmClip(pose, playback);
 
-  if (playback.phase === 'release')
-    return pose.sheet === 'charm'
-      ? motion('rise', time)
-      : motion(pose.frame >= 5 ? 'walk' : 'idle', time);
-
-  if (!playback.action) return motion('idle', time);
-  const action = playback.action as keyof typeof CHARM_ACTIONS;
-  const approach = CHARM_ACTIONS[action].approach;
-
-  if (playback.phase === 'approach' && pose.sheet === 'pixel' && pose.frame >= 5 && pose.frame <= 9)
-    return motion('walk', time);
-
-  return motion(action, action === 'roll' ? Math.max(0, time - 700) : Math.max(0, time - approach));
+  return clip ? motion(clip.action, clip.elapsed) : legacyCharmPose(pose);
 }
 
 function legacyCharmPose(pose: CharmPose) {
@@ -105,6 +96,8 @@ function legacyCharmPose(pose: CharmPose) {
 }
 
 function goalFrame(index: number, action?: string, elapsed = 0) {
+  if (action === 'rest') return motion('rest', elapsed);
+
   if (action === 'ball') return ballFrame(index, elapsed);
 
   if (action === 'eat' && elapsed >= 800 && elapsed < 3200)
@@ -173,6 +166,7 @@ export function installWorldRendering(install: typeof installWorldLighting = ins
       scale: saraData.displayScale,
       origin: saraData.origin,
       clips: saraClips(),
+      switch: saraSwitchFrame,
       ending: saraEndingFrame,
       contactGap: saraContactGap,
     },

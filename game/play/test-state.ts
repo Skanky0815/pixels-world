@@ -33,7 +33,12 @@ import type { ImpactWorld } from './domain/impact-world';
 
 /** Immutable observation contract; never exposes Phaser objects or state setters. */
 export interface GameTestState {
-  readonly lighting?: Readonly<{ time: number; automatic: boolean; mode: string }> | null;
+  readonly lighting?: Readonly<{
+    time: number;
+    automatic: boolean;
+    mode: string;
+    ceiling?: number;
+  }> | null;
   readonly windowParallax?: readonly {
     readonly frameX: number;
     readonly frameY: number;
@@ -156,26 +161,7 @@ export interface GameTestState {
     readonly state: string;
     readonly points: number;
   }>;
-  readonly curtain: {
-    readonly texture: string;
-    readonly area: {
-      readonly x: number;
-      readonly y: number;
-      readonly width: number;
-      readonly height: number;
-    };
-    readonly marks: readonly { readonly x: number; readonly y: number }[];
-    readonly state: string;
-    readonly damage: number;
-    readonly events: number;
-    readonly lastDamage: {
-      readonly id: string;
-      readonly objectId: string;
-      readonly kind: string;
-      readonly stage: number;
-      readonly value: number;
-    } | null;
-  } | null;
+  readonly curtain: Readonly<ReturnType<Curtain['snapshot']>> | null;
   readonly plant: {
     readonly texture: string;
     readonly soilVisible: boolean;

@@ -8,6 +8,7 @@ import reference from '../../../docs/qa/visual-overhaul-physics-v1.json' with { 
 const dev = 'http://127.0.0.1:4179/play.html';
 // Bewusste Sofa-Ausnahme: 18 Pixel tiefer endet der Sprung an der Unterseite sofort.
 // Die alte airborne-Messung bleibt im unveränderten Baselineinventar erhalten.
+// Rico hat die schmalere 24-Pixel-Auflage für verlässliche sichtbare Kantenkontakte angefordert.
 const blockedUnderCouch = {
   ...reference.airborne,
   y: reference.spawn.y,
@@ -49,7 +50,7 @@ function expectPhysical(
     'bodyWidth',
     'bodyHeight',
   ] as const)
-    expect(actual[key], key).toBeCloseTo(expected[key], 3);
+    expect(actual[key], key).toBeCloseTo(key === 'bodyWidth' ? 24 : expected[key], 3);
   expect(actual.grounded).toBe(expected.grounded);
   expect(actual.climbing).toBe(expected.climbing);
 }
@@ -194,7 +195,7 @@ test('Fenster, Lampe und Monitor lassen sich unabhängig ohne Spielneustart verg
   await page.locator('#rendering-pilot summary').click();
   await page.getByLabel('Lichtvergleich', { exact: true }).selectOption('off');
   await page.clock.runFor(32);
-  expect((await observe(page)).pixel.bodyWidth).toBe(52);
+  expect((await observe(page)).pixel.bodyWidth).toBe(24);
 });
 
 async function lightPatch(page: Page, x: number, y: number) {
@@ -317,7 +318,7 @@ test('Tageszeiten und Zwischenstufen ändern Außenansicht und echtes Fensterlic
   await page.clock.runFor(32);
   expect((await lightPatch(page, glassX, glassY)).equals(skies.at(-1)!)).toBe(false);
   expect((await state(page)).started).toBe(true);
-  expect((await state(page)).pixel.bodyWidth).toBe(52);
+  expect((await state(page)).pixel.bodyWidth).toBe(24);
 });
 
 test('Beide Studyfenster beleuchten in derselben Richtung und behalten Mondlicht, Parallax und reduzierte Bewegung', async ({

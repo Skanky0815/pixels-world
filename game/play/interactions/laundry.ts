@@ -4,6 +4,10 @@ import { chaosEvent, assertObjectId } from '../domain/chaos-event.ts';
 export const LAUNDRY_RULES = { warningMs: 450, fallMs: 650, points: 10 } as const;
 export type LaundryAppearance = 'pile' | 'basket';
 
+export function laundryScale(appearance: LaundryAppearance) {
+  return appearance === 'pile' ? 2 / 3 : 1;
+}
+
 /** Resting is harmless. Only treading, rolling or an actual impact advances damage. */
 export class LaundryMotion {
   private stage = 0;
@@ -32,7 +36,7 @@ export class LaundryMotion {
     if (this.stage === 2 || !Number.isFinite(delta) || delta <= 0) return;
 
     if (!disturbing && !this.forced) {
-      this.elapsed = 0;
+      if (this.stage === 0) this.elapsed = 0;
 
       return;
     }
@@ -67,4 +71,12 @@ export class LaundryMotion {
     this.elapsed = 0;
     this.forced = false;
   }
+}
+
+/** The basket accelerates and reverses continuously instead of snapping to Pixel's speed. */
+export function basketRollingVelocity(current: number, target: number, delta: number) {
+  if (!Number.isFinite(delta) || delta <= 0) return current;
+  const step = (1200 * Math.min(delta, 50)) / 1000;
+
+  return Math.max(current - step, Math.min(current + step, target));
 }

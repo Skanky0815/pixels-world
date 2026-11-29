@@ -10,11 +10,16 @@ import { installFollowCamera } from '../follow-camera-preview';
 import { loadingScreen } from '../loading-screen';
 import { preloadObjectAudio } from '../assets/object-audio';
 import { preloadDialoguePortraits, DIALOGUE_PORTRAITS } from '../assets/dialogue-portraits';
-import { GoalRest } from '../domain/goal-rest';
-import { FoodEating, foodEatingPose, foodEatingPlacement } from '../domain/food-eating';
+import { GOAL_REST_DURATION, GoalRest } from '../domain/goal-rest';
+import {
+  FOOD_EATING_DURATION,
+  FoodEating,
+  foodEatingPose,
+  foodEatingPlacement,
+} from '../domain/food-eating';
 import { PEACEFUL_FOOD_LINES, PEACEFUL_REST_LINES } from '../content/peaceful-goal';
 import { preloadFoodBowlArt } from '../assets/food-bowl-art';
-import { BallPlay, ballPlayPose, ballPlayPlacement } from '../domain/ball-play';
+import { BALL_PLAY_DURATION, BallPlay, ballPlayPose, ballPlayPlacement } from '../domain/ball-play';
 import { motionPreferences } from '../settings/motion';
 import { preloadCarpetArt } from '../assets/carpet-art';
 import { albumCollection } from '../settings/album';
@@ -84,7 +89,11 @@ import { DialogueMemory } from '../domain/sara-dialogue';
 import { ReactionDamage } from '../domain/reaction-damage';
 import { SaraReturnView } from '../ui/SaraReturnView';
 import { roundConfigForPage } from '../input/round-profile';
-import { homecomingPositions, homecomingCharmPose } from '../content/homecoming-layout';
+import {
+  homecomingPositions,
+  homecomingCharmPose,
+  homecomingSwitch,
+} from '../content/homecoming-layout';
 import { PixelReturnController } from '../domain/pixel-return';
 import { RoomSelection } from '../ui/RoomSelection';
 import { playableRoom } from '../content/rooms/selection';
@@ -293,6 +302,11 @@ export class LivingRoomScene extends Phaser.Scene {
     this.round = this.createRound();
     this.homecoming = new HomecomingSequence({
       roomId: this.room.definition.id,
+      switchStopProgress: homecomingSwitch(
+        this.room.definition.width,
+        this.room.definition.homecomingSide,
+        this.room.definition.environment === 'cozy-room',
+      ).progress,
       memory: this.dialogueMemory,
     });
     this.charm = new Reconciliation(this.random);
@@ -535,7 +549,7 @@ export class LivingRoomScene extends Phaser.Scene {
     this.mobile = new MobileReadout(this.room.dialogue);
     this.feedback = new GameFeedback(this, () => this.pixel.visualBounds);
     this.controls = new InputController(this, () => this.started);
-    this.activity = new PlayActivity(() => this.syncActivity());
+    this.activity = new PlayActivity(() => this.syncActivity(), true);
     this.audio = new GameAudio(this.sound);
     this.events.on('object-impact', this.audio.playObject, this.audio);
     this.sara = new SaraReturnView(this, {
@@ -854,7 +868,21 @@ export class LivingRoomScene extends Phaser.Scene {
     else if (this.canPlay()) this.playFrame(input, elapsed);
     else this.advanceHomecoming(input, elapsed);
     this.presentFeedback(elapsed);
-    this.events.emit('round-daylight', this.round.snapshot(), elapsed);
+    this.events.emit(
+      'round-daylight',
+      this.round.snapshot(),
+      this.goalDaylightProgress(),
+      elapsed,
+      this.homecoming.snapshot().lightOn,
+    );
+  }
+
+  private goalDaylightProgress() {
+    return Math.max(
+      this.ballPlay.snapshot().elapsedMs / BALL_PLAY_DURATION,
+      this.foodEating.snapshot().elapsedMs / FOOD_EATING_DURATION,
+      this.goalRest.snapshot().elapsedMs / GOAL_REST_DURATION,
+    );
   }
 
   private deferInput(input: InputState) {

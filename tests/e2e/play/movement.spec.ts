@@ -30,7 +30,7 @@ test(
     expect((await state(page)).pixel).toMatchObject({
       displayWidth: 80,
       displayHeight: 80,
-      bodyWidth: 52,
+      bodyWidth: 24,
       bodyHeight: 52,
     });
     await page.keyboard.down('ArrowRight');
@@ -213,7 +213,7 @@ test('Pixel: Sprung, Scheitelpunkt, Fall, Landung und Klettern in Rückansicht',
   expect((await state(page)).pixel).toMatchObject({
     displayWidth: 96,
     displayHeight: 96,
-    bodyWidth: 52,
+    bodyWidth: 24,
     bodyHeight: 52,
   });
   await until(page, (s) => s.pixel.animation === 'apex');
@@ -232,7 +232,7 @@ test('Pixel: Sprung, Scheitelpunkt, Fall, Landung und Klettern in Rückansicht',
     expect((await state(page)).pixel).toMatchObject({
       displayWidth: 96,
       displayHeight: 96,
-      bodyWidth: 52,
+      bodyWidth: 24,
       bodyHeight: 52,
     });
     const screenshot = testInfo.outputPath('pixel-climbing.png');

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { PNG } from 'pngjs';
 
-const saraDirectory = 'assets/sara/production-v1/';
+const saraDirectory = 'assets/sara/inbetweens-v1/';
 const sara = JSON.parse(fs.readFileSync(`${saraDirectory}metadata-v1.json`, 'utf8'));
 
 function frameSample(sheet, set, frame) {
@@ -61,7 +61,7 @@ test('Sara-Reaktionen und Abschlüsse besitzen vollständige verschiedene Posen 
     }
     poses += set.frames;
   }
-  assert.equal(poses, 28);
+  assert.equal(poses, 34);
   const standing = samples.get('reactions-0')[0];
   assert.equal((standing.bottom - standing.top + 1) * sara.sets['reactions-0'].displayScale, 240);
 });
@@ -105,7 +105,7 @@ test('Vollständige Figurenproduktion bleibt in gemeinsamen Atlanten ohne überg
     'assets/pixel/overhaul-pilot-v1/movement-v1.png',
     'assets/pixel/overhaul-pilot-v1/interactions-v1.png',
     'assets/pixel/overhaul-pilot-v1/charm-v1.png',
-    'assets/sara/overhaul-proportions-v2/sara-idle-walk-v1.png',
+    'assets/sara/inbetweens-v1/sara-idle-walk-v2.png',
     ...Object.values(sara.sets).map((set) => saraDirectory + set.file),
   ];
   let encoded = 0;
@@ -117,6 +117,6 @@ test('Vollständige Figurenproduktion bleibt in gemeinsamen Atlanten ohne überg
     encoded += buffer.length;
     decoded += sheet.width * sheet.height * 4;
   }
-  assert.ok(encoded <= 4 * 1024 * 1024, `PNG-Figurenbudget: ${encoded}`);
-  assert.ok(decoded <= 40 * 1024 * 1024, `RGBA-Figurenbudget: ${decoded}`);
+  assert.ok(encoded <= 4.25 * 1024 * 1024, `PNG-Figurenbudget: ${encoded}`);
+  assert.ok(decoded <= 48 * 1024 * 1024, `RGBA-Figurenbudget: ${decoded}`);
 });

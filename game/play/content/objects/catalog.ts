@@ -226,7 +226,7 @@ export const OBJECTS = {
     spawn: { size: 'large', category: 'furniture', random: false, reason: 'room-fixture' },
     asset: 'curtain-default',
     capabilities: ['climb', 'damage'],
-    geometry: { width: 112, height: 356 },
+    geometry: { width: 80, height: 356 },
     rules: CURTAIN_SLIDE,
     album: {
       id: 'curtain.warm',

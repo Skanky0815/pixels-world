@@ -96,7 +96,7 @@ test('Sprachwahl, Iconbuttons und Albumaktionen behalten Namen, Fokus und gesper
 });
 
 test.describe('Gemeinsame Grundlage mit Touch', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } });
   test('Haltezustand und größere Steuerflächen bleiben eigenständig @integration', async ({
     page,
   }) => {

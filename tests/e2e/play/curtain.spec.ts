@@ -38,7 +38,7 @@ test('Vorhang: progressive Risse zählen Punkte; Weiterklettern und Absprung sto
   await until(page, (s) => s.curtain!.damage === 1);
   expect((await state(page)).curtain!.marks).toHaveLength(1);
   expect((await state(page)).curtain!.texture).toBe('curtain-rust');
-  expect((await state(page)).curtain!.area).toMatchObject({ width: 112, height: 356 });
+  expect((await state(page)).curtain!.area).toMatchObject({ width: 80, height: 356 });
   expect((await state(page)).chaos).toEqual({ score: 4, damagedObjects: 1, anger: 'calm' });
   expect((await state(page)).curtain!.lastDamage).toEqual({
     id: '["curtain","tear",1]',
