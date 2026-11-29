@@ -174,7 +174,14 @@ aktuellen Atlanten treffen und einen Bildfehler erkennen.
 - Neun Rendering-/Lichtfälle, sieben Bewegungsfälle und zwei grundlegende
   Renderingfälle sind gezielt grün. Eine eingefrorene Vorher-Messung aus dem
   Baselinecommit vergleicht echte Lauf- und Sprungeingaben einschließlich freiem
-  Sprung; die neuen Pixelbilder behalten dabei den 52×52-Körper.
+  Sprung; die neuen Pixelbilder behalten dabei den 52×52-Körper. Der Laufvergleich
+  tastet den historischen Positionsmesspunkt mit echten Eingaben ab und wartet
+  vor dem Idlevergleich auf das Ende der Landepose. Dadurch ändert eine andere
+  RAF-Startphase auf Linux die exakten Physikerwartungen nicht.
+- Die vollständige CI-Spielprüfung wird auf acht statt vier Gruppen verteilt;
+  auch vollständige Release- und per Hand gestartete CI-Läufe behalten alle Fälle in acht
+  Gruppen. Das 15-Minuten-Limit je Gruppe bleibt bestehen: Mit den dichteren
+  Grafiken hatten zwei Vierergruppen bei laufenden Tests das Limit erreicht.
 - Die Produktionsgegenprobe lädt die neuen Figuren regulär und zeichnet sie,
   während Pilotparameter weder DEV-Werkzeuge noch Testzustandszugang öffnen.
   Fünf Charmefälle prüfen Belly-/Sulk-Enden, Pause, Reset und reduzierte Bewegung;

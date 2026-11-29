@@ -22,12 +22,16 @@ async function moveAndJump(page: Page, art: boolean) {
   await start(page, `${dev}?room=living-room&room-seed=404${art ? '&art=overhaul' : ''}`);
   expectPhysical((await state(page)).pixel, reference.spawn);
   await page.keyboard.down('ArrowRight');
-  await page.clock.runFor(350);
+  // Die RAF-Startphase kann 350 ms um einen Physikschritt verschieben; derselbe
+  // beobachtete Messpunkt hält Position, Tempo und Körpervergleich exakt.
+  await until(page, (s) => s.pixel.x >= reference.walking.x, 1);
   await page.keyboard.up('ArrowRight');
   expectPhysical((await state(page)).pixel, reference.walking);
   await page.keyboard.down('Space');
   await page.clock.runFor(200);
   await page.keyboard.up('Space');
+  // Die kurze Landepose endet unabhängig von der RAF-Startphase vor dem Idlevergleich.
+  await until(page, (s) => s.pixel.grounded && s.pixel.visualTexture === 'overhaul-pixel-base', 1);
 
   return (await state(page)).pixel;
 }

@@ -342,6 +342,11 @@ html:not(.follow-camera) #game > .room-selection-return {
       width: min(480px, calc(50% - var(--camera-actor-height, 192px) - 2 * var(--overlay-gap)));
       max-height: calc(100% - var(--overlay-top) - var(--overlay-bottom));
       padding: 8px;
+      .mobile-portrait {
+        float: none;
+        max-width: 100%;
+        margin-right: 0;
+      }
     }
   }
   .follow-camera
