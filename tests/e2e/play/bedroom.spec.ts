@@ -157,8 +157,8 @@ test('Khaki-Vorhänge: beide erreichbar, acht getrennte Risse, Pause, Absprung u
   });
   expect((await observe(page)).curtains[1].marks).toHaveLength(8);
   await move(page, ['ArrowUp'], (s) => s.pixel.top <= 104);
-  await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 230 && s.pixel.climbing);
-  await move(page, ['ArrowUp'], (s) => s.pixel.top <= 104);
+  await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 206);
+  await move(page, ['ArrowUp'], (s) => s.curtains[0].state === 'climbing' && s.pixel.top <= 104);
   await until(page, (s) => s.curtains[0].damage >= 1);
   expect((await observe(page)).album.pending.filter((id) => id === 'curtain.khaki')).toHaveLength(
     1,

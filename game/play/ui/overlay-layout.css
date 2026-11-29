@@ -486,3 +486,26 @@ html:not(.follow-camera) #game > .room-selection-return {
     height: 32px;
   }
 }
+
+/* Compact dialogue cards keep the actual minigame input visible beside the taller actors. */
+@media (orientation: landscape) and (max-height: 380px) {
+  .follow-camera
+    body
+    main:has(#play-area)
+    #play-area
+    #game
+    > .mobile-dialogue:has(.mobile-key:not(:empty)):not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    > .mobile-message {
+      display: none;
+    }
+    .mobile-key {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    progress {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+}

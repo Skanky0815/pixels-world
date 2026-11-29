@@ -78,7 +78,10 @@ Origin und Maßstab gemeinsam; die Sohlen bleiben fest. Ergebnisart, Annäherung
 und Ablauf folgen dem bestehenden Modell. Der sichtbare Kopfkontakt ist am
 neuen Handanker auf Abstand 70 kalibriert, Bauchkontakt behält 53; das verändert
 keinen Physikkörper. Die Kamera reserviert Saras größere Silhouette und hält
-Figur und Dialog auch in schmalen Ansichten auseinander.
+Figur und Dialog auch in schmalen Ansichten auseinander. Im Hochformat und bei
+quadratischen Ansichten hält der Folgepunkt die vollständigen Figurenframes
+oberhalb der gemessenen Banner-/Bedienreserve. Der stehende Folgepunkt wird auf
+ganze Weltpixel gerundet, damit numerische Physikreste keine Kamerasprünge auslösen.
 
 ## Weltgrafiken und intrinsische Maße
 

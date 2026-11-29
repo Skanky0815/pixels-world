@@ -40,7 +40,8 @@ for (const [difficulty, viewport] of [
         expect(reached.ballPlay.active).toBe(false);
         expect(reached.homecoming.stage).toBe('waiting');
         expect(reached.album.pending).toContain('goal.food-bowl');
-        expect([23, 24]).toContain(reached.pixel.visualFrame);
+        expect(reached.pixel.visualTexture).toBe('overhaul-pixel-interaction');
+        expect([9, 10]).toContain(reached.pixel.visualFrame);
         expect(reached.pixel.visualFlipX).toBe(false);
 
         expect(reached.pictures).toHaveLength(difficulty === 'easy' ? 1 : 2);
@@ -206,7 +207,8 @@ test('Reduzierte Bewegung hält Kopf und Napf beim Fressen ruhig; Fokusverlust h
   const first = await observe(page);
 
   await page.clock.runFor(450);
-  expect((await observe(page)).pixel.visualFrame).toBe(23);
+  expect((await observe(page)).pixel.visualTexture).toBe('overhaul-pixel-interaction');
+  expect((await observe(page)).pixel.visualFrame).toBe(9);
   expect((await observe(page)).pixel.visualX).toBe(first.pixel.visualX);
   expect((await observe(page)).goalView.ballX).toBe(first.goalView.ballX);
   await page.evaluate(() => window.dispatchEvent(new Event('blur')));

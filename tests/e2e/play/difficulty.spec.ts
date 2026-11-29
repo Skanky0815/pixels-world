@@ -106,7 +106,7 @@ for (const room of ['living-room', 'cozy-remix']) {
     await page.screenshot({ path: testInfo.outputPath('regaltreppe-vorher.png') });
     await holdUntil(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 265);
     await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 388) < 2);
-    await holdUntil(page, ['ArrowLeft'], (s) => s.pixel.x <= 195);
+    await holdUntil(page, ['ArrowLeft'], (s) => s.pixel.x <= 205);
     await holdUntil(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 30);
     await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 330) < 2);
     await holdUntil(
