@@ -95,17 +95,20 @@ test('DEV-Vorschauen bleiben unabhängig und passen auf schmale Bildschirme', as
   });
 });
 
-// eslint-disable-next-line max-lines-per-function -- Beide DEV-Einstiege werden mit Desktop- und Mobilbreite über ihre sichtbare Navigation und Seitengrenzen verglichen.
+// eslint-disable-next-line max-lines-per-function -- Alle DEV-Einstiege werden mit Desktop- und Mobilbreite über ihre sichtbare Navigation und Seitengrenzen verglichen.
 test('DEV-Seiten teilen Seitenrahmen und vollständige Navigation', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
     const frames = [];
 
-    for (const path of ['animation-compare', 'interactable-playground']) {
+    for (const path of ['animation-compare', 'interactable-playground', 'overhaul-pilot']) {
       await page.goto(`http://127.0.0.1:4176/${path}.html`);
       const nav = page.getByRole('navigation', { name: 'DEV-Modus', exact: true });
 
-      await expect(nav.getByRole('link')).toHaveCount(3);
+      await expect(nav.getByRole('link')).toHaveCount(4);
+      await expect(
+        nav.getByRole('link', { name: 'Neuer Figurenpilot', exact: true }),
+      ).toHaveAttribute('href', '/overhaul-pilot.html');
       await expect(nav.locator('[aria-current=page]')).toHaveAttribute('href', `/${path}.html`);
       await expect(nav.getByRole('link', { name: 'Zum Spiel', exact: true })).toHaveAttribute(
         'href',
@@ -120,6 +123,8 @@ test('DEV-Seiten teilen Seitenrahmen und vollständige Navigation', async ({ pag
 
     expect(frames[0]!.x).toBe(frames[1]!.x);
     expect(frames[0]!.width).toBe(frames[1]!.width);
+    expect(frames[0]!.x).toBe(frames[2]!.x);
+    expect(frames[0]!.width).toBe(frames[2]!.width);
   }
 });
 
