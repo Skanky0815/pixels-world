@@ -52,6 +52,7 @@ export function playgroundRoom(variant: string, catalog: ObjectCatalog = PLAYGRO
   );
 }
 
+// eslint-disable-next-line max-lines-per-function -- Die fünf Platzierungsarten teilen den gültigen Playground-Anker; Vorhänge berücksichtigen ihre sichtbare Stoffhöhe.
 function placement(definition: ObjectDefinition, surfaceId: string): ObjectInstance['placement'] {
   if (definition.kind === 'tablecloth') return { mode: 'surface', x: 400, surfaceId };
 
@@ -60,7 +61,11 @@ function placement(definition: ObjectDefinition, surfaceId: string): ObjectInsta
   if (definition.kind === 'picture') return { mode: 'area', x: 340, y: 270 };
 
   if (definition.kind === 'curtain')
-    return { mode: 'area', x: 360, y: LIVING_ROOM.floor.y - definition.geometry.height };
+    return {
+      mode: 'area',
+      x: 360,
+      y: LIVING_ROOM.floor.y - (definition.artHeight ?? definition.geometry.height),
+    };
 
   return { mode: 'surface', x: surfaceId === 'floor' ? 360 : 440, surfaceId };
 }

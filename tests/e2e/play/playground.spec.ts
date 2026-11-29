@@ -3,7 +3,13 @@ import type { Page } from '@playwright/test';
 import { test, expect, waitForLoadingScreen } from '../support/support';
 import { TouchDriver } from '../support/touch-support';
 import { OBJECTS } from '../../../game/play/content/objects/catalog';
-import { snapshot, untilPlayground, waitForDevReady, type Snapshot } from './playground-support';
+import {
+  snapshot,
+  untilPlayground,
+  waitForDevReady,
+  movePlayground,
+  type Snapshot,
+} from './playground-support';
 
 for (const [name, path, ready] of [
   ['DEV · Animationen', '/animation-compare.html', 'data-ready'],
@@ -85,7 +91,7 @@ for (const variant of ['cozy-couch', 'worn-couch'] as const) {
     const first = await couchSnapshot(page);
 
     expect(first.marks).toHaveLength(1);
-    expect(first.marks[0].y).toBe(408);
+    expect(first.marks[0].y).toBe(426);
     await untilPlayground(page, (s) => 'damage' in s.object && s.object.damage === 6);
     const complete = await couchSnapshot(page);
 
@@ -93,6 +99,9 @@ for (const variant of ['cozy-couch', 'worn-couch'] as const) {
     const positions = complete.marks.map((mark) => mark.x).sort((a, b) => a - b);
 
     expect(positions.slice(1).every((x, index) => x - positions[index] >= 32)).toBe(true);
+    // Die abgesenkte Sitzfläche berührt Pixel von oben; zum Sprung vor das Sofa treten.
+    await movePlayground(page, ['ArrowLeft'], (s) => s.pixel.x <= 300);
+    await untilPlayground(page, (s) => s.pixel.velocityX === 0);
     await page.keyboard.down('Space');
     await untilPlayground(page, (s) => !s.pixel.grounded && s.pixel.velocityY < 0);
     await page.keyboard.up('Space');

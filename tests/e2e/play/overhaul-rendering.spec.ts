@@ -275,23 +275,20 @@ test('Fenstertiefe bewegt sich auch im schmalen Handy-Ausschnitt weiter', async 
 test('Tageszeiten und Zwischenstufen ändern Außenansicht und echtes Fensterlicht ohne Neustart', async ({
   page,
 }) => {
-  await start(page, `${dev}?room=living-room&art=overhaul&light=night&room-seed=404`);
-  const before = await state(page);
-
-  await holdUntil(page, ['ArrowRight'], (s) => s.camera.x > before.camera.x + 55);
+  await start(page, `${dev}?room=living-room&art=overhaul&light=night&room-seed=404&camera=room`);
   await page.clock.runFor(150);
   const window = (await state(page)).windowParallax![0];
   const glassX = window.frameX + 26;
   const glassY = window.frameY + 42;
   const night = await lightPatch(page, glassX, glassY);
-  const nightBeam = await lightPatch(page, window.frameX - 35, window.frameY + 205);
+  const nightBeam = await lightPatch(page, window.frameX + 135, window.frameY + 205);
 
   await page.locator('#rendering-pilot summary').click();
   await expect(page.getByLabel('Lichtvergleich', { exact: true })).toHaveValue('night');
   await page.getByLabel('Fensterlicht', { exact: true }).uncheck();
   await page.locator('#rendering-pilot summary').click();
   await page.clock.runFor(32);
-  expect((await lightPatch(page, window.frameX - 35, window.frameY + 205)).equals(nightBeam)).toBe(
+  expect((await lightPatch(page, window.frameX + 135, window.frameY + 205)).equals(nightBeam)).toBe(
     false,
   );
   expect((await lightPatch(page, glassX, glassY)).equals(night)).toBe(true);

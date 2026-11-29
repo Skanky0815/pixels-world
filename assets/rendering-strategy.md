@@ -40,8 +40,11 @@ wiederholten Texturkacheln entstehen.
 
 Original-PNGs und reproduzierbare Exporte behalten binäres Alpha; die Glättung
 verändert nur die gemeinsame Canvas-Darstellung. Texturauflösung, Frames,
-logische Spielmaße, Sohlenanker und Körper bleiben erhalten. Die Ableitungen
-werden texturweise über Szenenneustarts geteilt; während einer Animation findet
+logische Spielmaße, Sohlenanker und Körper bleiben erhalten. Die Alpha-Abdeckung wird als zwei separierbare
+Faltungen berechnet; RGB wird
+nur für neu ergänzte Randpixel abgetastet. Das Ergebnis bleibt bitgleich zum
+freigegebenen5×5-Filter, vermeidet aber dessen wiederholte RGB-Arbeit im Inneren.
+Die Ableitungen werden texturweise über Szenenneustarts geteilt; während einer Animation findet
 keine weitere Filterung statt. Im Produktionscache ersetzt das Canvasbild das
 geladene Bild; eine zweite Originalreferenz hält ausschließlich DEV für den
 Vergleich fest. Die Größenbudgets der Master-PNGs sind deshalb weiterhin gültig,
