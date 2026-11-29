@@ -423,6 +423,15 @@ keine einzelnen Versionen von Hand erhöhen und keine parallelen GitHub-Notes er
 SemVer-Strategie und Notizkategorien: [release-please-config.json](release-please-config.json).
 Normale Merges veröffentlichen noch keine Spielversion.
 
+Der aktuell freigegebene Kanal ist eine ausdrückliche Beta: Release Please erzeugt
+Versionen mit `-beta.1`, danach `-beta.2` usw., und markiert sie auf GitHub als
+Vorabversion. Versionsdateien und Release-Text entstehen weiterhin im Versions-PR;
+Main-QA, vollständige Release-QA und Pages verwenden denselben geprüften Commit.
+Das Veröffentlichungs-Gate prüft auch, dass GitHubs Vorabversionsmarkierung zum
+Tag passt. Der spätere Wechsel auf stabile Releases wird bewusst über die
+Release-Konfiguration vorbereitet. Bereits veröffentlichte stabile und
+Beta-Versionen bleiben bei Wiederholung oder Kandidaten-Recovery unverändert.
+
 ### Voraussetzungen und Freigabe
 
 GitHub Actions muss PRs erstellen dürfen. Pages als Quelle **GitHub Actions** und

@@ -10,7 +10,9 @@ if [ "$current_main" != "$RELEASE_SHA" ]; then
   echo '::error::main ist weitergelaufen. Alten Release-Lauf nicht erneut ausrollen; nächste Version auf aktuellem main vorbereiten.' >&2
   exit 1
 fi
-gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" | jq -e --arg tag "$RELEASE_TAG" '.tag_name == $tag and .draft == false and .published_at != null' > /dev/null
+expected_prerelease=false
+if [[ "${RELEASE_TAG%%+*}" == *-* ]]; then expected_prerelease=true; fi
+gh api "repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG" | jq -e --arg tag "$RELEASE_TAG" --argjson prerelease "$expected_prerelease" '.tag_name == $tag and .draft == false and .prerelease == $prerelease and .published_at != null' > /dev/null
 object=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" --jq '.object')
 for _ in 1 2 3 4 5; do
   type=$(jq -r '.type' <<< "$object")

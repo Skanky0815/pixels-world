@@ -3,11 +3,14 @@ import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { Buffer } from 'node:buffer';
 import { URL } from 'node:url';
+import { Version } from 'release-please/build/src/version.js';
+import { PrereleaseVersioningStrategy } from 'release-please/build/src/versioning-strategies/prerelease.js';
 import { githubApi, recoveryBase, releaseManifest } from '../../tools/release/prepare-release.mjs';
 
-const config = JSON.parse(
+const betaConfig = JSON.parse(
   readFileSync(new URL('../../release-please-config.json', import.meta.url)),
 );
+const config = { ...betaConfig, prerelease: false, versioning: 'default' };
 const current = 'a'.repeat(40);
 const merged = 'b'.repeat(40);
 const published = 'c'.repeat(40);
@@ -198,13 +201,13 @@ test('Teilpublikation, falscher Bot, Dateien und nicht passende Abstammung stopp
   );
 });
 
-function githubFixture() {
+function githubFixture(configuration = config) {
   const reads = [];
   const github = {
     repository: { owner: 'example', repo: 'game', defaultBranch: 'main' },
     async getFileContentsOnBranch(path, branch) {
       reads.push({ path, branch });
-      if (path === 'release-please-config.json') return json(config);
+      if (path === 'release-please-config.json') return json(configuration);
       if (path === '.release-please-manifest.json')
         return json({ '.': branch === published ? '0.4.1' : '0.5.0' });
       if (path === 'CHANGELOG.md')
@@ -305,4 +308,85 @@ test('Echter Release-Please-Generator rekonstruiert 0.5.1 ohne alte Historie ode
         !['.release-please-manifest.json', 'CHANGELOG.md'].includes(read.path),
     ),
   );
+});
+
+function betaFixture() {
+  const data = new Map();
+  for (const [key, value] of fixture()) {
+    const updated = JSON.parse(
+      JSON.stringify(value).replaceAll('0.5.0', '0.5.1-beta.2').replaceAll('0.4.1', '0.5.1-beta.1'),
+    );
+    data.set(
+      key.replaceAll('0.5.0', '0.5.1-beta.2').replaceAll('0.4.1', '0.5.1-beta.1'),
+      updated.parsedContent ? file(updated.parsedContent) : updated,
+    );
+  }
+  data.get('releases?per_page=100')[0].prerelease = true;
+  data.get('releases?per_page=100').push({ tag_name: 'v0.5.0', draft: false, prerelease: false });
+  return data;
+}
+
+test('Beta-Kanal beginnt bei beta.1 und erhöht anschließend die Beta-Nummer', () => {
+  assert.equal(betaConfig.versioning, 'prerelease');
+  const strategy = new PrereleaseVersioningStrategy({
+    prerelease: betaConfig.prerelease,
+    prereleaseType: betaConfig['prerelease-type'],
+  });
+  assert.equal(strategy.bump(Version.parse('0.9.0'), []).toString(), '0.9.1-beta.1');
+  assert.equal(strategy.bump(Version.parse('0.9.1-beta.1'), []).toString(), '0.9.1-beta.2');
+});
+
+test('Veröffentlichte Beta benötigt passenden Tag und echte GitHub-Vorabversionsmarkierung', () => {
+  const data = betaFixture();
+  const version = '0.5.1-beta.2';
+  data.set(`git/matching-refs/tags/v${version}`, [{ ref: `refs/tags/v${version}` }]);
+  const release = { tag_name: `v${version}`, draft: false, prerelease: true };
+  data.get('releases?per_page=100').push(release);
+  assert.equal(recoveryBase(apiFor(data), current, betaConfig, version), undefined);
+  release.prerelease = false;
+  assert.throws(
+    () => recoveryBase(apiFor(data), current, betaConfig, version),
+    /teilweise oder uneindeutig veröffentlicht/,
+  );
+});
+
+test('Unveröffentlichte Beta verwendet die neueste veröffentlichte Beta und erhöht ihre Nummer', () => {
+  assert.deepEqual(recoveryBase(apiFor(betaFixture()), current, betaConfig, '0.5.1-beta.2'), {
+    sha: published,
+    version: '0.5.1-beta.3',
+    tag: 'v0.5.1-beta.1',
+  });
+});
+
+test('Release Please erzeugt Beta-Versionsdateien und eine echte Vorabversion ohne GitHub-Schreibzugriff', async () => {
+  const { github } = githubFixture(betaConfig);
+  const manifest = await releaseManifest(github, {
+    sha: published,
+    version: '0.5.1-beta.1',
+    tag: 'v0.4.1',
+  });
+  const [pr] = await manifest.buildPullRequests();
+  assert.equal(pr.version.toString(), '0.5.1-beta.1');
+  const packageUpdate = pr.updates.find((update) => update.path === 'package.json');
+  const original = await github.getFileContentsOnBranch('package.json', 'main');
+  assert.equal(
+    JSON.parse(packageUpdate.updater.updateContent(original.parsedContent)).version,
+    '0.5.1-beta.1',
+  );
+  github.pullRequestIterator = async function* () {
+    yield {
+      number: 500,
+      sha: current,
+      title: pr.title.toString(),
+      body: pr.body.toString(),
+      headBranchName: pr.headRefName,
+      labels: ['autorelease: pending'],
+    };
+  };
+  const releases = await manifest.buildReleases();
+  assert.equal(releases.length, 1);
+  assert.equal(releases[0].tag.toString(), 'v0.5.1-beta.1');
+  assert.equal(releases[0].prerelease, true);
+  assert.equal(Boolean(releases[0].draft), false);
+  assert.equal(releases[0].sha, current);
 });
