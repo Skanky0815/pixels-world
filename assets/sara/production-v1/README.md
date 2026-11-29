@@ -1,5 +1,8 @@
 # Sara · Reaktionen und Kontaktposen
 
+Historische Produktionsquellen. Im Spiel und in der aktuellen Vorschau wird
+ausschließlich das [einheitliche neue Set](../unified-v1/README.md) geladen.
+
 Die freigegebenen [Idle-/Laufbilder](../overhaul-proportions-v2/README.md) bleiben
 unverändert. Diese Familie ergänzt zwölf neue Reaktionsposen und sechzehn
 neu gezeichnete Kontakt-/Abschlussposen im selben vierköpfigen Maßstab.

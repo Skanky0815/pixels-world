@@ -8,7 +8,6 @@ import { PreviewPlayback, previewControls } from './preview-playback';
 import { previewCanvas, previewFloor, previewSelect } from './animation-card';
 import type { AnimationArt, AnimationFigure } from './animation-library';
 
-// eslint-disable-next-line max-lines-per-function -- Annäherung, Aktion und Rückweg werden aus derselben Choreografie abgetastet.
 function charmPose(action: CharmAction, time: number, reduced: boolean) {
   const motion = new CharmMotion();
 
@@ -95,6 +94,7 @@ export function createAnimationScenes(host: Element, sara: AnimationFigure, art:
       info.value = `${CHARM_ACTIONS[action as CharmAction].label} · ${playback.phase} · Frame ${frame.frame}`;
     } else drawEnding(action as EndingKind, time);
   };
+
   // eslint-disable-next-line max-lines-per-function -- Abschlussframe und echter Handabstand bleiben neben Pixels Kontaktpose sichtbar.
   const drawEnding = (kind: EndingKind, time: number) => {
     const clip = SARA_ENDINGS[kind];

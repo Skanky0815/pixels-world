@@ -31,7 +31,7 @@ export class LaundryMotion {
       throw new Error('Invalid laundry configuration');
   }
 
-  // eslint-disable-next-line max-lines-per-function -- Zwei deduplizierte Schadensstufen und aktive Zeit bilden denselben Ablauf für Trampeln und Fremdstöße.
+  // eslint-disable-next-line max-lines-per-function, complexity -- Zwei deduplizierte Schadensstufen und aktive Zeit bilden denselben Ablauf für Trampeln und Fremdstöße.
   advance(delta: number, disturbing: boolean) {
     if (this.stage === 2 || !Number.isFinite(delta) || delta <= 0) return;
 

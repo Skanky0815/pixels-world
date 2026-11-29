@@ -147,7 +147,7 @@
       },
       "width": 907,
       "height": 510,
-      "sha256": "029fc0ac63a282cafe1e18010844757f87b4e5f04a1e61a24f7c7bad5b6eec6e",
+      "sha256": "036a2b1c01ad42110181729e7e706803a725fa93709e2e90e10d6e11606161d9",
       "actions": [
         "Hauptmenü: Spielen",
         "Zimmerwahl: study",
@@ -160,7 +160,7 @@
       ],
       "provenance": {
         "source": "Native PNG screenshots of the local production build; no compositing or image edits",
-        "command": "node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-world/ --dist /private/tmp/pixels409-landing-prod --only pixel-and-sara --room study",
+        "command": "node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-world/ --dist /private/tmp/pixels409-final-capture --only pixel-and-sara --room study",
         "viewport": {
           "width": 1280,
           "height": 800
@@ -170,9 +170,9 @@
         "locale": "de-DE",
         "browserClock": "2026-11-29T12:00:00.000Z; explicit runFor only",
         "randomSeed": 91,
-        "sourceRevision": "7b95fb1250349ed53d9cdc3abb00654f142508b3",
+        "sourceRevision": "af71bb297b7adf5929e2b85fb4960b90623f3332",
         "sourceWorkingTreeDirty": true,
-        "buildManifestSha256": "28e7bdf7ded3f75b23529341a7a049f27a813f64e9090d20e0944ae30c8df9b7"
+        "buildManifestSha256": "048fc2e0da5d3bf4286018cfff968d427dece4b37f5cdd6872f9327ec56a5c6b"
       }
     },
     {

@@ -11,13 +11,11 @@ import interactions from '../../assets/pixel/overhaul-pilot-v1/interactions-meta
 import interactionsUrl from '../../assets/pixel/overhaul-pilot-v1/interactions-v1.png?url';
 import charm from '../../assets/pixel/overhaul-pilot-v1/charm-metadata-v1.json';
 import charmUrl from '../../assets/pixel/overhaul-pilot-v1/charm-v1.png?url';
-import saraBaseUrl from '../../assets/sara/inbetweens-v1/sara-idle-walk-v2.png?url';
-import production from '../../assets/sara/inbetweens-v1/metadata-v1.json';
-import reactionsUrl from '../../assets/sara/inbetweens-v1/sara-reactions-v2.png?url';
-import ending0Url from '../../assets/sara/inbetweens-v1/sara-endings-0-v2.png?url';
-import ending1Url from '../../assets/sara/inbetweens-v1/sara-endings-1-v2.png?url';
-import switchData from '../../assets/sara/switch-v1/metadata-v1.json';
-import switchUrl from '../../assets/sara/switch-v1/sara-switch-v1.png?url';
+import saraBaseUrl from '../../assets/sara/unified-v1/sara-base-v1.png?url';
+import production from '../../assets/sara/unified-v1/metadata-v1.json';
+import reactionsUrl from '../../assets/sara/unified-v1/sara-reactions-v1.png?url';
+import ending0Url from '../../assets/sara/unified-v1/sara-contacts-v1.png?url';
+import switchUrl from '../../assets/sara/unified-v1/sara-actions-v1.png?url';
 
 export interface AnimationClip {
   label: string;
@@ -43,9 +41,8 @@ const sheets = [
   ...pixelPacks,
   saraPack,
   { texture: 'sara-reactions-v2', url: reactionsUrl, data: production.sets['reactions-0'] },
-  { texture: 'sara-ending-0-v2', url: ending0Url, data: production.sets['endings-0'] },
-  { texture: 'sara-ending-1-v2', url: ending1Url, data: production.sets['endings-1'] },
-  { texture: 'sara-switch-v1', url: switchUrl, data: switchData },
+  { texture: 'sara-ending-0-v2', url: ending0Url, data: production.sets['contacts-0'] },
+  { texture: 'sara-switch-v1', url: switchUrl, data: production.sets['actions-0'] },
 ];
 
 type Sheet = (typeof sheets)[number];
@@ -96,12 +93,12 @@ export function animationFigures(): AnimationFigure[] {
     };
 
   sara.switch = {
-    ...switchData.clips.switch,
+    ...production.clips.switch,
     label: 'Licht einschalten',
-    sample: (frame) => saraSwitchFrame(frame / switchData.clips.switch.frames.length),
+    sample: (frame) => saraSwitchFrame(frame / production.clips.switch.frames.length),
   };
   // Indices preserve repeated contact frames in the actual switch choreography.
-  sara.switch.frames = switchData.clips.switch.frames.map((_, index) => index);
+  sara.switch.frames = production.clips.switch.frames.map((_, index) => index);
 
   return [
     { name: 'Pixel', clips: Object.assign({}, ...pixelPacks.map(packedClips)) },

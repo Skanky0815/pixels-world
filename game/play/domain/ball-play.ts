@@ -44,6 +44,7 @@ function ballPlayTime(time: number) {
   const elapsed = Math.max(0, Math.min(BALL_PLAY_DURATION, time));
 
   if (elapsed === BALL_PLAY_DURATION) return 3000;
+
   if (elapsed >= BALL_PLAY_DURATION - 800) return 1800 + elapsed - (BALL_PLAY_DURATION - 800);
 
   return elapsed % 3000;

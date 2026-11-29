@@ -19,7 +19,8 @@ async function bedroom(page: Page, roomCamera = false) {
 }
 
 async function bed(page: Page) {
-  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 185);
+  // Mit schmalerer Kollisionsfläche bis auf den Nachttisch statt nur an seine linke Kante springen.
+  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 255);
   await move(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 404) < 2);
   await move(page, ['Space'], (s) => s.pixel.bottom <= 344);
@@ -434,7 +435,7 @@ test('Schlafzimmer: Sara drückt den Lichtschalter links neben der Tür', async 
   const pressed = await observe(page);
 
   expect(pressed.sara.texture).toBe('sara-switch-v1');
-  expect(pressed.sara.frame).toBe(2);
+  expect(pressed.sara.frame).toBe(9);
   expect(pressed.sara.flipX).toBe(true);
   expect(pressed.sara.x + 70).toBeCloseTo(176, 0);
   await page.screenshot({ path: test.info().outputPath('lichtschalter-links.png') });

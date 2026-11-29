@@ -1,0 +1,1094 @@
+{
+  "alphaThreshold": 192,
+  "sampling": "nearest-neighbor; original RGB; one standing-calibrated scale per source; identical geometry and shared master",
+  "base": {
+    "frameWidth": 320,
+    "frameHeight": 512,
+    "displayScale": 0.5,
+    "idleVisibleHeight": 480,
+    "soleRow": 495,
+    "origin": {
+      "x": 0.5,
+      "y": 0.96875
+    },
+    "file": "sara-base-v1.png",
+    "frames": 16,
+    "columns": 4,
+    "source": "sources/sara-base-source-v1.png",
+    "sourceColumns": 4,
+    "sourceRows": 4,
+    "sourceScale": 1.4328358208955223,
+    "sourceBounds": [
+      {
+        "left": 113,
+        "right": 218,
+        "top": 13,
+        "bottom": 347
+      },
+      {
+        "left": 364,
+        "right": 469,
+        "top": 13,
+        "bottom": 348
+      },
+      {
+        "left": 615,
+        "right": 720,
+        "top": 13,
+        "bottom": 348
+      },
+      {
+        "left": 866,
+        "right": 971,
+        "top": 13,
+        "bottom": 348
+      },
+      {
+        "left": 114,
+        "right": 219,
+        "top": 375,
+        "bottom": 709
+      },
+      {
+        "left": 364,
+        "right": 469,
+        "top": 375,
+        "bottom": 709
+      },
+      {
+        "left": 616,
+        "right": 720,
+        "top": 375,
+        "bottom": 709
+      },
+      {
+        "left": 865,
+        "right": 971,
+        "top": 375,
+        "bottom": 709
+      },
+      {
+        "left": 77,
+        "right": 217,
+        "top": 737,
+        "bottom": 1070
+      },
+      {
+        "left": 357,
+        "right": 466,
+        "top": 737,
+        "bottom": 1068
+      },
+      {
+        "left": 611,
+        "right": 715,
+        "top": 737,
+        "bottom": 1071
+      },
+      {
+        "left": 862,
+        "right": 966,
+        "top": 736,
+        "bottom": 1071
+      },
+      {
+        "left": 78,
+        "right": 220,
+        "top": 1099,
+        "bottom": 1432
+      },
+      {
+        "left": 362,
+        "right": 468,
+        "top": 1099,
+        "bottom": 1432
+      },
+      {
+        "left": 614,
+        "right": 719,
+        "top": 1099,
+        "bottom": 1432
+      },
+      {
+        "left": 865,
+        "right": 970,
+        "top": 1099,
+        "bottom": 1432
+      }
+    ],
+    "sourceOriginsX": [
+      155.52083333333334,
+      406.7708333333333,
+      658.0208333333334,
+      908.9583333333334,
+      155.83333333333334,
+      406.7916666666667,
+      658.1666666666666,
+      908.6666666666666,
+      150.97916666666666,
+      402.7291666666667,
+      653.4375,
+      904.3541666666666,
+      153.8125,
+      405.1875,
+      657.5,
+      908.2291666666666
+    ],
+    "frameSources": [
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png",
+      "sources/sara-base-source-v1.png"
+    ],
+    "frameScales": [
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223,
+      1.4328358208955223
+    ],
+    "copies": [
+      {
+        "target": 1,
+        "sourceSet": "base",
+        "sourceFrame": 0,
+        "fromY": 220
+      },
+      {
+        "target": 2,
+        "sourceSet": "base",
+        "sourceFrame": 0,
+        "fromY": 220
+      },
+      {
+        "target": 3,
+        "sourceSet": "base",
+        "sourceFrame": 0,
+        "fromY": 220
+      },
+      {
+        "target": 4,
+        "sourceSet": "base",
+        "sourceFrame": 0,
+        "fromY": 220
+      },
+      {
+        "target": 5,
+        "sourceSet": "base",
+        "sourceFrame": 0,
+        "fromY": 220
+      },
+      {
+        "target": 6,
+        "sourceSet": "base",
+        "sourceFrame": 0,
+        "fromY": 220
+      },
+      {
+        "target": 7,
+        "sourceSet": "base",
+        "sourceFrame": 0,
+        "fromY": 220
+      }
+    ],
+    "clips": {
+      "idle": {
+        "label": "Idle / Blinzeln",
+        "frames": [
+          0,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          0,
+          0,
+          0
+        ],
+        "frameRate": 4
+      },
+      "walk": {
+        "label": "Laufen",
+        "frames": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "frameRate": 8
+      }
+    },
+    "standingAnchorX": 164.47761194029852
+  },
+  "sets": {
+    "reactions-0": {
+      "frameWidth": 320,
+      "frameHeight": 512,
+      "displayScale": 0.5,
+      "idleVisibleHeight": 480,
+      "soleRow": 495,
+      "origin": {
+        "x": 0.5,
+        "y": 0.96875
+      },
+      "file": "sara-reactions-v1.png",
+      "frames": 18,
+      "columns": 6,
+      "source": "sources/sara-reactions-source-v1.png",
+      "sourceColumns": 6,
+      "sourceRows": 3,
+      "sourceScale": 1.411764705882353,
+      "sourceBounds": [
+        {
+          "left": 122,
+          "right": 225,
+          "top": 11,
+          "bottom": 350
+        },
+        {
+          "left": 354,
+          "right": 456,
+          "top": 11,
+          "bottom": 350
+        },
+        {
+          "left": 577,
+          "right": 684,
+          "top": 11,
+          "bottom": 350
+        },
+        {
+          "left": 801,
+          "right": 907,
+          "top": 11,
+          "bottom": 350
+        },
+        {
+          "left": 1025,
+          "right": 1131,
+          "top": 11,
+          "bottom": 350
+        },
+        {
+          "left": 1247,
+          "right": 1356,
+          "top": 11,
+          "bottom": 350
+        },
+        {
+          "left": 123,
+          "right": 224,
+          "top": 373,
+          "bottom": 712
+        },
+        {
+          "left": 350,
+          "right": 454,
+          "top": 373,
+          "bottom": 712
+        },
+        {
+          "left": 573,
+          "right": 683,
+          "top": 373,
+          "bottom": 712
+        },
+        {
+          "left": 802,
+          "right": 909,
+          "top": 374,
+          "bottom": 712
+        },
+        {
+          "left": 1029,
+          "right": 1136,
+          "top": 373,
+          "bottom": 712
+        },
+        {
+          "left": 1247,
+          "right": 1355,
+          "top": 373,
+          "bottom": 712
+        },
+        {
+          "left": 124,
+          "right": 224,
+          "top": 736,
+          "bottom": 1074
+        },
+        {
+          "left": 350,
+          "right": 455,
+          "top": 736,
+          "bottom": 1074
+        },
+        {
+          "left": 577,
+          "right": 684,
+          "top": 736,
+          "bottom": 1074
+        },
+        {
+          "left": 801,
+          "right": 909,
+          "top": 736,
+          "bottom": 1074
+        },
+        {
+          "left": 1025,
+          "right": 1134,
+          "top": 736,
+          "bottom": 1074
+        },
+        {
+          "left": 1248,
+          "right": 1355,
+          "top": 736,
+          "bottom": 1074
+        }
+      ],
+      "sourceOriginsX": [
+        165.51585820895522,
+        392.8491915422885,
+        620.1200248756219,
+        845.3283582089553,
+        1071.4116915422885,
+        1294.9533582089553,
+        165.55752487562188,
+        394.5366915422885,
+        620.8700248756219,
+        845.4325248756219,
+        1071.2241915422885,
+        1295.620024875622,
+        165.43252487562188,
+        393.9533582089552,
+        620.8908582089553,
+        845.0158582089553,
+        1071.3491915422885,
+        1294.620024875622
+      ],
+      "frameSources": [
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png",
+        "sources/sara-reactions-source-v1.png"
+      ],
+      "frameScales": [
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353,
+        1.411764705882353
+      ],
+      "copies": [
+        {
+          "target": 0,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 0
+        },
+        {
+          "target": 6,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 0
+        },
+        {
+          "target": 12,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 0
+        },
+        {
+          "target": 1,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 2,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 3,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 4,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 5,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 7,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 8,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 9,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 10,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 11,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 13,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 14,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 15,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 16,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 17,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        }
+      ],
+      "clips": {},
+      "standingAnchorX": 164.47761194029852
+    },
+    "contacts-0": {
+      "frameWidth": 320,
+      "frameHeight": 512,
+      "displayScale": 0.5,
+      "idleVisibleHeight": 480,
+      "soleRow": 495,
+      "origin": {
+        "x": 0.5,
+        "y": 0.96875
+      },
+      "file": "sara-contacts-v1.png",
+      "frames": 16,
+      "columns": 4,
+      "source": "sources/sara-contacts-source-v1.png",
+      "sourceColumns": 4,
+      "sourceRows": 4,
+      "sourceScale": 1.4285714285714286,
+      "sourceBounds": [
+        {
+          "left": 109,
+          "right": 210,
+          "top": 11,
+          "bottom": 346
+        },
+        {
+          "left": 341,
+          "right": 457,
+          "top": 15,
+          "bottom": 346
+        },
+        {
+          "left": 580,
+          "right": 720,
+          "top": 48,
+          "bottom": 346
+        },
+        {
+          "left": 829,
+          "right": 996,
+          "top": 82,
+          "bottom": 346
+        },
+        {
+          "left": 53,
+          "right": 236,
+          "top": 444,
+          "bottom": 710
+        },
+        {
+          "left": 314,
+          "right": 493,
+          "top": 445,
+          "bottom": 710
+        },
+        {
+          "left": 576,
+          "right": 751,
+          "top": 444,
+          "bottom": 710
+        },
+        {
+          "left": 829,
+          "right": 1006,
+          "top": 445,
+          "bottom": 710
+        },
+        {
+          "left": 110,
+          "right": 209,
+          "top": 736,
+          "bottom": 1070
+        },
+        {
+          "left": 341,
+          "right": 462,
+          "top": 742,
+          "bottom": 1070
+        },
+        {
+          "left": 585,
+          "right": 723,
+          "top": 783,
+          "bottom": 1070
+        },
+        {
+          "left": 828,
+          "right": 1000,
+          "top": 824,
+          "bottom": 1070
+        },
+        {
+          "left": 58,
+          "right": 241,
+          "top": 1156,
+          "bottom": 1403
+        },
+        {
+          "left": 323,
+          "right": 499,
+          "top": 1158,
+          "bottom": 1403
+        },
+        {
+          "left": 578,
+          "right": 756,
+          "top": 1158,
+          "bottom": 1403
+        },
+        {
+          "left": 830,
+          "right": 1010,
+          "top": 1158,
+          "bottom": 1403
+        }
+      ],
+      "sourceOriginsX": [
+        151.17817164179104,
+        411.3448383084577,
+        668.0740049751244,
+        912.0996671907945,
+        146.96125729808696,
+        403.81308398801156,
+        661.8320134301728,
+        915.5239368082966,
+        151.55317164179104,
+        413.26150497512435,
+        654.8240049751244,
+        913.965271031337,
+        149.61344364582604,
+        407.1751718210347,
+        664.7749972320137,
+        918.1035952436731
+      ],
+      "frameSources": [
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v2.png",
+        "sources/sara-contacts-source-v2.png",
+        "sources/sara-contacts-source-v2.png",
+        "sources/sara-contacts-source-v2.png",
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v1.png",
+        "sources/sara-contacts-source-v2.png",
+        "sources/sara-contacts-source-v2.png",
+        "sources/sara-contacts-source-v2.png",
+        "sources/sara-contacts-source-v2.png"
+      ],
+      "frameScales": [
+        1.4285714285714286,
+        1.4285714285714286,
+        1.4285714285714286,
+        1.4285714285714286,
+        1.4076246334310851,
+        1.4076246334310851,
+        1.4076246334310851,
+        1.4076246334310851,
+        1.4285714285714286,
+        1.4285714285714286,
+        1.4285714285714286,
+        1.4285714285714286,
+        1.4076246334310851,
+        1.4076246334310851,
+        1.4076246334310851,
+        1.4076246334310851
+      ],
+      "copies": [
+        {
+          "target": 0,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 0
+        },
+        {
+          "target": 8,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 0
+        }
+      ],
+      "clips": {},
+      "standingAnchorX": 164.47761194029852
+    },
+    "actions-0": {
+      "frameWidth": 320,
+      "frameHeight": 512,
+      "displayScale": 0.5,
+      "idleVisibleHeight": 480,
+      "soleRow": 495,
+      "origin": {
+        "x": 0.5,
+        "y": 0.96875
+      },
+      "file": "sara-actions-v1.png",
+      "frames": 12,
+      "columns": 4,
+      "source": "sources/sara-actions-source-v3.png",
+      "sourceColumns": 4,
+      "sourceRows": 3,
+      "sourceScale": 1.2151898734177216,
+      "sourceBounds": [
+        {
+          "left": 101,
+          "right": 235,
+          "top": 54,
+          "bottom": 448
+        },
+        {
+          "left": 373,
+          "right": 506,
+          "top": 54,
+          "bottom": 448
+        },
+        {
+          "left": 644,
+          "right": 778,
+          "top": 54,
+          "bottom": 448
+        },
+        {
+          "left": 916,
+          "right": 1049,
+          "top": 54,
+          "bottom": 448
+        },
+        {
+          "left": 100,
+          "right": 234,
+          "top": 536,
+          "bottom": 931
+        },
+        {
+          "left": 373,
+          "right": 506,
+          "top": 537,
+          "bottom": 931
+        },
+        {
+          "left": 645,
+          "right": 778,
+          "top": 537,
+          "bottom": 931
+        },
+        {
+          "left": 916,
+          "right": 1049,
+          "top": 536,
+          "bottom": 931
+        },
+        {
+          "left": 66,
+          "right": 234,
+          "top": 1019,
+          "bottom": 1414
+        },
+        {
+          "left": 315,
+          "right": 515,
+          "top": 932,
+          "bottom": 1359
+        },
+        {
+          "left": 599,
+          "right": 778,
+          "top": 1020,
+          "bottom": 1414
+        },
+        {
+          "left": 916,
+          "right": 1049,
+          "top": 1019,
+          "bottom": 1414
+        }
+      ],
+      "sourceOriginsX": [
+        152.63672707889125,
+        424.1367270788912,
+        696.0652985074627,
+        967.4938699360341,
+        152.60101279317695,
+        424.33315565031984,
+        695.7617270788912,
+        967.351012793177,
+        152.5831556503198,
+        429.535447761194,
+        695.8867270788912,
+        967.5652985074627
+      ],
+      "frameSources": [
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v4.png",
+        "sources/sara-actions-source-v3.png",
+        "sources/sara-actions-source-v3.png"
+      ],
+      "frameScales": [
+        1.2151898734177216,
+        1.2151898734177216,
+        1.2151898734177216,
+        1.2151898734177216,
+        1.2151898734177216,
+        1.2151898734177216,
+        1.2151898734177216,
+        1.2151898734177216,
+        1.2151898734177216,
+        1.1294117647058823,
+        1.2151898734177216,
+        1.2151898734177216
+      ],
+      "copies": [
+        {
+          "target": 6,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 0
+        },
+        {
+          "target": 11,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 0
+        },
+        {
+          "target": 0,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 1,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 2,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 3,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 4,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 5,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 7,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 8,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 9,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 10,
+          "sourceSet": "base",
+          "sourceFrame": 0,
+          "fromY": 360
+        },
+        {
+          "target": 0,
+          "sourceSet": "reactions",
+          "sourceFrame": 17,
+          "fromY": 0
+        }
+      ],
+      "clips": {},
+      "standingAnchorX": 164.47761194029852
+    }
+  },
+  "clips": {
+    "calm": {
+      "set": "reactions-0",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "frameRate": 7,
+      "holdLast": true
+    },
+    "annoyed": {
+      "set": "reactions-0",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "frameRate": 7,
+      "holdLast": true
+    },
+    "angry": {
+      "set": "reactions-0",
+      "frames": [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "frameRate": 7,
+      "holdLast": true
+    },
+    "head": {
+      "set": "contacts-0",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        5,
+        4,
+        5,
+        6,
+        5,
+        4,
+        5,
+        6,
+        5,
+        4,
+        7
+      ],
+      "frameRate": 6,
+      "holdLast": true
+    },
+    "belly": {
+      "set": "contacts-0",
+      "frames": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        13,
+        12,
+        13,
+        14,
+        13,
+        12,
+        13,
+        14,
+        13,
+        12,
+        15
+      ],
+      "frameRate": 6,
+      "holdLast": true
+    },
+    "sulk": {
+      "set": "actions-0",
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "frameRate": 3,
+      "holdLast": true
+    },
+    "switch": {
+      "set": "actions-0",
+      "frames": [
+        6,
+        7,
+        8,
+        9,
+        9,
+        10,
+        11,
+        6
+      ],
+      "frameRate": 10,
+      "holdLast": true
+    }
+  },
+  "contacts": {
+    "head": {
+      "gap": 70,
+      "restingFrame": 7
+    },
+    "belly": {
+      "gap": 53,
+      "restingFrame": 15
+    }
+  },
+  "press": {
+    "frame": 9,
+    "handX": -70,
+    "handY": -169
+  }
+}

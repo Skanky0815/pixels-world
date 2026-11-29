@@ -24,6 +24,7 @@ for (const room of rooms)
     assert.deepEqual(room.spawn, before.spawn);
     assert.deepEqual(
       room.platforms.map(({ id, bounds }) => ({ id, bounds })),
+      // eslint-disable-next-line complexity -- Die freigegebenen einzelnen Geometrieausnahmen werden gegen die unveränderliche Baseline eingeordnet.
       before.platforms.map(({ id, bounds }: { id: string; bounds: { y: number } }) => ({
         id,
         // Freigegebene Türkorrektur: nur dieses Regal samt Inhalt steigt um 32 Pixel.

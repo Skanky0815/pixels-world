@@ -1,42 +1,23 @@
 # Sara · Spielanimationen
 
-Sara bleibt mit Brille, Pferdeschwanz, dunklem Hoodie, Jeans und Stiefeln
-wiedererkennbar. Sie ist 240 Spielpixel hoch; Pixel bleibt 60 hoch und reicht
-ungefähr bis zum Knie. Maßstab, Palette und Anker folgen dem verbindlichen
-[Grafikstandard](../visual-standard.md).
+Das [einheitlich neu gerenderte Set](unified-v1/README.md) ist die aktuelle
+Spiel- und Vorschaugrafik. Alle neun Abläufe stammen aus einer gemeinsamen
+Sara-Vorlage: Idle, Laufen, entspannt/genervt/wütend reagieren, Kopfstreicheln,
+Bauchkraulen, Sauerbleiben und Licht einschalten. Insgesamt 62 Posen teilen
+Gesicht, Palette, Proportionen, Zellgeometrie und feste Anker.
 
-## Aktueller Spielstand
+Sara bleibt mit Brille, grünem Blick, Pferdeschwanz, dunklem Hoodie, Jeans und
+Boots wiedererkennbar. Sie ist 240 Spielpixel hoch; Pixel bleibt 60 hoch.
+Rico hat das einheitliche Set am 29.11.2026 lokal freigegeben; der historische
+[Grafikstandard](../visual-standard.md) liefert die gestalterische Grundlage.
 
-Die [erweiterten Atlanten](inbetweens-v1/README.md) enthalten Idle, acht Laufposen,
-Reaktionen sowie Kopfstreicheln, Bauchkraulen und Sauerbleiben. Idle und die vier
-angefragten Reaktions-/Abschlussabläufe haben jeweils drei zusätzliche echte
-Zeichnungen. Quellen, vollständige Prompts und Exportregeln sind in der Familie
-dokumentiert; Export: `node tools/assets/prepare-sara-inbetweens.mjs`.
+`/animation-compare.html` zeigt alle aktuellen Abläufe mit gemeinsamer
+Idle-Referenz, Spiegelung, Größenwahl, Pause und Einzelschritt sowie Kontakt zu
+Pixel. Die Porträtvorschau bleibt unter `/portrait-preview.html` erreichbar.
 
-Die [vier Lichtschalterposen](switch-v1/README.md) ergänzen den Eintritt: Sara hält
-am Schalter, greift hin, drückt und nimmt den Arm zurück. Sie bleiben unverändert.
-
-Reaktionen laufen einmalig und halten ihre Endpose auch während der folgenden
-Charmephase. Der endgültige Erfolg startet Kopf- oder Bauchstreicheln passend zu
-Pixels tatsächlicher Haltung; Misserfolg startet Sauerbleiben. Fußanker und
-Kontaktabstände sind unabhängig von Punkten, Kollisionen und Dialogauswahl.
-Pause und reduzierte Bewegung bleiben über die bestehenden Spieladapter geregelt.
-
-## Vorschau
-
-`/animation-compare.html` zeigt die aktuellen Produktionsgrafiken mit Idle-Referenz,
-Spiegelung, Größenwahl, Pause und Einzelschritt. Die gemeinsame Ansicht zeigt
-Charme mit auswählbarer Sauerstufe, Kontaktposen und Ballspiel. Die eigenständige
-Porträtvorschau bleibt unter `/portrait-preview.html` erreichbar.
-
-## Quellen und frühere Exporte
-
+Quellen, Prompts, reproduzierbarer Export und Prüfvertrag stehen bei der
+[neuen Familie](unified-v1/README.md). Früher freigegebene
 [Proportionen](overhaul-proportions-v2/README.md) und
-[Produktionsprompts](production-v1/generation-prompts.md) dokumentieren die
-Ausgangszeichnungen. Die früheren v1-Exporte dienen als reproduzierbare Eingabe
-für die erweiterten Atlanten. Das Spiel lädt die aktuellen Erweiterungen.
-
-`reference-v4/`, `animation-v1/` und `ending-v1/` bewahren frühere Figurenstände mit
-[Animationsprompts](animation-v1/generation-prompts-v1.md) und
-[Abschlussprompts](ending-v1/generation-prompts-v1.md). Diese kleinen alten
-Sprite-Sheets sind keine Laufzeitgrafiken mehr.
+[Produktionsquellen](production-v1/README.md) bleiben als historische Referenzen
+erhalten. Die zwischenzeitlichen gemischten Erweiterungs-/Schalterexporte sind
+abgelöst und aus dem aktiven Projekt entfernt.

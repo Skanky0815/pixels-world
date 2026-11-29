@@ -17,7 +17,7 @@ export const SARA_ENDINGS = {
   sulk: {
     key: 'sara-ending-sulk',
     label: 'Nicht versöhnt · Sauer bleiben',
-    frames: [12, 16, 17, 18, 18, 18, 15, 15, 15],
+    frames: [12, 16, 17, 18, 14, 15, 15, 15, 15],
     frameRate: 3,
     gap: 64,
   },

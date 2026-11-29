@@ -75,6 +75,7 @@ export function paintCeilingLight(
 }
 
 /** The plate sits beside the door jamb at Sara's fingertip height, mirrored for left entry. */
+// eslint-disable-next-line max-lines-per-function -- Schaltergeometrie und die gemeinsame Türplatzierung werden als eine Dekoration angelegt.
 export function drawWallSwitch(scene: Phaser.Scene, room: RoomDefinition) {
   const { x, width } = homecomingSwitch(
     room.width,

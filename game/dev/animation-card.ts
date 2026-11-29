@@ -11,7 +11,6 @@ export function previewSelect(label: string, choices: readonly (readonly [string
   return select;
 }
 
-// eslint-disable-next-line max-lines-per-function -- Canvas und Kontext werden als gemeinsame Zeichenfläche angelegt.
 export function previewCanvas(card: HTMLElement) {
   const canvas = document.createElement('canvas');
 
@@ -86,6 +85,7 @@ export function createAnimationCard(host: Element, figure: AnimationFigure, art:
     canvas.dataset.frame = String(sample.frame);
     canvas.dataset.texture = sample.texture;
   };
+
   const reset = () => {
     clock.reset();
     draw();

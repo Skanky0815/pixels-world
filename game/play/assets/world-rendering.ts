@@ -19,8 +19,8 @@ import interactionData from '../../../assets/pixel/overhaul-pilot-v1/interaction
 import interactionUrl from '../../../assets/pixel/overhaul-pilot-v1/interactions-v1.png?url';
 import charmData from '../../../assets/pixel/overhaul-pilot-v1/charm-metadata-v1.json';
 import charmUrl from '../../../assets/pixel/overhaul-pilot-v1/charm-v1.png?url';
-import saraAnimationData from '../../../assets/sara/inbetweens-v1/metadata-v1.json';
-import saraUrl from '../../../assets/sara/inbetweens-v1/sara-idle-walk-v2.png?url';
+import saraAnimationData from '../../../assets/sara/unified-v1/metadata-v1.json';
+import saraUrl from '../../../assets/sara/unified-v1/sara-base-v1.png?url';
 import {
   saraEndingFrame,
   saraSwitchFrame,

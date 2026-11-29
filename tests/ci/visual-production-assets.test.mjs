@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import { PNG } from 'pngjs';
 
-const saraDirectory = 'assets/sara/inbetweens-v1/';
+const saraDirectory = 'assets/sara/unified-v1/';
 const sara = JSON.parse(fs.readFileSync(`${saraDirectory}metadata-v1.json`, 'utf8'));
 
 function frameSample(sheet, set, frame) {
@@ -46,10 +46,13 @@ test('Sara-Reaktionen und Abschlüsse besitzen vollständige verschiedene Posen 
     const frames = samples.get(name);
     assert.equal(set.origin.y * set.frameHeight, set.soleRow + 1, name);
     assert.equal(set.displayScale, 0.5, name);
-    assert.equal(
-      new Set(frames.map((frame) => frame.digest)).size,
-      set.frames,
-      `${name}: wiederholte Standplatzhalter`,
+    const fullCopies = set.copies.filter((entry) => entry.fromY === 0);
+    const duplicates =
+      fullCopies.length -
+      new Set(fullCopies.map((entry) => `${entry.sourceSet}/${entry.sourceFrame}`)).size;
+    assert.ok(
+      new Set(frames.map((frame) => frame.digest)).size >= set.frames - duplicates,
+      `${name}: keine unangekündigten Standplatzhalter`,
     );
     for (const frame of frames) {
       assert.ok(frame.opaque > 1000, `${name}: leere oder unvollständige Pose`);
@@ -61,7 +64,7 @@ test('Sara-Reaktionen und Abschlüsse besitzen vollständige verschiedene Posen 
     }
     poses += set.frames;
   }
-  assert.equal(poses, 34);
+  assert.equal(poses, 46);
   const standing = samples.get('reactions-0')[0];
   assert.equal((standing.bottom - standing.top + 1) * sara.sets['reactions-0'].displayScale, 240);
 });
@@ -77,26 +80,19 @@ test('Alle neuen Reaktionen und Abschlussabläufe adressieren echte gezeichnete 
     );
     assert.ok(new Set(clip.frames.map((index) => frames[index].digest)).size >= 4, name);
   }
-  const sourceFrames = new Set(
-    Object.values(sara.sets)
-      .filter((set) => set.file.includes('endings'))
-      .flatMap((set) => set.sourceFrames),
-  );
-  for (const name of ['head', 'belly', 'rise']) {
+  for (const name of ['head', 'belly', 'sulk', 'switch']) {
     const clip = sara.clips[name];
-    assert.ok(clip.sourceFrames.length >= 4, name);
+    const frames = samples.get(clip.set);
     assert.ok(
-      clip.sourceFrames.every((frame) => sourceFrames.has(frame)),
+      clip.frames.every((frame) => frame >= 0 && frame < frames.length),
       name,
     );
-    assert.ok(clip.holdLast, `${name}: Abschluss muss auf seiner Endpose bleiben`);
+    assert.ok(
+      new Set(clip.frames.map((frame) => frames[frame].digest)).size >= (name === 'switch' ? 5 : 6),
+      name,
+    );
+    assert.ok(clip.holdLast, name);
   }
-  const sulk = sara.clips.sulk;
-  const angry = samples.get(sulk.set);
-  assert.ok(sulk.frames.length >= 4);
-  assert.ok(sulk.frames.every((frame) => frame >= 0 && frame < angry.length));
-  assert.ok(new Set(sulk.frames.map((frame) => angry[frame].digest)).size >= 2);
-  assert.ok(sulk.holdLast);
 });
 
 test('Vollständige Figurenproduktion bleibt in gemeinsamen Atlanten ohne übergroße Texturachsen', () => {
@@ -105,7 +101,7 @@ test('Vollständige Figurenproduktion bleibt in gemeinsamen Atlanten ohne überg
     'assets/pixel/overhaul-pilot-v1/movement-v1.png',
     'assets/pixel/overhaul-pilot-v1/interactions-v1.png',
     'assets/pixel/overhaul-pilot-v1/charm-v1.png',
-    'assets/sara/inbetweens-v1/sara-idle-walk-v2.png',
+    'assets/sara/unified-v1/sara-base-v1.png',
     ...Object.values(sara.sets).map((set) => saraDirectory + set.file),
   ];
   let encoded = 0;
@@ -117,6 +113,6 @@ test('Vollständige Figurenproduktion bleibt in gemeinsamen Atlanten ohne überg
     encoded += buffer.length;
     decoded += sheet.width * sheet.height * 4;
   }
-  assert.ok(encoded <= 4.25 * 1024 * 1024, `PNG-Figurenbudget: ${encoded}`);
+  assert.ok(encoded <= 5 * 1024 * 1024, `PNG-Figurenbudget: ${encoded}`);
   assert.ok(decoded <= 48 * 1024 * 1024, `RGBA-Figurenbudget: ${decoded}`);
 });

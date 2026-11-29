@@ -45,6 +45,7 @@ function tick(time: number) {
   const delta = time - lastTime;
 
   lastTime = time;
+
   if (!document.hidden) comparisons.forEach((comparison) => comparison.draw(delta));
   frame = requestAnimationFrame(tick);
 }

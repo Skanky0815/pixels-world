@@ -8,6 +8,7 @@ export class LaundryArt {
   readonly root: Phaser.GameObjects.Container;
   private readonly image: Phaser.GameObjects.Image;
 
+  // eslint-disable-next-line max-lines-per-function -- Bild, Maßstab und Container teilen denselben physischen Bodenanker.
   constructor(
     scene: Phaser.Scene,
     private readonly appearance: LaundryAppearance,

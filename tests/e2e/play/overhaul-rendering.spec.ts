@@ -120,7 +120,7 @@ test('Neue Sara bleibt bei Desktop, Tablet und Mobile mit Dialog im Bild', async
   );
 
   expect((await state(page)).sara.texture).toBe('sara-reactions-v2');
-  expect((await state(page)).sara.displayHeight).toBe(272);
+  expect((await state(page)).sara.displayHeight).toBe(256);
   expect((await state(page)).sara.soleY).toBe(486);
   expect((await state(page)).pixel.visualY).toBe(486);
   await page.screenshot({ path: test.info().outputPath('foreground-sara-dialogue.png') });

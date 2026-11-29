@@ -1,4 +1,7 @@
-# Sara · neuer Proportionsentwurf
+# Sara · früher freigegebene Proportionen
+
+Historische Identitäts- und Größenreferenz. Die aktuelle einheitliche
+[Neuproduktion](../unified-v1/README.md) ersetzt diese Laufzeitgrafiken.
 
 Standentwurf für den gemeinsamen Grafikpiloten, nach dem Größenvergleich mit
 Pixel auf Kniehöhe: relativ kleinerer Kopf und längere Beine, erhaltene Brille,

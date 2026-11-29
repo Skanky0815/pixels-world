@@ -55,7 +55,7 @@ test('Sonnenuntergang dauert bis Saras Auftritt und hält mit der Zielaktion bei
     (s) => s.homecoming.switchProgress !== null && s.homecoming.switchProgress >= 0.5,
   );
   expect((await state(page)).sara.texture).toBe('sara-switch-v1');
-  expect((await state(page)).sara.frame).toBe(2);
+  expect((await state(page)).sara.frame).toBe(9);
   await page.screenshot({ path: test.info().outputPath('sara-lichtschalter.png') });
   await page.clock.runFor(600);
   expect((await state(page)).lighting!.ceiling).toBe(1);

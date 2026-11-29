@@ -1,10 +1,10 @@
 import type { Page } from '@playwright/test';
 import { test, expect } from '../support/support';
-import base from '../../../assets/pixel/overhaul-pilot-v1/metadata-v1.json';
-import movement from '../../../assets/pixel/overhaul-pilot-v1/movement-metadata-v1.json';
-import interactions from '../../../assets/pixel/overhaul-pilot-v1/interactions-metadata-v1.json';
-import charm from '../../../assets/pixel/overhaul-pilot-v1/charm-metadata-v1.json';
-import saraData from '../../../assets/sara/inbetweens-v1/metadata-v1.json';
+import base from '../../../assets/pixel/overhaul-pilot-v1/metadata-v1.json' with { type: 'json' };
+import movement from '../../../assets/pixel/overhaul-pilot-v1/movement-metadata-v1.json' with { type: 'json' };
+import interactions from '../../../assets/pixel/overhaul-pilot-v1/interactions-metadata-v1.json' with { type: 'json' };
+import charm from '../../../assets/pixel/overhaul-pilot-v1/charm-metadata-v1.json' with { type: 'json' };
+import saraData from '../../../assets/sara/unified-v1/metadata-v1.json' with { type: 'json' };
 const sara = saraData.base;
 
 async function openViewer(page: Page) {
@@ -13,9 +13,9 @@ async function openViewer(page: Page) {
   await page.clock.runFor(32);
 }
 
-// eslint-disable-next-line max-lines-per-function -- Alle aktuellen Atlasclips werden durch Auswahl und Einzelbild-Bedienung geprüft.
 test('DEV-Vorschau zeigt aktuelle Produktionsclips einschließlich Lichtschalter', async ({
   page,
+  // eslint-disable-next-line max-lines-per-function -- Die Auswahl und Einzelbildsteuerung werden gemeinsam über die aktuellen Produktionsclips bedient.
 }) => {
   await openViewer(page);
   await page.locator('#pause').click();
@@ -27,6 +27,7 @@ test('DEV-Vorschau zeigt aktuelle Produktionsclips einschließlich Lichtschalter
       .locator('option')
       .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value)),
   ).toEqual(Object.keys(clips));
+
   for (const [key, clip] of Object.entries(clips)) {
     await select.selectOption(key);
     await expect(page.locator('[data-character=pixel] canvas')).toHaveAttribute(
@@ -39,6 +40,7 @@ test('DEV-Vorschau zeigt aktuelle Produktionsclips einschließlich Lichtschalter
       String(clip.frames[1 % clip.frames.length]),
     );
   }
+
   await page.getByLabel('Sara-Animation', { exact: true }).selectOption('walk');
   await expect(page.locator('[data-character=sara] canvas')).toHaveAttribute(
     'data-frame',
@@ -50,13 +52,14 @@ test('DEV-Vorschau zeigt aktuelle Produktionsclips einschließlich Lichtschalter
     'sara-switch-v1',
   );
   await page.getByRole('button', { name: 'Sara ein Frame weiter', exact: true }).click();
-  await expect(page.locator('[data-character=sara] canvas')).toHaveAttribute('data-frame', '1');
+  await expect(page.locator('[data-character=sara] canvas')).toHaveAttribute('data-frame', '7');
   await expect(page.locator('.figures article')).toHaveCount(2);
 });
 
 // eslint-disable-next-line max-lines-per-function -- Pause, unabhängige Größen und schmale Darstellung bilden denselben Bedienablauf.
 test('DEV-Vorschauen bleiben unabhängig und passen auf schmale Bildschirme', async ({ page }) => {
   await openViewer(page);
+  await page.getByLabel('Pixel-Animation', { exact: true }).selectOption('walk');
   await page.getByLabel('Sara-Animation', { exact: true }).selectOption('walk');
   await page.getByRole('button', { name: 'Pixel pausieren', exact: true }).click();
   const pixel = page.locator('[data-character=pixel] output');
@@ -85,6 +88,7 @@ test('DEV-Vorschauen bleiben unabhängig und passen auf schmale Bildschirme', as
 test('DEV-Seiten teilen Seitenrahmen und vollständige Navigation', async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 1000 });
+
     for (const path of ['animation-compare', 'interactable-playground', 'portrait-preview']) {
       await page.goto(`http://127.0.0.1:4176/${path}.html`);
       const nav = page.getByRole('navigation', { name: 'DEV-Modus', exact: true });
@@ -105,6 +109,7 @@ test('DEV-Seiten teilen Seitenrahmen und vollständige Navigation', async ({ pag
 
 test('Gemeinsame Vorschau enthält Charme, Abschlussposen und vollständige Ballspielzeit', async ({
   page,
+  // eslint-disable-next-line max-lines-per-function -- Die Auswahl und Einzelbildsteuerung werden gemeinsam über die aktuellen Produktionsclips bedient.
 }) => {
   await openViewer(page);
   await page.locator('#pause').click();
@@ -123,6 +128,7 @@ test('Gemeinsame Vorschau enthält Charme, Abschlussposen und vollständige Ball
     await select.selectOption(value);
     await expect(scene.locator('output')).not.toBeEmpty();
   }
+
   await expect(scene.locator('output')).toContainText('/ 8400 ms');
   await scene.getByRole('checkbox').check();
   await expect(scene.getByRole('checkbox')).toBeChecked();

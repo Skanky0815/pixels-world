@@ -24,6 +24,7 @@ export interface Lighting {
   ceiling: number;
 }
 
+// eslint-disable-next-line max-lines-per-function -- Alle Standardwerte des gemeinsamen Lichtzustands stehen in einer vollständigen Initialisierung.
 export function defaultLighting(): Lighting {
   return {
     mode: 'day',

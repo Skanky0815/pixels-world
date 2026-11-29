@@ -3,7 +3,7 @@ import { returnToMenu } from '../support/pause-support';
 import type { Difficulty } from '../../../game/play/content/difficulty';
 import { test, expect, waitForGame, introAction } from '../support/support';
 import { observe, until, move } from './kitchen-support';
-import saraProduction from '../../../assets/sara/production-v1/metadata-v1.json' with { type: 'json' };
+import saraProduction from '../../../assets/sara/unified-v1/metadata-v1.json' with { type: 'json' };
 import type { Page } from '@playwright/test';
 
 async function study(page: Page, difficulty: Difficulty = 'normal') {
