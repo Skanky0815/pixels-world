@@ -105,9 +105,9 @@ node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-
 
 ## Illustriertes Banner
 
-README (`assets/banner.png`), Landingpage (komprimierter JPEG-Export) und Linkvorschau verwenden dasselbe freigegebene Motiv. Es ist eigenständige Key Art und keine Spielaufnahme. Unverändertes Original, vollständige Prompts, Referenzen und Exportanleitung stehen unter [banner-chase-v1](../marketing/banner-chase-v1/README.md).
+README, Landingpage und Linkvorschau verwenden dasselbe zentrale `assets/banner.png` (1800 × 600 Pixel). Es ist mit der integrierten Bildgenerierung erstellte Key Art: Sara versucht Pixel im Wohnzimmer bei Abenddämmerung zu fangen. Keine Spielaufnahme. Die Titelgrafik wurde auf die Ausgabegröße verkleinert, damit sie unter der bestehenden PWA-Cachegrenze bleibt. Es gibt keine zusätzlichen Motivkopien oder Entwurfsbilder im Repository.
 
-Nach einer Banneränderung `node tools/assets/prepare-social-card.mjs` ausführen. Die Spielaufnahme-Pipeline besitzt kein Bannerziel mehr.
+Nach einer Änderung von `assets/banner.png` die Linkkarte mit `node tools/assets/prepare-social-card.mjs` erneuern. Die Spielaufnahme-Pipeline besitzt kein Bannerziel mehr.
 
 `--only` nimmt eine kommaseparierte Auswahl aus `living-room`, `kitchen`,
 `bedroom`, `study`, `pixel-and-sara` und `album` auf. `--room` wählt

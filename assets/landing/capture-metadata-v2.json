@@ -181,9 +181,9 @@
     "file": "public/social/pixels-world.png",
     "width": 1200,
     "height": 630,
-    "sha256": "c875374c1db8a45f360c3abc10becb413b190ad6387114629296eeb206e77763",
+    "sha256": "3313be3864ca7a09655ccf4381dda537ee51a53510eab723c317b17e0ffbc9bf",
     "sourceBanner": "assets/banner.png",
-    "sourceBannerSha256": "f015dafd3f6e001ebce6cffb36e17a4cb050ac78128340e17ad5ac812d5b3148",
+    "sourceBannerSha256": "aaee1a7e11b557b95029e80be06e77655179d2be62e4e64f55682b079dea5dc4",
     "export": "node tools/assets/prepare-social-card.mjs",
     "composition": "Complete illustrated banner in HTML/CSS card; separate tagline, not a gameplay screenshot"
   },
