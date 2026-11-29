@@ -61,15 +61,29 @@ async function installVisualFault(page: Page) {
         // eslint-disable-next-line max-lines-per-function -- Nur die eindeutig identifizierten Sprite-Sheets werden beim tatsächlichen Zeichnen verändert.
         apply(draw, context, args) {
           const image = args[0] as HTMLImageElement;
-          const target = kind === 'missing-sara' ? [384, 192] : [160, 160];
+          const sizes =
+            kind === 'missing-sara'
+              ? [
+                  [1536, 1728],
+                  [1280, 1632],
+                  [1280, 1088],
+                ]
+              : [
+                  [480, 480],
+                  [768, 576],
+                  [768, 960],
+                ];
 
-          if (image.width !== target[0] || image.height !== target[1])
+          // Decode-/Kontur-Canvas kopiert mit drei Argumenten; nur echte Framezeichnungen stören.
+          if (
+            args.length !== 9 ||
+            !sizes.some(([width, height]) => image.width === width && image.height === height)
+          )
             return Reflect.apply(draw, context, args);
           draws++;
 
           if (kind === 'missing-sara') return;
 
-          if (args.length !== 9) throw new Error('Sprite-Zeichenaufruf für Fehlerprobe unerwartet');
           args[7] *= 1.35;
           args[8] *= 1.35;
 

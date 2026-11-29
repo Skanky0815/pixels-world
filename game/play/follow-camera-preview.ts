@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { followsPixel, DESKTOP_FOLLOW_ZOOM } from './camera-mode';
 import { SARA_SPRITE } from './actors/sara-animations';
 import { characterRendering } from './assets/character-rendering';
+import { floorActorY } from './assets/floor-projection';
 
 function actorFrameHeight() {
   const sara = characterRendering()?.sara ?? SARA_SPRITE;
@@ -9,11 +10,27 @@ function actorFrameHeight() {
   return sara.frameHeight * sara.scale;
 }
 
-function actorFollowOffset(target: Phaser.Physics.Arcade.Sprite, floorY: number) {
+// eslint-disable-next-line max-lines-per-function -- Figurenmitte, stabile Standposition und gemessene Overlayreserve bestimmen denselben Folgepunkt.
+function actorFollowOffset(
+  scene: Phaser.Scene,
+  target: Phaser.Physics.Arcade.Sprite,
+  floorY: number,
+) {
   const sara = characterRendering()?.sara;
   const dialogue = document.querySelector('.mobile-dialogue:not([hidden])');
 
-  return sara && dialogue ? target.y - floorY + sara.visibleHeight / 2 : 0;
+  const centered =
+    sara && dialogue ? target.y - floorY + sara.visibleHeight / 2 : target.y - Math.round(target.y);
+
+  if (!dialogue || !followsPixel() || !matchMedia('(max-aspect-ratio: 1/1)').matches)
+    return centered;
+  const camera = scene.cameras.main;
+  const bottom = floorY + (sara ? actorFrameHeight() * (1 - sara.origin.y) : 0);
+
+  return Math.min(
+    centered,
+    target.y - bottom + camera.height / camera.zoom / 2 - overlayReserve(scene),
+  );
 }
 
 // eslint-disable-next-line max-lines-per-function -- Größen- und Overlaywechsel teilen denselben Kamera-Refresh und Shutdown.
@@ -22,9 +39,10 @@ export function installFollowCamera(
   target: Phaser.Physics.Arcade.Sprite,
   floorY: number,
 ) {
-  const refresh = () => refreshCamera(scene, target, floorY);
+  const visibleFloor = characterRendering() ? floorActorY(floorY, floorY) : floorY;
+  const refresh = () => refreshCamera(scene, target, visibleFloor);
   const frameActors = () => {
-    scene.cameras.main.followOffset.y = actorFollowOffset(target, floorY);
+    scene.cameras.main.followOffset.y = actorFollowOffset(scene, target, visibleFloor);
   };
 
   refresh();
@@ -130,7 +148,14 @@ function refreshCamera(scene: Phaser.Scene, target: Phaser.Physics.Arcade.Sprite
   camera.setDeadzone();
 
   if (followsPixel()) {
-    camera.startFollow(target, true, 1, 1, padding.offsetX, actorFollowOffset(target, floorY));
+    camera.startFollow(
+      target,
+      true,
+      1,
+      1,
+      padding.offsetX,
+      actorFollowOffset(scene, target, floorY),
+    );
 
     // Small standing corrections must not drag the entire phone view along.
     if (short) camera.setDeadzone(4, 4);
@@ -153,18 +178,34 @@ function cameraMargins(scene: Phaser.Scene) {
 }
 
 /** Keep the floor actors above portrait announcements without reducing the viewport. */
-// eslint-disable-next-line max-lines-per-function -- Overlayreserve und vorhandener Bodenabstand werden einmal in Weltkoordinaten umgerechnet.
 function portraitBottom(scene: Phaser.Scene, floorY: number) {
-  if (!followsPixel() || !matchMedia('(aspect-ratio < 1/1)').matches) return 0;
-  const canvas = scene.game.canvas;
-  const main = canvas.closest('main');
-  const reserve = main
-    ? parseFloat(getComputedStyle(main).getPropertyValue('--overlay-scene-bottom'))
-    : 0;
+  if (!followsPixel() || !matchMedia('(max-aspect-ratio: 1/1)').matches) return 0;
+  const sara = characterRendering()?.sara;
+  const padding = sara ? actorFrameHeight() * (1 - sara.origin.y) : 0;
 
   return Math.max(
     0,
-    ((reserve || 0) * scene.scale.height) / canvas.clientHeight -
-      (scene.physics.world.bounds.height - floorY),
+    overlayReserve(scene) + padding - (scene.physics.world.bounds.height - floorY),
   );
+}
+
+function overlayReserve(scene: Phaser.Scene) {
+  const canvas = scene.game.canvas;
+
+  return (sceneBottom(canvas) * scene.scale.height) / canvas.clientHeight / scene.cameras.main.zoom;
+}
+
+// eslint-disable-next-line max-lines-per-function -- Das sichtbare Banner liefert die tatsächliche freie Fläche; ohne Banner gilt die gemeinsame vorsorgliche Reserve.
+function sceneBottom(canvas: HTMLCanvasElement) {
+  const main = canvas.closest('main');
+
+  if (!main) return 0;
+  const style = getComputedStyle(main);
+  const banner = main.querySelector('.album-banner')?.getBoundingClientRect();
+
+  return banner?.height
+    ? canvas.getBoundingClientRect().bottom -
+        banner.top +
+        parseFloat(style.getPropertyValue('--overlay-gap'))
+    : parseFloat(style.getPropertyValue('--overlay-scene-bottom')) || 0;
 }

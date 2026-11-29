@@ -1,76 +1,43 @@
-/** Reuse bundled game PNGs; undiscovered entries never render an image element. */
-export const ALBUM_ART: Readonly<Record<string, string>> = {
-  'picture-poster-space': new URL(
-    '../../../assets/objects/study/study-poster-space.png',
-    import.meta.url,
-  ).href,
-  'picture-poster-arcade': new URL(
-    '../../../assets/objects/study/study-poster-arcade.png',
-    import.meta.url,
-  ).href,
-  'study-paper': new URL('../../../assets/objects/study/study-paper-stacked.png', import.meta.url)
-    .href,
-  'study-pen-cup': new URL('../../../assets/objects/study/study-pen-cup.png', import.meta.url).href,
-  'favorite-ball': new URL(
-    '../../../assets/objects/favorite-ball/favorite-ball.png',
-    import.meta.url,
-  ).href,
-  'bedroom-curtain': new URL('../../../assets/objects/bedroom/bedroom-curtain.png', import.meta.url)
-    .href,
-  'bedroom-spiderplant': new URL(
-    '../../../assets/objects/bedroom/bedroom-spiderplant-intact.png',
-    import.meta.url,
-  ).href,
-  'bedroom-lamp': new URL('../../../assets/objects/bedroom/bedroom-lamp.png', import.meta.url).href,
-  'bedroom-runner': new URL('../../../assets/objects/bedroom/bedroom-runner.png', import.meta.url)
-    .href,
-  'sleep-pad': new URL('../../../assets/objects/bedroom/bedroom-catbed.png', import.meta.url).href,
-  'laundry-pile': new URL(
-    '../../../assets/objects/bedroom/bedroom-laundry-folded.png',
-    import.meta.url,
-  ).href,
-  'laundry-basket': new URL(
-    '../../../assets/objects/bedroom/bedroom-basket-upright.png',
-    import.meta.url,
-  ).href,
+import { WORLD_ART } from '../assets/world-art-data.ts';
 
-  'fridge-open': new URL('../../../assets/objects/fridge/open.png', import.meta.url).href,
-  'tablecloth-pile': new URL('../../../assets/objects/tablecloth/pile.png', import.meta.url).href,
-  'trash-bin-intact': new URL('../../../assets/objects/trash-bin/intact.png', import.meta.url).href,
-  'pantry-jar': new URL('../../../assets/objects/pantry/jar.png', import.meta.url).href,
-  'pantry-tin': new URL('../../../assets/objects/pantry/tin.png', import.meta.url).href,
-  'herb-basil': new URL('../../../assets/objects/herbs/basil-intact.png', import.meta.url).href,
-  'herb-parsley': new URL('../../../assets/objects/herbs/parsley-intact.png', import.meta.url).href,
-  'herb-mint': new URL('../../../assets/objects/herbs/mint-intact.png', import.meta.url).href,
-  'dish-cup': new URL('../../../assets/objects/dishes/cup.png', import.meta.url).href,
-  'dish-plate': new URL('../../../assets/objects/dishes/plate.png', import.meta.url).href,
-  'food-bag-intact': new URL(
-    '../../../assets/objects/food-bag/food-bag-intact.png',
-    import.meta.url,
-  ).href,
-  'food-bowl': new URL('../../../assets/objects/food-bowl/food-bowl.png', import.meta.url).href,
-  'vase-terracotta': new URL(
-    '../../../assets/objects/vases/vase-terracotta-intact.png',
-    import.meta.url,
-  ).href,
-  'vase-blue': new URL('../../../assets/objects/vases/vase-blue-intact.png', import.meta.url).href,
-  'vase-gold': new URL('../../../assets/objects/vases/vase-gold-intact.png', import.meta.url).href,
-  'vase-mellow': new URL('../../../assets/objects/vases/vase-mellow-intact.png', import.meta.url)
-    .href,
-  'couch-cozy': new URL('../../../assets/objects/couch/couch-cozy.png', import.meta.url).href,
-  'couch-worn': new URL('../../../assets/objects/couch/couch-worn.png', import.meta.url).href,
-  'curtain-rust': new URL('../../../assets/objects/curtain/curtain-rust.png', import.meta.url).href,
-  'catgrass-intact': new URL(
-    '../../../assets/objects/catgrass/catgrass-intact.png',
-    import.meta.url,
-  ).href,
-  'books-stacked': new URL('../../../assets/objects/books/books-stacked.png', import.meta.url).href,
-  'books-upright': new URL('../../../assets/objects/books/books-upright.png', import.meta.url).href,
-  'picture-pixel': new URL('../../../assets/objects/pictures/picture-pixel.png', import.meta.url)
-    .href,
-  'picture-berlin': new URL('../../../assets/objects/pictures/picture-berlin.png', import.meta.url)
-    .href,
-  'picture-cozy': new URL('../../../assets/objects/pictures/picture-cozy.png', import.meta.url)
-    .href,
-  hairball: new URL('../../../assets/objects/carpet/hairball.png', import.meta.url).href,
+/** Share production world URLs; undiscovered entries never render an image element. */
+export const ALBUM_ART: Readonly<Record<string, string>> = {
+  'picture-poster-space': WORLD_ART['picture-poster-space'].url,
+  'picture-poster-arcade': WORLD_ART['picture-poster-arcade'].url,
+  'study-paper': WORLD_ART['study-paper'].url,
+  'study-pen-cup': WORLD_ART['study-pen-cup'].url,
+  'favorite-ball': WORLD_ART['favorite-ball'].url,
+  'bedroom-curtain': WORLD_ART['bedroom-curtain'].url,
+  'bedroom-spiderplant': WORLD_ART['bedroom-spiderplant-intact'].url,
+  'bedroom-lamp': WORLD_ART['bedroom-lamp'].url,
+  'bedroom-runner': WORLD_ART['bedroom-runner'].url,
+  'sleep-pad': WORLD_ART['sleep-pad'].url,
+  'laundry-pile': WORLD_ART['bedroom-laundry-folded'].url,
+  'laundry-basket': WORLD_ART['bedroom-basket-upright'].url,
+  'fridge-open': WORLD_ART['fridge-open'].url,
+  'tablecloth-pile': WORLD_ART['tablecloth-pile'].url,
+  'trash-bin-intact': WORLD_ART['trash-bin-intact'].url,
+  'pantry-jar': WORLD_ART['pantry-jar'].url,
+  'pantry-tin': WORLD_ART['pantry-tin'].url,
+  'herb-basil': WORLD_ART['herb-basil-intact'].url,
+  'herb-parsley': WORLD_ART['herb-parsley-intact'].url,
+  'herb-mint': WORLD_ART['herb-mint-intact'].url,
+  'dish-cup': WORLD_ART['dish-cup'].url,
+  'dish-plate': WORLD_ART['dish-plate'].url,
+  'food-bag-intact': WORLD_ART['food-bag-intact'].url,
+  'food-bowl': WORLD_ART['food-bowl'].url,
+  'vase-terracotta': WORLD_ART['vase-terracotta'].url,
+  'vase-blue': WORLD_ART['vase-blue'].url,
+  'vase-gold': WORLD_ART['vase-gold'].url,
+  'vase-mellow': WORLD_ART['vase-mellow'].url,
+  'couch-cozy': WORLD_ART['couch-cozy'].url,
+  'couch-worn': WORLD_ART['couch-worn'].url,
+  'curtain-rust': WORLD_ART['curtain-rust'].url,
+  'catgrass-intact': WORLD_ART['catgrass-intact'].url,
+  'books-stacked': WORLD_ART['books-stacked'].url,
+  'books-upright': WORLD_ART['books-upright'].url,
+  'picture-pixel': WORLD_ART['picture-pixel'].url,
+  'picture-berlin': WORLD_ART['picture-berlin'].url,
+  'picture-cozy': WORLD_ART['picture-cozy'].url,
+  hairball: WORLD_ART['hairball'].url,
 };

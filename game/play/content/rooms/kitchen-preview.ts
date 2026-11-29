@@ -73,7 +73,7 @@ export const KITCHEN_PREVIEW = {
     {
       id: 'kitchen-door-shelf',
       asset: 'wood-shelf',
-      bounds: { x: 16, y: 202, width: 104, height: 16 },
+      bounds: { x: 16, y: 170, width: 104, height: 16 },
       durability: { stability: 'stable' },
       slots: KITCHEN_DOOR_SHELF_SLOTS,
     },
@@ -88,7 +88,7 @@ export const KITCHEN_PREVIEW = {
       id: 'kitchen-fridge',
       asset: 'wood-shelf',
       appearance: 'fridge',
-      bounds: { x: 608, y: 148, width: 160, height: 320 },
+      bounds: { x: 608, y: 180, width: 144, height: 288 },
       durability: { stability: 'stable' },
       slots: {
         count: { easy: 2, normal: 2, hard: 2 },
@@ -102,7 +102,7 @@ export const KITCHEN_PREVIEW = {
           },
           {
             id: 'fridge-tin',
-            x: 136,
+            x: 120,
             capacity: 'medium',
             categories: ['decoration'],
             pool: ['biscuit-tin'],

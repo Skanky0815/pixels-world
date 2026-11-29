@@ -1,5 +1,12 @@
 import type Phaser from 'phaser';
 import type { CharmPose } from '../domain/charm-motion';
+import type { EndingPose } from '../domain/ending-presentation';
+
+export interface CharmPlayback {
+  action: string | null;
+  elapsed: number;
+  phase: string;
+}
 import type { RoomDefinition } from '../content/definitions';
 
 export interface RenderedFrame {
@@ -10,6 +17,9 @@ export interface RenderedFrame {
 }
 
 export interface CharacterRendering {
+  lighting?(
+    scene: Phaser.Scene,
+  ): Readonly<{ time: number; automatic: boolean; mode: string }> | null;
   windows?(scene: Phaser.Scene): readonly WindowRendering[];
   decoration?(
     scene: Phaser.Scene,
@@ -19,15 +29,27 @@ export interface CharacterRendering {
   preload(scene: Phaser.Scene): void;
   install(scene: Phaser.Scene, room: RoomDefinition, lamps: () => readonly LampLight[]): void;
   motion(action: string, elapsed: number): RenderedFrame;
-  pose(pose: CharmPose): RenderedFrame;
-  goal(frame: number): RenderedFrame;
+  pose(pose: CharmPose, playback?: CharmPlayback): RenderedFrame;
+  goal(frame: number, action?: string, elapsed?: number): RenderedFrame;
   sara: {
     texture: string;
     frameHeight: number;
     visibleHeight: number;
     scale: number;
     origin: { x: number; y: number };
-    clips: Record<string, { frames: readonly number[]; frameRate: number; repeat: number }>;
+    clips: Record<
+      string,
+      {
+        texture?: string;
+        origin?: { x: number; y: number };
+        scale?: number;
+        frames: readonly number[];
+        frameRate: number;
+        repeat: number;
+      }
+    >;
+    ending(pose: EndingPose): RenderedFrame;
+    contactGap(pose: EndingPose): number;
   };
 }
 
@@ -42,6 +64,8 @@ export interface LampLight {
   readonly id: string;
   readonly x: number;
   readonly y: number;
+  readonly visualX?: number;
+  readonly visualY?: number;
   readonly bodyHeight: number;
   readonly angle: number;
   readonly state: string;

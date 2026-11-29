@@ -38,3 +38,21 @@
 #rendering-pilot select {
   max-width: 220px;
 }
+
+#rendering-pilot .sara-edge-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+#rendering-pilot .sara-edge-comparison figure {
+  margin: 0;
+}
+#rendering-pilot .sara-edge-comparison canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #73746c;
+  margin-top: 6px;
+}

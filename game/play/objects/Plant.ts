@@ -1,3 +1,5 @@
+import { plantTipContactInset } from '../assets/spill-contact';
+import { projectImage, surfaceDepth } from '../assets/object-projection';
 import { PlantSupport } from '../interactions/plant-support';
 import { plantTexture, type PlantAppearance } from '../assets/plant-appearance';
 import type { Bounds } from '../interactions/contracts';
@@ -32,6 +34,7 @@ export class Plant implements Interactable, Destructible {
   private readonly history = new DamageHistory();
   private readonly graphic: Phaser.GameObjects.Image;
   private readonly soil: Phaser.GameObjects.Image;
+  private readonly graphicProjection: () => number;
 
   private readonly support: PlantSupport;
   private readonly config: PlantObjectConfig;
@@ -64,6 +67,15 @@ export class Plant implements Interactable, Destructible {
       .setDepth(0.5)
       .setVisible(false);
     this.placeSoil();
+    this.graphicProjection = projectImage(
+      this.graphic,
+      () =>
+        surfaceDepth(scene, this.graphic.x, this.support.snapshot().y, config.floorY) +
+        (this.model.snapshot().state === 'tipped'
+          ? plantTipContactInset(this.graphic.texture.key)
+          : 0),
+    );
+    projectImage(this.soil, () => surfaceDepth(scene, this.soil.x, this.soil.y, config.floorY));
   }
 
   // eslint-disable-next-line max-lines-per-function -- Stillstand, Reichweite und tatsächliche Auflage bilden gemeinsam den Kontaktvertrag.
@@ -152,7 +164,7 @@ export class Plant implements Interactable, Destructible {
       moving: this.support.snapshot().dropping || this.activeTime < this.tipUntil,
       velocityY: this.support.snapshot().velocityY,
       velocityX: this.activeTime < this.tipUntil ? -80 : 0,
-      bounds: { x: b.x, y: b.y, width: b.width, height: b.height },
+      bounds: { x: b.x, y: b.y - this.graphicProjection(), width: b.width, height: b.height },
     };
   }
 
@@ -204,6 +216,7 @@ export class Plant implements Interactable, Destructible {
       supportY: support.y,
       soilX: this.soil.x,
       soilY: this.soil.y,
+      soilVisualY: this.soil.getWorldTransformMatrix().ty,
       soilWidth: this.soil.displayWidth,
     };
   }
@@ -212,6 +225,7 @@ export class Plant implements Interactable, Destructible {
     return this.history.snapshot();
   }
 
+  // eslint-disable-next-line max-lines-per-function -- Logischer Bildanker, projizierte Lage und semantischer Topfkontakt gehören zum selben nur lesbaren Vertrag.
   private artSnapshot() {
     return {
       angle: this.graphic.angle,
@@ -219,6 +233,12 @@ export class Plant implements Interactable, Destructible {
       soilVisible: this.soil.visible,
       x: this.graphic.x,
       y: this.graphic.y,
+      visualY: this.graphic.getWorldTransformMatrix().ty,
+      contactVisualY:
+        this.graphic.getWorldTransformMatrix().ty +
+        (this.model.snapshot().state === 'tipped'
+          ? 17 - plantTipContactInset(this.graphic.texture.key)
+          : 0),
     };
   }
 

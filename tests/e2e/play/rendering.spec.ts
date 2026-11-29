@@ -9,8 +9,8 @@ test('Raum startet und zeichnet sichtbaren Inhalt', async ({ page }) => {
 
   expect(snapshot.scene).toBe('LivingRoom');
   expect(snapshot.pixel).toMatchObject({
-    displayWidth: 64,
-    displayHeight: 64,
+    displayWidth: 80,
+    displayHeight: 80,
     bodyWidth: 52,
     bodyHeight: 52,
   });

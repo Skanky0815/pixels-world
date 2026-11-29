@@ -16,12 +16,14 @@ export interface CurtainConfig {
   readonly id: string;
   readonly appearance?: 'rust' | 'khaki';
   readonly area: Bounds;
+  readonly artHeight?: number;
   readonly rules: TearConfig;
 }
 
 export class Curtain implements Climbable, Destructible {
   readonly id: string;
   readonly climbArea: Bounds;
+  private readonly artArea: Bounds;
   readonly maximumScore: number;
   private readonly model: CurtainSliding;
   private readonly history = new DamageHistory();
@@ -43,10 +45,12 @@ export class Curtain implements Climbable, Destructible {
     this.maximumScore = config.rules.maxDamage * config.rules.damageValue;
     const a = this.climbArea;
 
+    this.artArea = Object.freeze({ ...a, height: config.artHeight ?? a.height });
+
     this.graphic = scene.add
       .image(a.x, a.y, config.appearance === 'khaki' ? 'bedroom-curtain' : 'curtain-rust')
       .setOrigin(0, 0)
-      .setDisplaySize(a.width, a.height);
+      .setDisplaySize(this.artArea.width, this.artArea.height);
     this.marks = scene.add.container().setDepth(0.5);
   }
 
@@ -101,7 +105,7 @@ export class Curtain implements Climbable, Destructible {
   private drawDamage(context: InteractionContext) {
     const p = context.pixel;
     const position = curtainTearPosition(
-      this.climbArea,
+      this.artArea,
       p.x,
       p.y,
       this.markPositions(),
@@ -112,7 +116,7 @@ export class Curtain implements Climbable, Destructible {
   }
 
   private addMark(x: number, y: number) {
-    const size = curtainTearSize(this.climbArea, this.maximumMarks);
+    const size = curtainTearSize(this.artArea, this.maximumMarks);
 
     this.marks.add(
       this.graphic.scene.add

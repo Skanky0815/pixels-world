@@ -31,6 +31,10 @@ test('Küchenabschluss: Beutel, Mülleimer und Kühlschrank teilen Pause, Wertun
   await until(page, (s) => fridgeState(s).state === 'open');
   const damaged = await observe(page);
 
+  await page.screenshot({ path: test.info().outputPath('kitchen-fridge-open-spills.png') });
+
+  expect(damaged.foodBags[0].art.spilledVisualY).toBeCloseTo(486, 2);
+  expect(damaged.trashBins[0].art.spilledVisualY).toBeCloseTo(489, 2);
   expect(damaged.foodBags[0].events).toBe(1);
   expect(damaged.trashBins[0].events).toBe(1);
   expect(fridgeState(damaged).events).toBe(1);

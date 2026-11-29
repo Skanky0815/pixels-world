@@ -10,6 +10,10 @@ import saraRedesignData from '../../assets/sara/overhaul-proportions-v2/metadata
 import saraRedesignUrl from '../../assets/sara/overhaul-proportions-v2/sara-standing-v1.png?url';
 import saraRedesignAnimationData from '../../assets/sara/overhaul-proportions-v2/animation-metadata-v1.json';
 import saraRedesignAnimationUrl from '../../assets/sara/overhaul-proportions-v2/sara-idle-walk-v1.png?url';
+import saraProduction from '../../assets/sara/production-v1/metadata-v1.json';
+import saraReactionsUrl from '../../assets/sara/production-v1/sara-reactions-0-v1.png?url';
+import saraEnding0Url from '../../assets/sara/production-v1/sara-endings-0-v1.png?url';
+import saraEnding1Url from '../../assets/sara/production-v1/sara-endings-1-v1.png?url';
 
 export interface PilotMetadata {
   frameWidth: number;
@@ -67,19 +71,19 @@ export function loadSaraRedesign() {
 
 // eslint-disable-next-line max-lines-per-function -- Freigegebener Stand und neue Animationsclips werden als gemeinsame Vergleichsfigur geladen.
 export async function loadSaraRedesignFigure(): Promise<PilotFigure> {
-  const [master, atlas] = await Promise.all([
+  const [master, atlas, additional] = await Promise.all([
     loadAtlas({ url: saraRedesignUrl, data: saraRedesignData }),
     loadSaraRedesign(),
+    loadSaraProduction(),
   ]);
 
   return {
     name: 'Sara',
     master,
     clips: Object.fromEntries(
-      Object.entries(atlas.data.clips).map(([key, clip]) => [
-        key,
-        { ...clip, atlas, label: clip.label ?? key },
-      ]),
+      Object.entries(atlas.data.clips)
+        .map(([key, clip]) => [key, { ...clip, atlas, label: clip.label ?? key }])
+        .concat(additional),
     ),
   };
 }
@@ -130,4 +134,36 @@ export function drawPilotSprite(
     height * scale,
   );
   ctx.restore();
+}
+
+// eslint-disable-next-line max-lines-per-function -- Die Produktionsatlanten erweitern dieselbe Figurenprüfung ohne doppelte Bilddateien.
+async function loadSaraProduction(): Promise<[string, PilotClip][]> {
+  const entries = await Promise.all(
+    [
+      ['reactions-0', saraReactionsUrl],
+      ['endings-0', saraEnding0Url],
+      ['endings-1', saraEnding1Url],
+    ].map(async ([key, url]) =>
+      loadAtlas({
+        url,
+        data: { ...saraProduction.sets[key as 'reactions-0'], idleVisibleHeight: 480, clips: {} },
+      }),
+    ),
+  );
+  const [reactions, head, belly] = entries;
+  const clip = (
+    atlas: PilotAtlas,
+    frames: number[],
+    label: string,
+    holdLast = false,
+  ): PilotClip => ({ atlas, frames, frameRate: 4, label, holdLast });
+
+  return [
+    ['calm', clip(reactions, saraProduction.clips.calm.frames, 'Ruhig · Reaktion', true)],
+    ['annoyed', clip(reactions, saraProduction.clips.annoyed.frames, 'Genervt · Reaktion', true)],
+    ['angry', clip(reactions, saraProduction.clips.angry.frames, 'Sauer · Reaktion', true)],
+    ['head', clip(head, saraProduction.clips.head.sourceFrames, 'Kopf streicheln', true)],
+    ['belly', clip(belly, [0, 1, 2, 1, 2, 3], 'Bauch kraulen · Kontaktloop')],
+    ['rise', clip(belly, [3, 4, 5, 6], 'Wieder aufrichten', true)],
+  ];
 }

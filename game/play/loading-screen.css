@@ -58,9 +58,10 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 64px;
-  height: 64px;
-  background: url('../../assets/pixel/pixel-sheet.png') 0 -64px / 320px 320px no-repeat;
+  width: 80px;
+  height: 80px;
+  background: url('../../assets/ui/visual-overhaul-v1/pixel-walk-strip-v1.png') 0 0 / 480px 80px
+    no-repeat;
   image-rendering: pixelated;
   animation: loading-stride 0.5s steps(1, end) infinite;
 }
@@ -145,20 +146,23 @@
 }
 @keyframes loading-stride {
   0% {
-    background-position: 0 -64px;
+    background-position: 0 0;
   }
-  20% {
-    background-position: -64px -64px;
+  16.667% {
+    background-position: -80px 0;
   }
-  40% {
-    background-position: -128px -64px;
+  33.333% {
+    background-position: -160px 0;
   }
-  60% {
-    background-position: -192px -64px;
+  50% {
+    background-position: -240px 0;
   }
-  80%,
+  66.667% {
+    background-position: -320px 0;
+  }
+  83.333%,
   100% {
-    background-position: -256px -64px;
+    background-position: -400px 0;
   }
 }
 @keyframes loading-bounce {

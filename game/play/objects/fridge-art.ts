@@ -9,7 +9,7 @@ import type { ImpactHit } from '../domain/impact-world';
 import { FridgeRummaging } from '../interactions/fridge-rummaging';
 import { DamageHistory } from '../domain/chaos-event';
 import { motionPreferences } from '../settings/motion';
-import { onLanguageChange, t } from '../../shared/i18n/locale';
+import { projectChildren, surfaceDepth } from '../assets/object-projection';
 
 /** Stable furniture and its bounded interior action share one visual lifetime. */
 export class FridgeArt implements Interactable {
@@ -21,10 +21,9 @@ export class FridgeArt implements Interactable {
   private readonly model: FridgeRummaging;
   private readonly history = new DamageHistory();
   private readonly graphic: Phaser.GameObjects.Image;
-  private readonly hint: Phaser.GameObjects.Text;
   private nudgeUntil = 0;
 
-  // eslint-disable-next-line max-lines-per-function -- Körpermaße, Bild, Hinweis und Sprachbindung besitzen denselben Möbel-Lebenszyklus.
+  // eslint-disable-next-line max-lines-per-function -- Körpermaße und Bild besitzen denselben Möbel-Lebenszyklus.
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly b: Bounds,
@@ -36,22 +35,8 @@ export class FridgeArt implements Interactable {
     this.boardHeight = floorY - b.y;
     this.debrisBoardHeight = b.width;
     this.graphic = scene.add.image(0, 0, 'fridge-upright').setOrigin(0.5, 1);
-    this.hint = scene.add
-      .text(0, -this.boardHeight - 68, '', {
-        fontFamily: 'monospace',
-        fontSize: '10px',
-        color: '#653624',
-        backgroundColor: '#f3dfbd',
-      })
-      .setOrigin(0.5, 1)
-      .setVisible(false);
-    this.root = scene.add
-      .container(b.x + b.width / 2, floorY, [this.graphic, this.hint])
-      .setDepth(0.5);
-    this.root.once(
-      'destroy',
-      onLanguageChange(() => this.draw(0)),
-    );
+    this.root = scene.add.container(b.x + b.width / 2, floorY, [this.graphic]).setDepth(0.5);
+    projectChildren(this.root, () => surfaceDepth(scene, this.root.x, floorY, floorY));
     this.draw(0);
   }
 
@@ -80,8 +65,8 @@ export class FridgeArt implements Interactable {
       this.sideContact(context),
       p.climbing,
       Math.abs(p.left + p.bodyWidth - this.b.x) <= 2 &&
-        p.top < this.b.y + 184 &&
-        p.bottom > this.b.y + 94,
+        p.top < this.b.y + this.boardHeight * (184 / 320) &&
+        p.bottom > this.b.y + this.boardHeight * (94 / 320),
       p.velocityY < 0,
     );
     const event = this.model.update(context.delta);
@@ -115,7 +100,7 @@ export class FridgeArt implements Interactable {
   // Shelf stability remains stable; its ordinary platform and loose top objects do not disappear.
   render() {}
 
-  // eslint-disable-next-line max-lines-per-function, complexity -- Türzustand, Bildanker, reduzierte Bewegung und lokalisierter Hinweis werden gemeinsam dargestellt.
+  // eslint-disable-next-line max-lines-per-function -- Türzustand, Bildanker, reduzierte Bewegung werden gemeinsam dargestellt.
   private draw(time: number) {
     const state = this.model.snapshot();
     const open = state.state === 'open';
@@ -131,9 +116,6 @@ export class FridgeArt implements Interactable {
     this.root.setAngle(
       wobble && !motionPreferences.snapshot().reduced ? Math.sin(time / 48) * 2.5 : 0,
     );
-    this.hint
-      .setText(t(state.hidden ? 'fridgeRummaging' : 'fridgeHandle'))
-      .setVisible(state.captured);
   }
 
   damageSnapshot() {

@@ -1,6 +1,8 @@
 import type Phaser from 'phaser';
+import { spillContactInset } from '../assets/spill-contact';
 import { motionPreferences } from '../settings/motion';
 import { ASSETS } from '../assets/definitions';
+import { projectImage, projectPhysicsImage, surfaceDepth } from '../assets/object-projection';
 import { assertObjectId, chaosEvent, DamageHistory } from '../domain/chaos-event';
 import type { Bounds, Destructible, ObjectLifecycle } from '../interactions/contracts';
 import { overlaps, type InteractionContext } from '../interactions/contracts';
@@ -82,6 +84,17 @@ export class Breakable implements Destructible, ObjectLifecycle {
       .setDepth(2);
     this.shards = scene.add.container(0, 0).setDepth(2);
     this.reset();
+    projectPhysicsImage(this.collider, () => this.visualDepth());
+    projectImage(this.shards, () => {
+      const first = this.shards.list[0] as Phaser.GameObjects.Image | undefined;
+
+      return surfaceDepth(
+        scene,
+        first?.x ?? config.x,
+        first ? first.y + 2 : config.floorY,
+        config.floorY,
+      );
+    });
     this.unsubscribeMotion = motionPreferences.subscribe(() => this.reduceDebrisMotion());
   }
 
@@ -92,6 +105,12 @@ export class Breakable implements Destructible, ObjectLifecycle {
     (this.collider.body as Phaser.Physics.Arcade.Body).setAllowGravity(true);
     this.collider.setVelocityX(direction * 170);
     this.spin(direction * 80);
+  }
+
+  private visualDepth() {
+    const body = this.collider.body as Phaser.Physics.Arcade.Body;
+
+    return surfaceDepth(this.scene, body.center.x, body.bottom, this.config.floorY);
   }
 
   topple(direction: number) {
@@ -306,6 +325,14 @@ export class Breakable implements Destructible, ObjectLifecycle {
     const y = this.debrisBaseline();
 
     this.finished = this.scene.add.image(x, y, end.texture).setOrigin(0.5, 1).setDepth(2);
+    const finished = this.finished;
+
+    projectImage(
+      finished,
+      () =>
+        surfaceDepth(this.scene, finished.x, finished.y, this.config.floorY) +
+        spillContactInset(end.texture),
+    );
     this.debrisPositions.set(this.finished, { x, y });
 
     if (motionPreferences.snapshot().reduced) return;
@@ -339,6 +366,7 @@ export class Breakable implements Destructible, ObjectLifecycle {
           texture: this.finished.texture.key,
           x: this.finished.x,
           y: this.finished.y,
+          visualY: this.finished.getWorldTransformMatrix().ty,
           width: this.finished.displayWidth,
           height: this.finished.displayHeight,
         }
@@ -400,6 +428,8 @@ export class Breakable implements Destructible, ObjectLifecycle {
       ),
       x: this.collider.x,
       y: this.collider.y,
+      visualX: this.collider.x,
+      visualY: this.collider.y + this.visualDepth(),
       bottom: body.bottom,
       velocityX: body.velocity.x,
       velocityY: body.velocity.y,

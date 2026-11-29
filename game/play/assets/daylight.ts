@@ -1,3 +1,4 @@
+import type { RoundSnapshot } from '../domain/round-controller.ts';
 export type LightMode = 'off' | 'day' | 'afternoon' | 'evening' | 'night';
 export const DAYLIGHT_STOPS = [
   {
@@ -75,4 +76,14 @@ export function lightTime(mode: string | null) {
 
 export function colorCss(color: number) {
   return `#${color.toString(16).padStart(6, '0')}`;
+}
+
+/** Timer-driven noon→night; an early goal fades through the remaining evening before homecoming. */
+export function roundDaylightTime(round: RoundSnapshot, previous: number, activeDelta: number) {
+  if (round.phase === 'chaos')
+    return Math.max(0, Math.min(3, (3 * round.elapsedMs) / round.returnAtMs));
+
+  return round.endReason === 'goal'
+    ? Math.min(3, previous + (Math.max(0, activeDelta) * 3) / 1000)
+    : 3;
 }

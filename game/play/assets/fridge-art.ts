@@ -1,14 +1,13 @@
 import type Phaser from 'phaser';
-import upright from '../../../assets/objects/fridge/upright.png?url';
-import open from '../../../assets/objects/fridge/open.png?url';
-import ajar from '../../../assets/objects/fridge/ajar.png?url';
+import { preloadWorldImage } from './world-image';
+
+const KEYS = ['fridge-upright', 'fridge-open', 'fridge-ajar'] as const;
 
 export function preloadFridgeArt(scene: Phaser.Scene) {
-  scene.load.image('fridge-upright', upright);
-  scene.load.image('fridge-open', open);
-  scene.load.image('fridge-ajar', ajar);
+  for (const key of KEYS) preloadWorldImage(scene, key);
 }
 
+/** Scene restarts reuse the same already-loaded master textures. */
 export function fridgeArtReady(scene: Phaser.Scene) {
-  return ['fridge-upright', 'fridge-ajar', 'fridge-open'].every((key) => scene.textures.exists(key));
+  return KEYS.every((key) => scene.textures.exists(key));
 }

@@ -1,3 +1,4 @@
+import { projectChildren, surfaceDepth } from '../assets/object-projection';
 import type Phaser from 'phaser';
 import { DamageHistory } from '../domain/chaos-event';
 import type { ImpactBody, ImpactHit } from '../domain/impact-world';
@@ -29,6 +30,7 @@ export class BookStack {
   private drop: { from: number; elapsed: number; duration: number } | null = null;
   private toppledBy: string | null = null;
 
+  // eslint-disable-next-line max-lines-per-function -- Modell, logischer Bildanker und getrennte Auflagenprojektion werden gemeinsam initialisiert.
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly config: BookStackConfig,
@@ -38,6 +40,9 @@ export class BookStack {
     this.model = new BookToppling(this.id, config.rules);
     this.art = new BookArt(scene, config.appearance);
     this.graphic = this.art.root.setPosition(config.x, config.supportY).setDepth(0.5);
+    projectChildren(this.graphic, () =>
+      surfaceDepth(scene, this.graphic.x, this.graphic.y, config.floorY),
+    );
   }
 
   eligible(context: InteractionContext) {
@@ -135,6 +140,9 @@ export class BookStack {
       floorY: this.config.floorY,
       supportY: this.config.supportY,
       y: this.graphic.y,
+      visualY:
+        this.graphic.y +
+        surfaceDepth(this.scene, this.graphic.x, this.graphic.y, this.config.floorY),
       dropping: this.drop !== null,
       toppledBy: this.toppledBy,
     };

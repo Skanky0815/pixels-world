@@ -1,0 +1,32 @@
+[
+  {
+    "name": "nightstand",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One small dark walnut bedside cabinet, 1.125:1 width:height, flat horizontal top, two closed drawers with small aged brass handles, short legs. Fine realistic wood grain restrained dark alternative apartment style. All drawer/front surfaces completely opaque.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "wardrobe",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One tall narrow dark walnut wardrobe, width:height0.43:1, two closed paneled doors, simple fine bronze handles, low base feet, flat top. Elegant lived-in Berlin apartment, no ornate baroque carving, no objects protruding. Fine wood grain and vertical seams.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "stool",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One low dark walnut kitchen stool, width:height1.14:1. Thin flat horizontal seat at top, four splayed legs and stretcher bars, all spaces between legs transparent. Restrained worn dark wood detail, a readable simple silhouette.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "table",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One dark walnut kitchen table seen straight-on, width:height1.57:1. Thin horizontal tabletop along very top, modest apron, four slender legs going to common baseline. Entire large opening under tabletop is transparent, no chair, cloth, dishes or objects on table. Strong horizontal top for game platform.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "wall-cabinet",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One wide low kitchen wall cabinet row, width:height4.36:1. Three completely closed warm muted bordeaux paneled doors with small brushed brass vertical handles, dark walnut top/bottom edging. All fronts opaque without gaps. Match generated counter family, no shelf contents or protruding objects.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "desk",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One compact low modern writing/computer desk, width:height1.89:1. Straight frontal orthographic, pale warm oak horizontal tabletop at very top, slim anthracite black metal legs/frame with one shallow charcoal drawer under left quarter; large opening below table transparent. No items on desktop, no chair. Fine wood grain/material detail, restrained alternative apartment aesthetic.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  }
+]

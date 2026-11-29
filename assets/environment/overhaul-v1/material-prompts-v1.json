@@ -1,0 +1,42 @@
+[
+  {
+    "name": "plaster",
+    "prompt": "NEW production pixel-art game MATERIAL TEXTURE, reference apartment is palette/style only. Fine native small pixel clusters, natural restrained material detail and thin visible grain, no coarse upscaling. Flat orthographic material sample fully opaque to all four edges, repeat seamlessly, completely even diffuse light with NO gradient, vignette, directional light, highlight patches or shadows. No people, room view, objects, text or border. A single material family variant atlas, exactly FOUR equal square cells arranged horizontally without separator or padding. Cell1 subtle warm light gray/offwhite painted plaster for modern Berlin living room; cell2 muted desaturated sage green painted plaster for bedroom; cell3 warm pale blush/cream plaster for kitchen; cell4 muted slate blue gray painted plaster for study. Each cell independently uniform seamless plaster, same fine-scale grain, gentle microtexture, matte finish. Absolutely no molding, cracks or big patches.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "floor",
+    "prompt": "NEW production pixel-art game MATERIAL TEXTURE, reference apartment is palette/style only. Fine native small pixel clusters, natural restrained material detail and thin visible grain, no coarse upscaling. Flat orthographic material sample fully opaque to all four edges, repeat seamlessly, completely even diffuse light with NO gradient, vignette, directional light, highlight patches or shadows. No people, room view, objects, text or border. One seamless wide horizontal dark walnut floorboard texture, width:height4:1. Two staggered rows of narrow long straight oak/walnut planks with restrained fine woodgrain, warm dark brown wood, thin dark seams, no strong plank highlights or shine. Floor viewed flat orthographic, not perspective. Each long horizontal edge tile joins seamlessly; no outer border.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "kitchen-floor",
+    "prompt": "NEW production pixel-art game MATERIAL TEXTURE, reference apartment is palette/style only. Fine native small pixel clusters, natural restrained material detail and thin visible grain, no coarse upscaling. Flat orthographic material sample fully opaque to all four edges, repeat seamlessly, completely even diffuse light with NO gradient, vignette, directional light, highlight patches or shadows. No people, room view, objects, text or border. One square seamless terracotta-brown kitchen floor tile texture, warm restrained brown rectangular ceramic tiles in staggered brick layout, thin dark gray grout, fine matte ceramic grain. Straight orthographic flat topdown material sample, no perspective or cast shadows.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "wall-tiles",
+    "prompt": "NEW production pixel-art game MATERIAL TEXTURE, reference apartment is palette/style only. Fine native small pixel clusters, natural restrained material detail and thin visible grain, no coarse upscaling. Flat orthographic material sample fully opaque to all four edges, repeat seamlessly, completely even diffuse light with NO gradient, vignette, directional light, highlight patches or shadows. No people, room view, objects, text or border. One square seamless kitchen backsplash tile texture: pale ivory/cream small rectangular ceramic subway tiles with fine warm gray grout, clean straight orthographic front view, subtle ceramic grain, neutral even light. Restrained not glossy. No perspective.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "panel",
+    "prompt": "NEW production pixel-art game MATERIAL TEXTURE, reference apartment is palette/style only. Fine native small pixel clusters, natural restrained material detail and thin visible grain, no coarse upscaling. Flat orthographic material sample fully opaque to all four edges, repeat seamlessly, completely even diffuse light with NO gradient, vignette, directional light, highlight patches or shadows. No people, room view, objects, text or border. One seamless repeatable lower wall panel material, light warm gray/offwhite painted rectangular wainscot with understated fine trim at its top and low thin baseboard bottom, vertical panel seams only at left/right edges. Flat frontal rectangular single panel width:height0.75:1. Modern Berlin Altbau offwhite wall trim rather than brown rustic wood. Fine matte painted grain; no directional shading.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "ceiling",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One very wide thin horizontal white-painted Berlin Altbau ceiling cornice/molding segment, width:height7:1. Straight front view, 3 restrained horizontal trim bands with small repeating carved leaf/ridge detail, ends cut perfectly vertical so it can repeat seamlessly horizontally. Neutral offwhite material with thin dark recess outlines only, no wall backing or cast shadow. No vertical side returns.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "curtains",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One CURTAIN FAMILY sprite atlas of FOUR equal isolated cells in exact 2columns×2rows, generous transparent gutters. Top-left: one long narrow aubergine fabric hanging curtain panel with vertical folds, flat top and irregular hem, no rod. Top-right: same style narrow desaturated olive/khaki shorter curtain panel, neutral folds. Bottom-left: one small isolated aubergine torn cloth overlay: dark vertical tear edged with frayed threads, alpha in hole and outside, NOT an entire curtain. Bottom-right: same isolated tear overlay for olive/khaki curtain. No hardware, no scene. Preserve crisp fabric detail and clearly separated silhouettes.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "rugs",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. One RUG family sprite atlas, exactly TWO equal cells arranged vertically, generous alpha gutters. Each cell a single very wide flat horizontal rectangular woven rug, seen from a slight floor angle but almost side-on width:height10:1. Top: muted aubergine and cream narrow patterned rug with fine geometric border and fringes. Bottom: muted dusty sage/khaki and charcoal patterned runner with tiny woven detail/fringes. Flat silhouette, no floor, no shadow.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  }
+]

@@ -1,3 +1,5 @@
+import { projectChildren, surfaceDepth } from '../assets/object-projection';
+import { worldTextureDensity } from '../assets/world-image';
 import type Phaser from 'phaser';
 import type { Bounds } from '../interactions/contracts';
 import type { Decoration } from '../content/definitions';
@@ -15,6 +17,7 @@ export class ShelfArt {
   private readonly intact: Phaser.GameObjects.Container;
   private readonly debris: Phaser.GameObjects.Container;
   private readonly marks: Phaser.GameObjects.Graphics;
+  readonly projection: () => number;
   private state = '';
 
   // eslint-disable-next-line max-lines-per-function -- Tragezustand, Bruchstücke und Markierungen teilen sich einen einzigen Transformationsanker.
@@ -22,6 +25,7 @@ export class ShelfArt {
     scene: Phaser.Scene,
     private readonly bounds: Bounds,
     decorations: readonly ShelfDecoration[],
+    floorY: number,
   ) {
     this.root = scene.add.container(bounds.x + bounds.width / 2, bounds.y);
     this.intact = createBoard(scene, bounds, decorations);
@@ -33,6 +37,11 @@ export class ShelfArt {
     this.debrisBottom = this.debris.getBounds().bottom;
     this.marks = scene.add.graphics();
     this.root.add([this.intact, this.debris, this.marks]);
+    this.projection = projectChildren(this.root, () =>
+      this.state === 'collapsed'
+        ? surfaceDepth(scene, this.root.x, this.root.y + this.debrisBottom, floorY)
+        : 0,
+    );
   }
 
   // eslint-disable-next-line max-lines-per-function -- Dieselben Sprites wechseln gemeinsam zwischen tragendem Brett und Bruchstücken; Riss und Stabilitätsmarke liegen separat darüber.
@@ -75,7 +84,10 @@ function createBoard(scene: Phaser.Scene, b: Bounds, decorations: readonly Shelf
     scene.add
       .tileSprite(left + 16, 0, b.width - 32, b.height, 'shelf-center')
       .setOrigin(0)
-      .setTileScale(2, b.height / 8),
+      .setTileScale(
+        2 / worldTextureDensity(scene, 'shelf-center'),
+        b.height / 8 / worldTextureDensity(scene, 'shelf-center'),
+      ),
     scene.add
       .image(-left - 16, 0, 'shelf-right')
       .setOrigin(0)
@@ -89,12 +101,15 @@ function createBoard(scene: Phaser.Scene, b: Bounds, decorations: readonly Shelf
       .setOrigin(0)
       .setScale(2),
   ]);
-  const books = scene.add.graphics();
+  const books = scene.add.container();
 
   for (const d of decorations)
-    books
-      .fillStyle(d.color)
-      .fillRect(d.bounds.x - b.x + left, d.bounds.y - b.y, d.bounds.width, d.bounds.height);
+    books.add(
+      scene.add
+        .image(d.bounds.x - b.x + left, d.bounds.y - b.y, 'shelf-book')
+        .setOrigin(0)
+        .setDisplaySize(d.bounds.width, d.bounds.height),
+    );
   board.add(books);
 
   return board;
@@ -129,10 +144,15 @@ function createDebris(scene: Phaser.Scene, b: Bounds, decorations: readonly Shel
       .setOrigin(0.5, 1)
       .setDisplaySize(4, 3),
   ]);
-  const books = scene.add.graphics();
+  const books = scene.add.container();
 
   for (let i = 0; i < decorations.length; i++)
-    books.fillStyle(decorations[i].color).fillRect(-width / 3 + i * 14, -6 - i * 2, 22, 4);
+    books.add(
+      scene.add
+        .image(-width / 3 + i * 14, -6 - i * 2, 'books-fallen')
+        .setOrigin(0)
+        .setDisplaySize(22, 4),
+    );
   debris.add(books);
 
   return debris;
@@ -147,7 +167,10 @@ function brokenBoard(scene: Phaser.Scene, width: number, height: number) {
     scene.add
       .tileSprite(0, 0, width - edgeWidth, height, 'shelf-center')
       .setOrigin(0)
-      .setTileScale(2, height / 8),
+      .setTileScale(
+        2 / worldTextureDensity(scene, 'shelf-center'),
+        height / 8 / worldTextureDensity(scene, 'shelf-center'),
+      ),
     scene.add
       .image(width - edgeWidth, 0, 'shelf-break')
       .setOrigin(0)

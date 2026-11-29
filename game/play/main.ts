@@ -11,6 +11,10 @@ async function startWorld() {
     const { installOverhaulRendering } = await import('../dev/overhaul-rendering');
 
     installOverhaulRendering();
+  } else {
+    const { installWorldRendering } = await import('./assets/world-rendering');
+
+    installWorldRendering();
   }
 
   await import('./world');

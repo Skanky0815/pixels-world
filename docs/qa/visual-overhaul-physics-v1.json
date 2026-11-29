@@ -1,0 +1,69 @@
+{
+  "baselineCommit": "f40e6c214ec6e123f7e98ad4c38c66189bbcf13a",
+  "room": "living-room",
+  "seed": 404,
+  "viewport": {
+    "width": 1366,
+    "height": 900
+  },
+  "inputs": [
+    {
+      "key": "ArrowRight",
+      "durationMs": 350
+    },
+    {
+      "key": "Space",
+      "durationMs": 200
+    }
+  ],
+  "spawn": {
+    "x": 110,
+    "y": 436,
+    "bottom": 468,
+    "velocityX": 0,
+    "velocityY": 0,
+    "bodyWidth": 52,
+    "bodyHeight": 52,
+    "grounded": true,
+    "climbing": false
+  },
+  "walking": {
+    "x": 186.6666666666666,
+    "y": 436,
+    "bottom": 468,
+    "velocityX": 230,
+    "velocityY": 0,
+    "bodyWidth": 52,
+    "bodyHeight": 52,
+    "grounded": true,
+    "climbing": false
+  },
+  "airborne": {
+    "x": 190.49999999999994,
+    "y": 428,
+    "bottom": 460,
+    "velocityX": 0,
+    "velocityY": 133.33333333333334,
+    "bodyWidth": 52,
+    "bodyHeight": 52,
+    "grounded": false,
+    "climbing": false
+  },
+  "freeJumpInputs": [
+    {
+      "key": "Space",
+      "durationMs": 200
+    }
+  ],
+  "freeFlight": {
+    "x": 110,
+    "y": 366.3333333333333,
+    "bottom": 398.3333333333333,
+    "velocityX": 0,
+    "velocityY": -296.66666666666646,
+    "bodyWidth": 52,
+    "bodyHeight": 52,
+    "grounded": false,
+    "climbing": false
+  }
+}

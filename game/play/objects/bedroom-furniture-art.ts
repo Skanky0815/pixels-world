@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import type { Bounds } from '../interactions/contracts';
 import type { FurnitureAppearance } from '../content/definitions';
+import { furnitureProjection } from '../assets/furniture-projection';
 
 export function isBedroomFurniture(appearance: FurnitureAppearance) {
   return ['bed', 'nightstand', 'wardrobe'].includes(appearance);
@@ -14,8 +15,10 @@ export function drawBedroomFurniture(
   floorY: number,
   appearance: FurnitureAppearance,
 ) {
+  const projection = furnitureProjection(appearance, b, floorY);
+
   return scene.add
-    .image(0, 0, `bedroom-${appearance}`)
+    .image(-b.width / 2 + projection.x, projection.y, `bedroom-${appearance}`)
     .setOrigin(0)
-    .setDisplaySize(b.width, floorY - b.y);
+    .setDisplaySize(projection.width, projection.height);
 }

@@ -37,7 +37,7 @@
 }
 .portrait-card[aria-pressed='true'] {
   border: 2px solid #e4c182;
-  background: #594638;
+  background: #51445c;
 }
 .portrait-card img {
   width: 128px;
@@ -84,8 +84,8 @@
   gap: 1.66667cqw;
   padding: 1.66667cqw;
   color: #fff1cf;
-  background: rgb(64 58 53 / 97%);
-  border: 2px solid #d4b488;
+  background: rgb(51 45 59 / 97%);
+  border: 2px solid #b9a488;
   font-family: 'Courier New', monospace;
 }
 .dialogue-portrait {

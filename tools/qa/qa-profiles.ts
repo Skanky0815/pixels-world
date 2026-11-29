@@ -122,9 +122,9 @@ export function browserJobs(scope: QaScope, event: string) {
 }
 
 function fullJobs(event: string) {
-  if (event !== 'pull_request') return shards('all', 'Vollprüfung', 'all', 'all', 4);
+  if (event !== 'pull_request') return shards('all', 'Vollprüfung', 'all', 'all', 8);
 
   return ['landing', 'play', 'integration'].flatMap((area) =>
-    shards(area, labels[area], `${area}-full`, 'all', area === 'play' ? 4 : 1),
+    shards(area, labels[area], `${area}-full`, 'all', area === 'play' ? 8 : 1),
   );
 }

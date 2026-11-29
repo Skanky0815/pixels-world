@@ -1,10 +1,10 @@
 import './dev-shell.css';
 import './portrait-preview.css';
-import sara from '../../assets/team/sara-portrait-v1.png?url';
-import pixel from '../../assets/team/pixel-portrait-v3.png?url';
-import annoyed from '../../assets/dialogue-portraits/sara-annoyed-v1.png?url';
-import surprised from '../../assets/dialogue-portraits/sara-surprised-v1.png?url';
-import friendly from '../../assets/dialogue-portraits/sara-friendly-v1.png?url';
+import sara from '../../assets/ui/visual-overhaul-v1/sara-neutral-v1.png?url';
+import pixel from '../../assets/ui/visual-overhaul-v1/pixel-neutral-v1.png?url';
+import annoyed from '../../assets/ui/visual-overhaul-v1/sara-annoyed-v1.png?url';
+import surprised from '../../assets/ui/visual-overhaul-v1/sara-surprised-v1.png?url';
+import friendly from '../../assets/ui/visual-overhaul-v1/sara-friendly-v1.png?url';
 import { resolveText, type TextKey, type Language } from '../shared/i18n/locale';
 
 if (!import.meta.env.DEV) throw new Error('Porträtvorschau ist nur im Dev-Betrieb verfügbar.');
@@ -13,7 +13,7 @@ const variants = [
     id: 'neutral',
     name: 'Sara · ruhig',
     image: sara,
-    source: 'Landingpage-Master',
+    source: 'Gemeinsamer Master · feiner Grafikstandard',
     speaker: 'SARA',
     text: 'saraLivingRoomTrio',
   },
@@ -21,7 +21,7 @@ const variants = [
     id: 'surprised',
     name: 'Sara · überrascht',
     image: surprised,
-    source: 'Ausdrucksentwurf v1',
+    source: 'Ausdruck · feiner Grafikstandard',
     speaker: 'SARA',
     text: 'thisUsedToBeALiving',
   },
@@ -29,7 +29,7 @@ const variants = [
     id: 'annoyed',
     name: 'Sara · genervt',
     image: annoyed,
-    source: 'Ausdrucksentwurf v1',
+    source: 'Ausdruck · feiner Grafikstandard',
     speaker: 'SARA',
     text: 'saraDamageSofa3',
   },
@@ -37,7 +37,7 @@ const variants = [
     id: 'friendly',
     name: 'Sara · versöhnt',
     image: friendly,
-    source: 'Ausdrucksentwurf v1',
+    source: 'Ausdruck · feiner Grafikstandard',
     speaker: 'SARA',
     text: 'thatPurringIsUnfair',
   },
@@ -45,7 +45,7 @@ const variants = [
     id: 'pixel',
     name: 'Pixel · unschuldig',
     image: pixel,
-    source: 'Landingpage-Master v3',
+    source: 'Gemeinsamer Master · feiner Grafikstandard',
     speaker: 'PIXEL',
     text: 'makeAmendsPixelTurnsOnThe',
   },

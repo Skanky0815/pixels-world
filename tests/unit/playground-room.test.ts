@@ -44,3 +44,18 @@ test('Alle Vasenvarianten erhalten ihren eigenen Wert und ihre Grafik bei gleich
     assert.equal(object.config.floorY, 468);
   }
 });
+
+// eslint-disable-next-line max-lines-per-function -- Sichtbare Stoffhöhe, Bodenauflage und unveränderter Kletterbereich bilden einen gemeinsamen Regressionsvertrag.
+test('Längere Vorhanggrafik bleibt im Playground über dem Boden bei unverändertem Kletterbereich', () => {
+  const room = playgroundRoom('short-khaki-curtain');
+  const object = room.objects[0];
+
+  assert.ok(object.kind === 'curtain');
+  assert.equal(object.config.area.y, 252);
+  assert.equal(object.config.area.height, 120);
+  assert.equal(object.config.artHeight, 216);
+  assert.equal(
+    object.config.area.y + (object.config.artHeight ?? object.config.area.height),
+    room.definition.floor.y,
+  );
+});

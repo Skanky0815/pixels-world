@@ -46,7 +46,7 @@ export class Couch implements Interactable, Destructible {
     this.graphic = scene.add
       .image(x - 8, y - 60, `couch-${config.appearance ?? 'cozy'}`)
       .setOrigin(0, 0)
-      .setDisplaySize(w + 18, config.floorY - y + 60);
+      .setDisplaySize(w + 18, config.floorY + 18 - y + 60);
     this.platform = scene.add.rectangle(x + w / 2, y + h / 2, w, h, 0, 0);
     scene.physics.add.existing(this.platform, true);
     this.marks = scene.add.container().setDepth(0.5);

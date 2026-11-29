@@ -1,3 +1,4 @@
+/* eslint-disable complexity -- Zwei Varianten und zwei echte Ausgangswege werden gemeinsam mit ihrer sichtbaren Kontaktlage geprüft. */
 /* eslint-disable max-lines-per-function -- Reale Eingaben und ihre zusammengehörigen Zustandsprüfungen bilden vollständige Abläufe. */
 import { test, expect, waitForGame } from '../support/support';
 import {
@@ -46,6 +47,19 @@ for (const [appearance, difficulty, seed] of [
       );
       await until(page, (s) => s.pantry.find((item) => item.id === target.id)?.events === 1);
       expect((await observe(page)).album.pending).toContain(`pantry.${appearance}`);
+
+      if (appearance === 'tin') {
+        await page.clock.runFor(400);
+        expect(
+          (await observe(page)).pantry.find((item) => item.id === target.id)?.contents,
+        ).toMatchObject({
+          y: 258,
+          visualY: 263,
+          width: 84,
+          height: 32,
+        });
+        await page.screenshot({ path: test.info().outputPath('tin-counter-contact.png') });
+      }
 
       if (appearance === 'jar') await climbFromTableToFridge(page);
       await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 830);

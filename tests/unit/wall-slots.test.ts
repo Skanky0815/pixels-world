@@ -232,7 +232,7 @@ test('Bodenslots unterstützen große Möbel mit korrektem Sitzanker und vollst�
 
   if (couch?.kind !== 'couch') throw new Error('missing couch');
   assert.equal(couch.config.seat.x, 173);
-  assert.equal(couch.config.seat.y, 370);
+  assert.equal(couch.config.seat.y, 388);
 
   for (const x of [120, 130, 600, 890])
     assert.ok(

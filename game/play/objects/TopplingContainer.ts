@@ -1,3 +1,4 @@
+import { projectChildren, surfaceDepth } from '../assets/object-projection';
 import type Phaser from 'phaser';
 import { DamageHistory } from '../domain/chaos-event';
 import type { ImpactBody, ImpactHit } from '../domain/impact-world';
@@ -44,7 +45,7 @@ export class TopplingContainer {
 
   // eslint-disable-next-line max-lines-per-function -- Identität, parametrisiertes Kippmodell und gemeinsame Darstellung werden zusammen initialisiert.
   constructor(
-    scene: Phaser.Scene,
+    private readonly scene: Phaser.Scene,
     private readonly config: TopplingContainerConfig,
     private readonly profile: TopplingContainerProfile,
   ) {
@@ -53,6 +54,9 @@ export class TopplingContainer {
     this.model = new Toppling(this.id, config.rules, 'spill', 'upright');
     this.art = new TopplingContainerArt(scene, profile);
     this.graphic = this.art.root.setPosition(config.x, config.supportY).setDepth(0.5);
+    projectChildren(this.graphic, () =>
+      surfaceDepth(scene, this.graphic.x, this.graphic.y, config.floorY),
+    );
   }
 
   // eslint-disable-next-line max-lines-per-function -- Reale Körperüberschneidung und intakter Zustand begrenzen den einzigen direkten Pixelkontakt.
@@ -190,6 +194,9 @@ export class TopplingContainer {
       art: this.art.snapshot(),
       x: this.graphic.x,
       y: this.graphic.y,
+      visualY:
+        this.graphic.y +
+        surfaceDepth(this.scene, this.graphic.x, this.graphic.y, this.config.floorY),
       supportY: this.config.supportY,
       floorY: this.config.floorY,
       direction: this.direction,

@@ -11,7 +11,8 @@ async function enter(page: Page) {
 
   expect(fridge(hanging).fridge?.state).toBe('hanging');
   expect(hanging.pixel.visible).toBe(true);
-  expect(hanging.pixel.visualFrame).toBe(15);
+  expect(hanging.pixel.visualTexture).toBe('overhaul-pixel-movement');
+  expect(hanging.pixel.visualFrame).toBe(6);
   await page.clock.runFor(200);
   expect((await observe(page)).pixel.x).toBeCloseTo(hanging.pixel.x, 1);
   await until(page, (s) => fridge(s).fridge?.state === 'opening');
@@ -164,10 +165,11 @@ test('Öffentliche Küche: über den Kühlschrank hin und vor dem Napf wieder zu
   await climbToCounterLanding(page);
   expect((await observe(page)).round.phase).toBe('chaos');
   expect((await observe(page)).chaos.score).toBe(0);
-  await move(page, ['ArrowLeft'], (s) => s.pixel.x <= 795);
-  await move(page, ['ArrowUp'], (s) => s.pixel.bottom <= 170);
-  await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 688);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 148) < 2);
+  await move(page, ['ArrowLeft'], (s) => s.pixel.left <= 752);
+  await move(page, ['ArrowUp'], (s) => s.pixel.bottom <= 202);
+  await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 676);
+  await move(page, ['ArrowRight'], (s) => s.pixel.velocityX >= 0);
+  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 180) < 2);
   await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 440);
   await until(page, (s) => s.pixel.grounded);
   await move(

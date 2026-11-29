@@ -1,10 +1,10 @@
 import type Phaser from 'phaser';
 import type { DialoguePortrait } from '../domain/dialogue-portrait';
-import sara from '../../../assets/team/sara-portrait-v1.png?url';
-import pixel from '../../../assets/team/pixel-portrait-v3.png?url';
-import surprised from '../../../assets/dialogue-portraits/sara-surprised-v1.png?url';
-import annoyed from '../../../assets/dialogue-portraits/sara-annoyed-v1.png?url';
-import friendly from '../../../assets/dialogue-portraits/sara-friendly-v1.png?url';
+import sara from '../../../assets/ui/visual-overhaul-v1/sara-neutral-v1.png?url';
+import pixel from '../../../assets/ui/visual-overhaul-v1/pixel-neutral-v1.png?url';
+import surprised from '../../../assets/ui/visual-overhaul-v1/sara-surprised-v1.png?url';
+import annoyed from '../../../assets/ui/visual-overhaul-v1/sara-annoyed-v1.png?url';
+import friendly from '../../../assets/ui/visual-overhaul-v1/sara-friendly-v1.png?url';
 
 export const DIALOGUE_PORTRAITS: Readonly<Record<DialoguePortrait, string>> = {
   'sara-neutral': sara,

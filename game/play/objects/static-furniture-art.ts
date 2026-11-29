@@ -4,6 +4,7 @@ import type Phaser from 'phaser';
 import type { Bounds } from '../interactions/contracts';
 import type { FurnitureAppearance } from '../content/definitions';
 import type { ShelfStability } from '../domain/shelf-stability';
+import { furnitureProjection } from '../assets/furniture-projection';
 
 /** The shared stable support anchors the matching exported furniture sprite. */
 export class StaticFurnitureArt {
@@ -20,22 +21,24 @@ export class StaticFurnitureArt {
     this.debrisBottom = floorY - b.y;
 
     if (isStudyFurniture(appearance)) {
-      this.root.add(drawStudyFurniture(scene, b, floorY, appearance).setX(-b.width / 2));
+      this.root.add(drawStudyFurniture(scene, b, floorY, appearance));
 
       return;
     }
 
     if (isBedroomFurniture(appearance)) {
-      this.root.add(drawBedroomFurniture(scene, b, floorY, appearance).setX(-b.width / 2));
+      this.root.add(drawBedroomFurniture(scene, b, floorY, appearance));
 
       return;
     }
 
+    const projection = furnitureProjection(appearance, b, floorY);
+
     this.root.add(
       scene.add
-        .image(0, 0, `kitchen-${appearance}`)
-        .setOrigin(0.5, 0)
-        .setDisplaySize(b.width, floorY - b.y),
+        .image(-b.width / 2 + projection.x, projection.y, `kitchen-${appearance}`)
+        .setOrigin(0)
+        .setDisplaySize(projection.width, projection.height),
     );
   }
 

@@ -48,7 +48,7 @@ test('Frühes Abspringen beendet die Kletterwarnung ohne Stoffbewegung oder Scha
   await start(page, 'cloth-chain');
   await grab(page);
   expect((await observe(page)).tablecloths[0].state).toBe('warning');
-  expect((await observe(page)).tablecloths[0].art.warningVisible).toBe(true);
+  expect((await observe(page)).tablecloths[0].art.warningVisible).toBe(false);
   await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x < 490);
   await until(page, (s) => s.tablecloths[0].state === 'idle' && s.pixel.grounded);
   expect((await observe(page)).tablecloths[0].offset).toBe(0);

@@ -33,6 +33,7 @@ import type { ImpactWorld } from './domain/impact-world';
 
 /** Immutable observation contract; never exposes Phaser objects or state setters. */
 export interface GameTestState {
+  readonly lighting?: Readonly<{ time: number; automatic: boolean; mode: string }> | null;
   readonly windowParallax?: readonly {
     readonly frameX: number;
     readonly frameY: number;

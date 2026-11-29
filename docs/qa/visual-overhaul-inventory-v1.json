@@ -1,0 +1,2076 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "f40e6c214ec6e123f7e98ad4c38c66189bbcf13a",
+  "purpose": "Abnahmeinventar für #405–#409; kein Nachweis fertiger Produktion. Baseline-Raumgeometrie und Asset-Schlüssel dürfen durch neue Bilddichte nicht verändert werden.",
+  "assets": [
+    {
+      "key": "bedroom-curtain",
+      "baselinePath": "assets/objects/bedroom/bedroom-curtain.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 120
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-curtain-tear",
+      "baselinePath": "assets/objects/bedroom/bedroom-curtain-tear.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 18,
+        "height": 26
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "sleep-pad",
+      "baselinePath": "assets/objects/bedroom/bedroom-catbed.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 96,
+        "height": 30
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-spiderplant-intact",
+      "baselinePath": "assets/objects/bedroom/bedroom-spiderplant-intact.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-spiderplant-bitten",
+      "baselinePath": "assets/objects/bedroom/bedroom-spiderplant-bitten.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-lamp",
+      "baselinePath": "assets/objects/bedroom/bedroom-lamp.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 28,
+        "height": 38
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-runner",
+      "baselinePath": "assets/objects/bedroom/bedroom-runner.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 310,
+        "height": 36
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-bed",
+      "baselinePath": "assets/environment/bedroom/bedroom-bed.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 264,
+        "height": 128
+      },
+      "family": "assets/environment/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-nightstand",
+      "baselinePath": "assets/environment/bedroom/bedroom-nightstand.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 72,
+        "height": 64
+      },
+      "family": "assets/environment/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-wardrobe",
+      "baselinePath": "assets/environment/bedroom/bedroom-wardrobe.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 120,
+        "height": 278
+      },
+      "family": "assets/environment/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-door",
+      "baselinePath": "assets/environment/bedroom/bedroom-door.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 112,
+        "height": 216
+      },
+      "family": "assets/environment/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-window",
+      "baselinePath": "assets/environment/bedroom/bedroom-window.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 112,
+        "height": 184
+      },
+      "family": "assets/environment/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-plaster",
+      "baselinePath": "assets/environment/bedroom/bedroom-plaster.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 256,
+        "height": 256
+      },
+      "family": "assets/environment/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-floor",
+      "baselinePath": "assets/environment/bedroom/bedroom-floor.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 512,
+        "height": 128
+      },
+      "family": "assets/environment/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-laundry-folded",
+      "baselinePath": "assets/objects/bedroom/bedroom-laundry-folded.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 96,
+        "height": 48
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-laundry-rumpled",
+      "baselinePath": "assets/objects/bedroom/bedroom-laundry-rumpled.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 96,
+        "height": 48
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-laundry-spilled",
+      "baselinePath": "assets/objects/bedroom/bedroom-laundry-spilled.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 152,
+        "height": 48
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-basket-upright",
+      "baselinePath": "assets/objects/bedroom/bedroom-basket-upright.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 80,
+        "height": 48
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "bedroom-basket-spilled",
+      "baselinePath": "assets/objects/bedroom/bedroom-basket-spilled.png",
+      "loader": "game/play/assets/bedroom-art.ts",
+      "baselinePng": {
+        "width": 152,
+        "height": 48
+      },
+      "family": "assets/objects/bedroom",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "books-stacked",
+      "baselinePath": "assets/objects/books/books-stacked.png",
+      "loader": "game/play/assets/book-art.ts",
+      "baselinePng": {
+        "width": 48,
+        "height": 36
+      },
+      "family": "assets/objects/books",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "books-upright",
+      "baselinePath": "assets/objects/books/books-upright.png",
+      "loader": "game/play/assets/book-art.ts",
+      "baselinePng": {
+        "width": 48,
+        "height": 36
+      },
+      "family": "assets/objects/books",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "books-fallen",
+      "baselinePath": "assets/objects/books/books-fallen.png",
+      "loader": "game/play/assets/book-art.ts",
+      "baselinePng": {
+        "width": 96,
+        "height": 24
+      },
+      "family": "assets/objects/books",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "hairball",
+      "baselinePath": "assets/objects/carpet/hairball.png",
+      "loader": "game/play/assets/carpet-art.ts",
+      "baselinePng": {
+        "width": 32,
+        "height": 16
+      },
+      "family": "assets/objects/carpet",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "catgrass-intact",
+      "baselinePath": "assets/objects/catgrass/catgrass-intact.png",
+      "loader": "game/play/assets/catgrass-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/catgrass",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "catgrass-bitten",
+      "baselinePath": "assets/objects/catgrass/catgrass-bitten.png",
+      "loader": "game/play/assets/catgrass-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/catgrass",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "catgrass-soil",
+      "baselinePath": "assets/objects/catgrass/catgrass-soil.png",
+      "loader": "game/play/assets/catgrass-art.ts",
+      "baselinePng": {
+        "width": 80,
+        "height": 10
+      },
+      "family": "assets/objects/catgrass",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "couch-cozy",
+      "baselinePath": "assets/objects/couch/couch-cozy.png",
+      "loader": "game/play/assets/couch-art.ts",
+      "baselinePng": {
+        "width": 136,
+        "height": 80
+      },
+      "family": "assets/objects/couch",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "couch-worn",
+      "baselinePath": "assets/objects/couch/couch-worn.png",
+      "loader": "game/play/assets/couch-art.ts",
+      "baselinePng": {
+        "width": 136,
+        "height": 80
+      },
+      "family": "assets/objects/couch",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "couch-scratch",
+      "baselinePath": "assets/objects/couch/couch-scratch.png",
+      "loader": "game/play/assets/couch-art.ts",
+      "baselinePng": {
+        "width": 14,
+        "height": 16
+      },
+      "family": "assets/objects/couch",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "curtain-rust",
+      "baselinePath": "assets/objects/curtain/curtain-rust.png",
+      "loader": "game/play/assets/curtain-art.ts",
+      "baselinePng": {
+        "width": 56,
+        "height": 178
+      },
+      "family": "assets/objects/curtain",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "curtain-tear",
+      "baselinePath": "assets/objects/curtain/curtain-tear.png",
+      "loader": "game/play/assets/curtain-art.ts",
+      "baselinePng": {
+        "width": 12,
+        "height": 20
+      },
+      "family": "assets/objects/curtain",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "dish-cup",
+      "baselinePath": "assets/objects/dishes/cup.png",
+      "loader": "game/play/assets/dish-art.ts",
+      "baselinePng": {
+        "width": 24,
+        "height": 26
+      },
+      "family": "assets/objects/dishes",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "dish-plate",
+      "baselinePath": "assets/objects/dishes/plate.png",
+      "loader": "game/play/assets/dish-art.ts",
+      "baselinePng": {
+        "width": 32,
+        "height": 10
+      },
+      "family": "assets/objects/dishes",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "dish-shard",
+      "baselinePath": "assets/objects/dishes/shard.png",
+      "loader": "game/play/assets/dish-art.ts",
+      "baselinePng": {
+        "width": 10,
+        "height": 8
+      },
+      "family": "assets/objects/dishes",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "favorite-ball",
+      "baselinePath": "assets/objects/favorite-ball/favorite-ball.png",
+      "loader": "game/play/assets/favorite-ball-art.ts",
+      "baselinePng": {
+        "width": 16,
+        "height": 16
+      },
+      "family": "assets/objects/favorite-ball",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "food-bag-intact",
+      "baselinePath": "assets/objects/food-bag/food-bag-intact.png",
+      "loader": "game/play/assets/food-bag-art.ts",
+      "baselinePng": {
+        "width": 32,
+        "height": 44
+      },
+      "family": "assets/objects/food-bag",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "food-bag-spilled",
+      "baselinePath": "assets/objects/food-bag/food-bag-spilled.png",
+      "loader": "game/play/assets/food-bag-art.ts",
+      "baselinePng": {
+        "width": 96,
+        "height": 28
+      },
+      "family": "assets/objects/food-bag",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "food-bowl",
+      "baselinePath": "assets/objects/food-bowl/food-bowl.png",
+      "loader": "game/play/assets/food-bowl-art.ts",
+      "baselinePng": {
+        "width": 36,
+        "height": 16
+      },
+      "family": "assets/objects/food-bowl",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "fridge-upright",
+      "baselinePath": "assets/objects/fridge/upright.png",
+      "loader": "game/play/assets/fridge-art.ts",
+      "baselinePng": {
+        "width": 160,
+        "height": 320
+      },
+      "family": "assets/objects/fridge",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "fridge-open",
+      "baselinePath": "assets/objects/fridge/open.png",
+      "loader": "game/play/assets/fridge-art.ts",
+      "baselinePng": {
+        "width": 208,
+        "height": 320
+      },
+      "family": "assets/objects/fridge",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "fridge-ajar",
+      "baselinePath": "assets/objects/fridge/ajar.png",
+      "loader": "game/play/assets/fridge-art.ts",
+      "baselinePng": {
+        "width": 160,
+        "height": 320
+      },
+      "family": "assets/objects/fridge",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "herb-basil-intact",
+      "baselinePath": "assets/objects/herbs/basil-intact.png",
+      "loader": "game/play/assets/herb-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/herbs",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "herb-basil-bitten",
+      "baselinePath": "assets/objects/herbs/basil-bitten.png",
+      "loader": "game/play/assets/herb-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/herbs",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "herb-parsley-intact",
+      "baselinePath": "assets/objects/herbs/parsley-intact.png",
+      "loader": "game/play/assets/herb-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/herbs",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "herb-parsley-bitten",
+      "baselinePath": "assets/objects/herbs/parsley-bitten.png",
+      "loader": "game/play/assets/herb-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/herbs",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "herb-mint-intact",
+      "baselinePath": "assets/objects/herbs/mint-intact.png",
+      "loader": "game/play/assets/herb-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/herbs",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "herb-mint-bitten",
+      "baselinePath": "assets/objects/herbs/mint-bitten.png",
+      "loader": "game/play/assets/herb-art.ts",
+      "baselinePng": {
+        "width": 40,
+        "height": 60
+      },
+      "family": "assets/objects/herbs",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "kitchen-plaster",
+      "baselinePath": "assets/environment/kitchen/kitchen-plaster.png",
+      "loader": "game/play/assets/kitchen-art.ts",
+      "baselinePng": {
+        "width": 256,
+        "height": 256
+      },
+      "family": "assets/environment/kitchen",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "kitchen-stool",
+      "baselinePath": "assets/environment/kitchen/kitchen-stool.png",
+      "loader": "game/play/assets/kitchen-art.ts",
+      "baselinePng": {
+        "width": 80,
+        "height": 70
+      },
+      "family": "assets/environment/kitchen",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "kitchen-table",
+      "baselinePath": "assets/environment/kitchen/kitchen-table.png",
+      "loader": "game/play/assets/kitchen-art.ts",
+      "baselinePng": {
+        "width": 220,
+        "height": 140
+      },
+      "family": "assets/environment/kitchen",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "kitchen-counter",
+      "baselinePath": "assets/environment/kitchen/kitchen-counter.png",
+      "loader": "game/play/assets/kitchen-art.ts",
+      "baselinePng": {
+        "width": 340,
+        "height": 210
+      },
+      "family": "assets/environment/kitchen",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "kitchen-wall-cabinet",
+      "baselinePath": "assets/environment/kitchen/kitchen-wall-cabinet.png",
+      "loader": "game/play/assets/kitchen-art.ts",
+      "baselinePng": {
+        "width": 340,
+        "height": 78
+      },
+      "family": "assets/environment/kitchen",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "kitchen-wall-tiles",
+      "baselinePath": "assets/environment/kitchen/kitchen-wall-tiles.png",
+      "loader": "game/play/assets/kitchen-art.ts",
+      "baselinePng": {
+        "width": 256,
+        "height": 256
+      },
+      "family": "assets/environment/kitchen",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "kitchen-floor-tiles",
+      "baselinePath": "assets/environment/kitchen/kitchen-floor-tiles.png",
+      "loader": "game/play/assets/kitchen-art.ts",
+      "baselinePng": {
+        "width": 512,
+        "height": 512
+      },
+      "family": "assets/environment/kitchen",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "pantry-jar",
+      "baselinePath": "assets/objects/pantry/jar.png",
+      "loader": "game/play/assets/pantry-art.ts",
+      "baselinePng": {
+        "width": 28,
+        "height": 34
+      },
+      "family": "assets/objects/pantry",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "pantry-tin",
+      "baselinePath": "assets/objects/pantry/tin.png",
+      "loader": "game/play/assets/pantry-art.ts",
+      "baselinePng": {
+        "width": 32,
+        "height": 28
+      },
+      "family": "assets/objects/pantry",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "pantry-jar-broken",
+      "baselinePath": "assets/objects/pantry/jar-broken.png",
+      "loader": "game/play/assets/pantry-art.ts",
+      "baselinePng": {
+        "width": 76,
+        "height": 24
+      },
+      "family": "assets/objects/pantry",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "pantry-tin-opened",
+      "baselinePath": "assets/objects/pantry/tin-opened.png",
+      "loader": "game/play/assets/pantry-art.ts",
+      "baselinePng": {
+        "width": 84,
+        "height": 32
+      },
+      "family": "assets/objects/pantry",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "pantry-glass-shard",
+      "baselinePath": "assets/objects/pantry/glass-shard.png",
+      "loader": "game/play/assets/pantry-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/pantry",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "picture-pixel",
+      "baselinePath": "assets/objects/pictures/picture-pixel.png",
+      "loader": "game/play/assets/picture-art.ts",
+      "baselinePng": {
+        "width": 54,
+        "height": 56
+      },
+      "family": "assets/objects/pictures",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "picture-berlin",
+      "baselinePath": "assets/objects/pictures/picture-berlin.png",
+      "loader": "game/play/assets/picture-art.ts",
+      "baselinePng": {
+        "width": 54,
+        "height": 56
+      },
+      "family": "assets/objects/pictures",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "picture-cozy",
+      "baselinePath": "assets/objects/pictures/picture-cozy.png",
+      "loader": "game/play/assets/picture-art.ts",
+      "baselinePng": {
+        "width": 54,
+        "height": 56
+      },
+      "family": "assets/objects/pictures",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-plaster",
+      "baselinePath": "assets/environment/living-room/room-plaster.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 64,
+        "height": 64
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-panel",
+      "baselinePath": "assets/environment/living-room/room-panel.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 48,
+        "height": 64
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-floor",
+      "baselinePath": "assets/environment/living-room/room-floor.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 48,
+        "height": 12
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-ceiling",
+      "baselinePath": "assets/environment/living-room/room-ceiling.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 48,
+        "height": 7
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-window",
+      "baselinePath": "assets/environment/living-room/room-window.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 56,
+        "height": 92
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-picture",
+      "baselinePath": "assets/environment/living-room/room-picture.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 54,
+        "height": 56
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-door",
+      "baselinePath": "assets/environment/living-room/room-door.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 56,
+        "height": 108
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "room-rug",
+      "baselinePath": "assets/environment/living-room/room-rug.png",
+      "loader": "game/play/assets/room-art.ts",
+      "baselinePng": {
+        "width": 215,
+        "height": 15
+      },
+      "family": "assets/environment/living-room",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "shelf-left",
+      "baselinePath": "assets/objects/shelves/shelf-left.png",
+      "loader": "game/play/assets/shelf-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/shelves",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "shelf-center",
+      "baselinePath": "assets/objects/shelves/shelf-center.png",
+      "loader": "game/play/assets/shelf-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/shelves",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "shelf-right",
+      "baselinePath": "assets/objects/shelves/shelf-right.png",
+      "loader": "game/play/assets/shelf-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/shelves",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "shelf-break",
+      "baselinePath": "assets/objects/shelves/shelf-break.png",
+      "loader": "game/play/assets/shelf-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/shelves",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "shelf-bracket",
+      "baselinePath": "assets/objects/shelves/shelf-bracket.png",
+      "loader": "game/play/assets/shelf-art.ts",
+      "baselinePng": {
+        "width": 4,
+        "height": 10
+      },
+      "family": "assets/objects/shelves",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-paper",
+      "baselinePath": "assets/objects/study/study-paper-stacked.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 48,
+        "height": 36
+      },
+      "family": "assets/objects/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-paper-fallen",
+      "baselinePath": "assets/objects/study/study-paper-fallen.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 96,
+        "height": 24
+      },
+      "family": "assets/objects/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-pen-cup",
+      "baselinePath": "assets/objects/study/study-pen-cup.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 28,
+        "height": 42
+      },
+      "family": "assets/objects/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-pen-cup-spilled",
+      "baselinePath": "assets/objects/study/study-pen-cup-spilled.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 88,
+        "height": 26
+      },
+      "family": "assets/objects/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "picture-poster-space",
+      "baselinePath": "assets/objects/study/study-poster-space.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 108,
+        "height": 112
+      },
+      "family": "assets/objects/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "picture-poster-arcade",
+      "baselinePath": "assets/objects/study/study-poster-arcade.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 108,
+        "height": 112
+      },
+      "family": "assets/objects/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-desk",
+      "baselinePath": "assets/environment/study/study-desk.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 280,
+        "height": 148
+      },
+      "family": "assets/environment/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-chair",
+      "baselinePath": "assets/environment/study/study-chair.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 80,
+        "height": 156
+      },
+      "family": "assets/environment/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-bookcase",
+      "baselinePath": "assets/environment/study/study-bookcase.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 136,
+        "height": 318
+      },
+      "family": "assets/environment/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-bookcase-board",
+      "baselinePath": "assets/environment/study/study-bookcase-board.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 116,
+        "height": 14
+      },
+      "family": "assets/environment/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "study-monitor",
+      "baselinePath": "assets/environment/study/study-monitor.png",
+      "loader": "game/play/assets/study-art.ts",
+      "baselinePng": {
+        "width": 110,
+        "height": 96
+      },
+      "family": "assets/environment/study",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "tablecloth-pattern",
+      "baselinePath": "assets/objects/tablecloth/pattern.png",
+      "loader": "game/play/assets/tablecloth-art.ts",
+      "baselinePng": {
+        "width": 32,
+        "height": 32
+      },
+      "family": "assets/objects/tablecloth",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "tablecloth-pile",
+      "baselinePath": "assets/objects/tablecloth/pile.png",
+      "loader": "game/play/assets/tablecloth-art.ts",
+      "baselinePng": {
+        "width": 112,
+        "height": 36
+      },
+      "family": "assets/objects/tablecloth",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "trash-bin-intact",
+      "baselinePath": "assets/objects/trash-bin/intact.png",
+      "loader": "game/play/assets/trash-bin-art.ts",
+      "baselinePng": {
+        "width": 48,
+        "height": 60
+      },
+      "family": "assets/objects/trash-bin",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "trash-bin-spilled",
+      "baselinePath": "assets/objects/trash-bin/spilled.png",
+      "loader": "game/play/assets/trash-bin-art.ts",
+      "baselinePng": {
+        "width": 132,
+        "height": 46
+      },
+      "family": "assets/objects/trash-bin",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "vase-terracotta",
+      "baselinePath": "assets/objects/vases/vase-terracotta-intact.png",
+      "loader": "game/play/assets/vase-art.ts",
+      "baselinePng": {
+        "width": 18,
+        "height": 28
+      },
+      "family": "assets/objects/vases",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "vase-blue",
+      "baselinePath": "assets/objects/vases/vase-blue-intact.png",
+      "loader": "game/play/assets/vase-art.ts",
+      "baselinePng": {
+        "width": 18,
+        "height": 28
+      },
+      "family": "assets/objects/vases",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "vase-gold",
+      "baselinePath": "assets/objects/vases/vase-gold-intact.png",
+      "loader": "game/play/assets/vase-art.ts",
+      "baselinePng": {
+        "width": 18,
+        "height": 28
+      },
+      "family": "assets/objects/vases",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "vase-mellow",
+      "baselinePath": "assets/objects/vases/vase-mellow-intact.png",
+      "loader": "game/play/assets/vase-art.ts",
+      "baselinePng": {
+        "width": 18,
+        "height": 28
+      },
+      "family": "assets/objects/vases",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "vase-shard-terracotta",
+      "baselinePath": "assets/objects/vases/vase-terracotta-shard.png",
+      "loader": "game/play/assets/vase-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/vases",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "vase-shard-blue",
+      "baselinePath": "assets/objects/vases/vase-blue-shard.png",
+      "loader": "game/play/assets/vase-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/vases",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    },
+    {
+      "key": "vase-shard-gold",
+      "baselinePath": "assets/objects/vases/vase-gold-shard.png",
+      "loader": "game/play/assets/vase-art.ts",
+      "baselinePng": {
+        "width": 8,
+        "height": 8
+      },
+      "family": "assets/objects/vases",
+      "productionReplacement": null,
+      "visualReview": "pending"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "living-room",
+      "world": {
+        "width": 960,
+        "height": 540,
+        "floorY": 468
+      },
+      "spawn": {
+        "x": 110,
+        "surfaceId": "floor"
+      },
+      "goal": {
+        "id": "favorite-ball",
+        "kind": "toy",
+        "spawn": {
+          "size": "small",
+          "category": "toy",
+          "random": false,
+          "reason": "main-goal"
+        },
+        "label": "Lieblingsball",
+        "motivation": "Pixel will spielen. Finde seinen Lieblingsball und bleib kurz bei ihm.",
+        "surfaceId": "upper-shelf",
+        "x": 850,
+        "dwellMs": 1200
+      },
+      "platforms": [
+        {
+          "id": "lower-shelf",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 502,
+            "y": 304,
+            "width": 146,
+            "height": 16
+          }
+        },
+        {
+          "id": "middle-shelf",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 584,
+            "y": 224,
+            "width": 96,
+            "height": 16
+          }
+        },
+        {
+          "id": "upper-shelf",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 840,
+            "y": 154,
+            "width": 80,
+            "height": 16
+          }
+        }
+      ],
+      "decorations": [
+        {
+          "kind": "image",
+          "asset": "room-window",
+          "bounds": {
+            "x": 682,
+            "y": 126,
+            "width": 112,
+            "height": 184
+          }
+        },
+        {
+          "kind": "image",
+          "asset": "room-door",
+          "bounds": {
+            "x": 848,
+            "y": 252,
+            "width": 112,
+            "height": 216
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "couch",
+          "variant": "cozy-couch",
+          "placement": {
+            "mode": "surface",
+            "x": 180,
+            "surfaceId": "floor"
+          }
+        },
+        {
+          "id": "curtain",
+          "variant": "warm-curtain",
+          "placement": {
+            "mode": "area",
+            "x": 728,
+            "y": 112
+          }
+        },
+        {
+          "id": "heirloom-vase",
+          "variant": "heirloom-vase",
+          "placement": {
+            "mode": "surface",
+            "x": 890,
+            "surfaceId": "upper-shelf"
+          }
+        },
+        {
+          "id": "living-room-rug",
+          "variant": "living-room-rug",
+          "placement": {
+            "mode": "surface",
+            "x": 245,
+            "surfaceId": "floor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "world": {
+        "width": 960,
+        "height": 540,
+        "floorY": 468
+      },
+      "spawn": {
+        "x": 110,
+        "surfaceId": "floor"
+      },
+      "goal": {
+        "id": "kitchen-food-bowl",
+        "kind": "food",
+        "albumVariant": "food-bowl",
+        "spawn": {
+          "size": "small",
+          "category": "food",
+          "random": false,
+          "reason": "main-goal"
+        },
+        "label": "Erreiche deinen Futternapf auf der Arbeitsplatte",
+        "motivation": "Der Magen knurrt. Zum Glück führt ein Weg zum Napf.",
+        "surfaceId": "kitchen-counter",
+        "x": 860,
+        "dwellMs": 1200
+      },
+      "platforms": [
+        {
+          "id": "kitchen-stool",
+          "asset": "wood-shelf",
+          "appearance": "stool",
+          "bounds": {
+            "x": 220,
+            "y": 398,
+            "width": 80,
+            "height": 14
+          }
+        },
+        {
+          "id": "kitchen-table",
+          "asset": "wood-shelf",
+          "appearance": "table",
+          "bounds": {
+            "x": 340,
+            "y": 328,
+            "width": 220,
+            "height": 14
+          }
+        },
+        {
+          "id": "kitchen-counter",
+          "asset": "wood-shelf",
+          "appearance": "counter",
+          "bounds": {
+            "x": 620,
+            "y": 258,
+            "width": 340,
+            "height": 210
+          }
+        },
+        {
+          "id": "kitchen-door-shelf",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 16,
+            "y": 202,
+            "width": 104,
+            "height": 16
+          }
+        },
+        {
+          "id": "kitchen-wall-shelf",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 276,
+            "y": 218,
+            "width": 136,
+            "height": 16
+          }
+        },
+        {
+          "id": "kitchen-fridge",
+          "asset": "wood-shelf",
+          "appearance": "fridge",
+          "bounds": {
+            "x": 608,
+            "y": 148,
+            "width": 160,
+            "height": 320
+          }
+        }
+      ],
+      "decorations": [
+        {
+          "kind": "image",
+          "asset": "room-door",
+          "bounds": {
+            "x": 0,
+            "y": 252,
+            "width": 112,
+            "height": 216
+          }
+        },
+        {
+          "kind": "image",
+          "asset": "room-window",
+          "bounds": {
+            "x": 430,
+            "y": 48,
+            "width": 112,
+            "height": 184
+          }
+        },
+        {
+          "kind": "image",
+          "asset": "kitchen-wall-cabinet",
+          "bounds": {
+            "x": 620,
+            "y": 52,
+            "width": 340,
+            "height": 78
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "kitchen-tablecloth",
+          "variant": "warm-tablecloth",
+          "placement": {
+            "mode": "surface",
+            "surfaceId": "kitchen-table",
+            "x": 450
+          }
+        }
+      ]
+    },
+    {
+      "id": "bedroom",
+      "world": {
+        "width": 960,
+        "height": 540,
+        "floorY": 468
+      },
+      "spawn": {
+        "x": 100,
+        "surfaceId": "floor"
+      },
+      "goal": {
+        "id": "cozy-sleep",
+        "kind": "rest",
+        "albumVariant": "sleep-pad",
+        "spawn": {
+          "size": "medium",
+          "category": "rest",
+          "random": false,
+          "reason": "main-goal"
+        },
+        "label": "gemütlichen Schlafplatz",
+        "motivation": "Pixel ist müde. Finde dein Katzenbett unter dem großen Bett und bleib kurz liegen.",
+        "surfaceId": "floor",
+        "x": 470,
+        "dwellMs": 1600
+      },
+      "platforms": [
+        {
+          "id": "bedroom-lower-shelf",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 700,
+            "y": 270,
+            "width": 90,
+            "height": 16
+          }
+        },
+        {
+          "id": "bedroom-upper-shelf",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 580,
+            "y": 116,
+            "width": 146,
+            "height": 16
+          }
+        },
+        {
+          "id": "nightstand",
+          "asset": "wood-shelf",
+          "appearance": "nightstand",
+          "bounds": {
+            "x": 220,
+            "y": 404,
+            "width": 72,
+            "height": 64
+          }
+        },
+        {
+          "id": "bed",
+          "asset": "wood-shelf",
+          "appearance": "bed",
+          "bounds": {
+            "x": 356,
+            "y": 340,
+            "width": 264,
+            "height": 22
+          }
+        },
+        {
+          "id": "wardrobe",
+          "asset": "wood-shelf",
+          "appearance": "wardrobe",
+          "bounds": {
+            "x": 800,
+            "y": 190,
+            "width": 120,
+            "height": 278
+          }
+        }
+      ],
+      "decorations": [
+        {
+          "kind": "image",
+          "asset": "bedroom-door",
+          "bounds": {
+            "x": 12,
+            "y": 252,
+            "width": 112,
+            "height": 216
+          }
+        },
+        {
+          "kind": "image",
+          "asset": "bedroom-window",
+          "bounds": {
+            "x": 220,
+            "y": 106,
+            "width": 112,
+            "height": 184
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "bedroom-curtain-left",
+          "variant": "short-khaki-curtain",
+          "placement": {
+            "mode": "area",
+            "x": 186,
+            "y": 100
+          }
+        },
+        {
+          "id": "bedroom-curtain-right",
+          "variant": "short-khaki-curtain",
+          "placement": {
+            "mode": "area",
+            "x": 326,
+            "y": 100
+          }
+        },
+        {
+          "id": "bedside-lamp",
+          "variant": "bedside-lamp",
+          "placement": {
+            "mode": "surface",
+            "x": 278,
+            "surfaceId": "nightstand"
+          }
+        },
+        {
+          "id": "bedroom-runner",
+          "variant": "bedroom-runner",
+          "placement": {
+            "mode": "surface",
+            "x": 324,
+            "surfaceId": "floor"
+          }
+        },
+        {
+          "id": "folded-laundry",
+          "variant": "folded-laundry",
+          "placement": {
+            "mode": "surface",
+            "x": 562,
+            "surfaceId": "bed"
+          }
+        },
+        {
+          "id": "laundry-basket",
+          "variant": "laundry-basket",
+          "placement": {
+            "mode": "surface",
+            "x": 752,
+            "surfaceId": "floor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "world": {
+        "width": 960,
+        "height": 540,
+        "floorY": 468
+      },
+      "spawn": {
+        "x": 860,
+        "surfaceId": "floor"
+      },
+      "goal": {
+        "id": "window-toy",
+        "kind": "toy",
+        "albumVariant": "window-toy",
+        "spawn": {
+          "size": "small",
+          "category": "toy",
+          "random": false,
+          "reason": "main-goal"
+        },
+        "label": "Lieblingsspielzeug auf der Fensterbank",
+        "motivation": "Pixel möchte sein Lieblingsspielzeug am Fenster erreichen.",
+        "surfaceId": "study-windowsill",
+        "x": 268,
+        "dwellMs": 1200
+      },
+      "platforms": [
+        {
+          "id": "study-chair",
+          "asset": "wood-shelf",
+          "appearance": "study-chair",
+          "bounds": {
+            "x": 690,
+            "y": 400,
+            "width": 80,
+            "height": 16
+          }
+        },
+        {
+          "id": "study-desk",
+          "asset": "wood-shelf",
+          "appearance": "study-desk",
+          "bounds": {
+            "x": 358,
+            "y": 320,
+            "width": 280,
+            "height": 20
+          }
+        },
+        {
+          "id": "study-windowsill",
+          "asset": "wood-shelf",
+          "appearance": "wood-shelf",
+          "bounds": {
+            "x": 190,
+            "y": 222,
+            "width": 152,
+            "height": 16
+          }
+        },
+        {
+          "id": "study-bookcase",
+          "asset": "wood-shelf",
+          "appearance": "study-bookcase",
+          "bounds": {
+            "x": 24,
+            "y": 150,
+            "width": 136,
+            "height": 14
+          }
+        },
+        {
+          "id": "study-bookcase-middle",
+          "asset": "wood-shelf",
+          "appearance": "study-bookcase-board",
+          "bounds": {
+            "x": 34,
+            "y": 260,
+            "width": 116,
+            "height": 14
+          }
+        },
+        {
+          "id": "study-bookcase-lower",
+          "asset": "wood-shelf",
+          "appearance": "study-bookcase-board",
+          "bounds": {
+            "x": 34,
+            "y": 360,
+            "width": 116,
+            "height": 14
+          }
+        }
+      ],
+      "decorations": [
+        {
+          "kind": "image",
+          "asset": "bedroom-door",
+          "bounds": {
+            "x": 848,
+            "y": 252,
+            "width": 112,
+            "height": 216
+          }
+        },
+        {
+          "kind": "image",
+          "asset": "bedroom-window",
+          "bounds": {
+            "x": 210,
+            "y": 38,
+            "width": 112,
+            "height": 184
+          }
+        },
+        {
+          "kind": "image",
+          "asset": "study-monitor",
+          "bounds": {
+            "x": 504,
+            "y": 224,
+            "width": 110,
+            "height": 96
+          }
+        }
+      ],
+      "objects": [
+        {
+          "id": "study-lamp",
+          "variant": "study-desk-lamp",
+          "placement": {
+            "mode": "surface",
+            "x": 376,
+            "surfaceId": "study-desk"
+          }
+        }
+      ]
+    }
+  ],
+  "objectVariants": [
+    {
+      "id": "study-space-poster",
+      "kind": "picture",
+      "appearance": "poster-space",
+      "geometry": null,
+      "albumAsset": "picture-poster-space",
+      "rooms": ["study"],
+      "previewOnly": false
+    },
+    {
+      "id": "study-arcade-poster",
+      "kind": "picture",
+      "appearance": "poster-arcade",
+      "geometry": null,
+      "albumAsset": "picture-poster-arcade",
+      "rooms": ["study"],
+      "previewOnly": false
+    },
+    {
+      "id": "study-papers",
+      "kind": "books",
+      "appearance": "paper",
+      "geometry": null,
+      "albumAsset": "study-paper",
+      "rooms": ["study"],
+      "previewOnly": false
+    },
+    {
+      "id": "study-pen-cup",
+      "kind": "pantry",
+      "appearance": "pen-cup",
+      "geometry": null,
+      "albumAsset": "study-pen-cup",
+      "rooms": ["study"],
+      "previewOnly": false
+    },
+    {
+      "id": "study-desk-lamp",
+      "kind": "lamp",
+      "appearance": null,
+      "geometry": null,
+      "albumAsset": "bedroom-lamp",
+      "rooms": ["study"],
+      "previewOnly": false
+    },
+    {
+      "id": "short-khaki-curtain",
+      "kind": "curtain",
+      "appearance": "khaki",
+      "geometry": {
+        "width": 40,
+        "height": 120
+      },
+      "albumAsset": "bedroom-curtain",
+      "rooms": ["bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "bedroom-spiderplant",
+      "kind": "plant",
+      "appearance": "spiderplant",
+      "geometry": null,
+      "albumAsset": "bedroom-spiderplant",
+      "rooms": ["bedroom", "study"],
+      "previewOnly": false
+    },
+    {
+      "id": "bedside-lamp",
+      "kind": "lamp",
+      "appearance": null,
+      "geometry": null,
+      "albumAsset": "bedroom-lamp",
+      "rooms": ["bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "bedroom-runner",
+      "kind": "carpet",
+      "appearance": "runner",
+      "geometry": {
+        "width": 310,
+        "height": 36
+      },
+      "albumAsset": "bedroom-runner",
+      "rooms": ["bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "folded-laundry",
+      "kind": "laundry",
+      "appearance": "pile",
+      "geometry": null,
+      "albumAsset": "laundry-pile",
+      "rooms": ["bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "laundry-basket",
+      "kind": "laundry",
+      "appearance": "basket",
+      "geometry": null,
+      "albumAsset": "laundry-basket",
+      "rooms": ["bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "warm-tablecloth",
+      "kind": "tablecloth",
+      "appearance": null,
+      "geometry": {
+        "width": 220,
+        "hang": 60
+      },
+      "albumAsset": "tablecloth-pile",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "pasta-jar",
+      "kind": "pantry",
+      "appearance": "jar",
+      "geometry": null,
+      "albumAsset": "pantry-jar",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "biscuit-tin",
+      "kind": "pantry",
+      "appearance": "tin",
+      "geometry": null,
+      "albumAsset": "pantry-tin",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "cream-trash-bin",
+      "kind": "trash-bin",
+      "appearance": null,
+      "geometry": null,
+      "albumAsset": "trash-bin-intact",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "kitchen-basil",
+      "kind": "plant",
+      "appearance": "basil",
+      "geometry": null,
+      "albumAsset": "herb-basil",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "kitchen-parsley",
+      "kind": "plant",
+      "appearance": "parsley",
+      "geometry": null,
+      "albumAsset": "herb-parsley",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "kitchen-mint",
+      "kind": "plant",
+      "appearance": "mint",
+      "geometry": null,
+      "albumAsset": "herb-mint",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "cream-cup",
+      "kind": "dish",
+      "appearance": "cup",
+      "geometry": null,
+      "albumAsset": "dish-cup",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "cream-plate",
+      "kind": "dish",
+      "appearance": "plate",
+      "geometry": null,
+      "albumAsset": "dish-plate",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "dry-food-bag",
+      "kind": "food-bag",
+      "appearance": null,
+      "geometry": null,
+      "albumAsset": "food-bag-intact",
+      "rooms": ["kitchen"],
+      "previewOnly": false
+    },
+    {
+      "id": "living-room-rug",
+      "kind": "carpet",
+      "appearance": null,
+      "geometry": {
+        "width": 430,
+        "height": 30
+      },
+      "albumAsset": "hairball",
+      "rooms": ["living-room"],
+      "previewOnly": false
+    },
+    {
+      "id": "pixel-portrait",
+      "kind": "picture",
+      "appearance": "pixel",
+      "geometry": null,
+      "albumAsset": "picture-pixel",
+      "rooms": ["living-room", "kitchen", "bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "berlin-tower",
+      "kind": "picture",
+      "appearance": "berlin",
+      "geometry": null,
+      "albumAsset": "picture-berlin",
+      "rooms": ["living-room", "kitchen", "bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "cozy-nook",
+      "kind": "picture",
+      "appearance": "cozy",
+      "geometry": null,
+      "albumAsset": "picture-cozy",
+      "rooms": ["living-room", "kitchen", "bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "cozy-couch",
+      "kind": "couch",
+      "appearance": "cozy",
+      "geometry": {
+        "width": 254,
+        "height": 28,
+        "seatRise": 98
+      },
+      "albumAsset": "couch-cozy",
+      "rooms": ["living-room"],
+      "previewOnly": false
+    },
+    {
+      "id": "worn-couch",
+      "kind": "couch",
+      "appearance": "worn",
+      "geometry": {
+        "width": 254,
+        "height": 28,
+        "seatRise": 98
+      },
+      "albumAsset": "couch-worn",
+      "rooms": ["living-room"],
+      "previewOnly": true
+    },
+    {
+      "id": "warm-curtain",
+      "kind": "curtain",
+      "appearance": null,
+      "geometry": {
+        "width": 112,
+        "height": 356
+      },
+      "albumAsset": "curtain-rust",
+      "rooms": ["living-room"],
+      "previewOnly": false
+    },
+    {
+      "id": "catgrass",
+      "kind": "plant",
+      "appearance": null,
+      "geometry": null,
+      "albumAsset": "catgrass-intact",
+      "rooms": ["living-room"],
+      "previewOnly": false
+    },
+    {
+      "id": "small-vase",
+      "kind": "vase",
+      "appearance": "terracotta",
+      "geometry": null,
+      "albumAsset": "vase-terracotta",
+      "rooms": ["living-room", "bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "blue-vase",
+      "kind": "vase",
+      "appearance": "blue",
+      "geometry": null,
+      "albumAsset": "vase-blue",
+      "rooms": ["living-room", "bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "heirloom-vase",
+      "kind": "vase",
+      "appearance": "gold",
+      "geometry": null,
+      "albumAsset": "vase-gold",
+      "rooms": ["living-room", "bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "mellow-vase",
+      "kind": "vase",
+      "appearance": "mellow",
+      "geometry": null,
+      "albumAsset": "vase-mellow",
+      "rooms": ["living-room", "bedroom"],
+      "previewOnly": false
+    },
+    {
+      "id": "reading-books",
+      "kind": "books",
+      "appearance": null,
+      "geometry": null,
+      "albumAsset": "books-stacked",
+      "rooms": ["living-room", "bedroom", "study"],
+      "previewOnly": false
+    },
+    {
+      "id": "upright-books",
+      "kind": "books",
+      "appearance": "upright",
+      "geometry": null,
+      "albumAsset": "books-upright",
+      "rooms": ["living-room", "bedroom", "study"],
+      "previewOnly": false
+    }
+  ]
+}

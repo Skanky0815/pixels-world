@@ -40,7 +40,7 @@ test('Standardcontent erhält Raum, Spawn, Sofageometrie und Vasenscoring des Pr
   const couch = room.objects.find((object) => object.kind === 'couch');
 
   assert.ok(couch);
-  assert.deepEqual(couch.config.seat, { x: 180, y: 370, width: 254, height: 28 });
+  assert.deepEqual(couch.config.seat, { x: 180, y: 388, width: 254, height: 28 });
   assert.equal(couch.config.reach, 20);
   assert.deepEqual(
     room.objects
@@ -90,7 +90,7 @@ test('Auflagehöhen folgen referenzierten Flächen einschließlich eines Sofas',
 
   assert.equal(vase?.kind, 'vase');
   assert.ok(vase?.kind === 'vase');
-  assert.equal(vase.config.shelfY, 370);
+  assert.equal(vase.config.shelfY, 388);
 });
 
 test('Doppelte Instanz-/Flächen-IDs werden vor dem Szenenaufbau zurückgewiesen', () => {

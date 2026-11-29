@@ -109,8 +109,8 @@ for (const event of [
     const released = selectQa({ event, requested, fullRound: true, paths: ['README.md'] });
     assert.equal(released.scope, 'all');
     assert.equal(released.quality, true);
-    assert.equal(released.jobs.length, 4);
-    assert.ok(released.jobs.every((job) => job.scope === 'all' && job.total === 4));
+    assert.equal(released.jobs.length, 8);
+    assert.ok(released.jobs.every((job) => job.scope === 'all' && job.total === 8));
   }
 }
 for (const requested of ['all', 'smoke', 'landing', 'play', 'both', 'integration'])
@@ -119,7 +119,7 @@ assert.throws(() => selectQa({ event: 'workflow_dispatch', requested: 'invalid' 
 assert.equal(selectQa({ event: 'workflow_run' }).scope, 'all');
 assert.equal(selectionFromEnvironment({ QA_EVENT: 'pull_request' }).scope, 'all');
 
-// PR groups are explicit; reusable release QA retains its complete four shards.
+// PR groups are explicit; reusable release QA retains its complete eight shards.
 assert.deepEqual(
   browserJobs('landing', 'pull_request').map((job) => job.area),
   ['landing', 'integration'],
@@ -132,10 +132,10 @@ assert.deepEqual(
   browserJobs('both', 'pull_request').map((job) => job.area),
   ['landing', 'play', 'integration'],
 );
-assert.equal(browserJobs('all', 'pull_request').length, 6);
+assert.equal(browserJobs('all', 'pull_request').length, 10);
 assert.deepEqual(
   browserJobs('all', 'workflow_run').map((job) => job.shard),
-  [1, 2, 3, 4],
+  [1, 2, 3, 4, 5, 6, 7, 8],
 );
 assert.deepEqual(browserJobs('none', 'push'), []);
 const scripts = JSON.parse(
@@ -267,7 +267,7 @@ try {
     QA_REQUESTED_SCOPE: 'landing',
   });
   assert.equal(released.scope, 'all');
-  assert.equal(JSON.parse(released.jobs).length, 4);
+  assert.equal(JSON.parse(released.jobs).length, 8);
   assert.ok(JSON.parse(released.jobs).every((job) => job.area === 'all' && job.scope === 'all'));
 } finally {
   rmSync(root, { recursive: true, force: true });

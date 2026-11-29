@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { PNG } from 'pngjs';
 
 const source = PNG.sync.read(
-  readFileSync(new URL('../../assets/pixel/pixel-idle-master.png', import.meta.url)),
+  readFileSync(new URL('../../assets/ui/visual-overhaul-v1/pixel-neutral-v1.png', import.meta.url)),
 );
 const target = new URL('../../public/icons/', import.meta.url);
 mkdirSync(target, { recursive: true });
@@ -16,8 +16,8 @@ function icon(size, ratio) {
     for (let x = 0; x < size; x++) {
       const index = (y * size + x) * 4;
       image.data.set([36, 31, 41, 255], index);
-      const sx = Math.floor(((x - offset) * 22) / extent) + 10;
-      const sy = Math.floor(((y - offset) * 22) / extent);
+      const sx = Math.floor(((x - offset) * source.width) / extent);
+      const sy = Math.floor(((y - offset) * source.height) / extent);
       if (x < offset || y < offset || x >= offset + extent || y >= offset + extent) continue;
       const pixel = source.data.subarray(
         (sy * source.width + sx) * 4,

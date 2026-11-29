@@ -56,7 +56,7 @@ test('Schlafziel: Boden unter dem Bett und Stillstand erforderlich, eigene pausi
   assert.ok(room.goal.x > 340 && room.goal.x < 620);
   assert.ok(room.goal.dwellMs < OBJECTS['bedroom-runner'].rules.delayMs);
   assert.equal(room.objects.find((object) => object.kind === 'lamp')?.config.id, 'bedside-lamp');
-  assert.equal(goal.advance(2000, { ...contact, bottom: 340 }, false), false);
+  assert.equal(goal.advance(2000, { ...contact, bottom: 370 }, false), false);
   assert.equal(goal.advance(1599, contact, false), false);
   assert.equal(goal.advance(1, contact, false), true);
   const rest = new GoalRest();

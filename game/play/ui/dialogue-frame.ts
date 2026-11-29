@@ -20,9 +20,9 @@ export function dialogueFrame(
       result ? 260 : 235,
       bounds.width,
       result ? 310 : 218,
-      0x403a35,
+      0x332d3b,
     )
-    .setStrokeStyle(2, 0xd4b488);
+    .setStrokeStyle(2, 0xb9a488);
 
   return { ...bounds, panel };
 }

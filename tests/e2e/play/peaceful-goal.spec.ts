@@ -3,6 +3,7 @@ import { climbToBall } from './goal-support';
 import { changeLanguage } from '../support/pause-support';
 import { PEACEFUL_GOAL_LINES } from '../../../game/play/content/peaceful-goal';
 import { copy, resolveText } from '../../../game/shared/i18n/locale';
+import saraProduction from '../../../assets/sara/production-v1/metadata-v1.json' with { type: 'json' };
 
 test(
   'Friedlicher Fund: sofortiger Satz, Sprachwechsel und Abschluss ohne Minispiel',
@@ -50,7 +51,10 @@ test(
 
     expect(ended.reconciliation.stage).toBe('waiting');
     expect(ended.ending).toMatchObject({ kind: 'head', complete: true });
-    expect(ended.sara).toMatchObject({ texture: 'sara-ending', frame: 11 });
+    expect(ended.sara).toMatchObject({
+      texture: 'sara-ending-0-v2',
+      frame: saraProduction.contacts.head.restingFrame,
+    });
     expect(ended.result).toMatchObject({
       peaceful: true,
       outcome: 'success',

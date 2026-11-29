@@ -5,38 +5,10 @@ import {
   BEDROOM_PLANT_SLOTS,
   BEDROOM_WALL_SLOTS,
 } from './bedroom-slots.ts';
-import type { Bounds } from '../../interactions/contracts.ts';
-import type { Decoration, RoomDefinition } from '../definitions.ts';
+import type { RoomDefinition } from '../definitions.ts';
 import { copy } from '../../../shared/i18n/locale.ts';
 
 const WHITE_TRIM = 0xf1eee5;
-
-// Decorative white casings sit outside the painted sprites; they add no collision.
-// eslint-disable-next-line max-lines-per-function -- Die vier dekorativen Leisten bilden zusammen genau eine Fenster-/Türfassung.
-function whiteFrame(b: Bounds, bottom = true): readonly Decoration[] {
-  return [
-    {
-      kind: 'rect',
-      color: WHITE_TRIM,
-      bounds: { x: b.x - 6, y: b.y - 6, width: b.width + 12, height: 6 },
-    },
-    { kind: 'rect', color: WHITE_TRIM, bounds: { x: b.x - 6, y: b.y, width: 6, height: b.height } },
-    {
-      kind: 'rect',
-      color: WHITE_TRIM,
-      bounds: { x: b.x + b.width, y: b.y, width: 6, height: b.height },
-    },
-    ...(bottom
-      ? [
-          {
-            kind: 'rect' as const,
-            color: WHITE_TRIM,
-            bounds: { x: b.x - 10, y: b.y + b.height, width: b.width + 20, height: 6 },
-          },
-        ]
-      : []),
-  ];
-}
 
 /** Hand-built first bedroom. Final raster art preserves the approved support geometry. */
 export const BEDROOM = {
@@ -103,7 +75,7 @@ export const BEDROOM = {
       asset: 'wood-shelf',
       appearance: 'bed',
       durability: { stability: 'stable' },
-      bounds: { x: 356, y: 340, width: 264, height: 22 },
+      bounds: { x: 356, y: 370, width: 264, height: 22 },
     },
     {
       id: 'wardrobe',
@@ -118,8 +90,6 @@ export const BEDROOM = {
     { kind: 'rect', bounds: { x: 184, y: 96, width: 184, height: 4 }, color: WHITE_TRIM },
     { kind: 'rect', bounds: { x: 0, y: 0, width: 960, height: 10 }, color: WHITE_TRIM },
     { kind: 'rect', bounds: { x: 0, y: 10, width: 960, height: 4 }, color: 0xc5c9bb },
-    ...whiteFrame({ x: 12, y: 252, width: 112, height: 216 }, false),
-    ...whiteFrame({ x: 220, y: 106, width: 112, height: 184 }),
     { kind: 'image', asset: 'bedroom-door', bounds: { x: 12, y: 252, width: 112, height: 216 } },
     { kind: 'image', asset: 'bedroom-window', bounds: { x: 220, y: 106, width: 112, height: 184 } },
   ],

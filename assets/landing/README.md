@@ -27,6 +27,45 @@ den Dialog noch nicht bestätigen und den Spielbereich `#game` samt aktuellem HT
 ein Start-Seed dürfen die Aufnahme reproduzierbar machen; Spielzustand oder
 Bildinhalt werden nicht nachträglich verändert.
 
+## Aufnahme-Pipeline für den neuen Grafikstand
+
+Nach vollständiger Asset-Integration und eingefrorenem Runtime-Stand zuerst den
+normalen Produktionsbuild und einen eigenen lokalen Preview-Server verwenden:
+
+```sh
+npm run build -- --base=/pixels-world/
+npm exec vite preview -- --base=/pixels-world/ --host 127.0.0.1 --port 5405 --strictPort
+```
+
+Für parallele QA einen eigenen Ausgabeordner wie
+`/private/tmp/pixels-visual-capture-prod` bei Build (`--outDir`), Preview (`--outDir`)
+und Aufnahme (`--dist`) angeben, damit kein Testlauf den Aufnahmebuild überschreibt.
+
+In einem zweiten Terminal:
+
+```sh
+node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-world/ --dist dist
+node tools/assets/prepare-social-card.mjs
+```
+
+Die Aufnahme verwendet frische Browserkontexte in 1280×800, echte Menü-, Lauf-,
+Sprung-, Kletter- und Versöhnungseingaben sowie eine kontrollierte Browser-Uhr
+und einen dokumentierten Startzufall. Sie lehnt DEV-Seiten und den E2E-Observer
+ab. Saras Heimkehr durchläuft die normalen Produktionszeiten; das Album wird
+erst nach einer wirklich erfolgreichen Versöhnung mit genau einem bestätigten
+Sofafund aufgenommen. Alle unbekannten Einträge bleiben geheim. Das Banner
+zeigt eine eigenständige echte Kletteraufnahme im breiten 1280×560-Spielfenster,
+kein zusammengesetztes Motiv. Der responsive Spielausschnitt wird so aufgenommen;
+die fertige PNG wird nicht nachträglich zugeschnitten oder gestreckt.
+
+PNG-Dateien werden unmittelbar aus dem sichtbaren Spiel-/Album-Bereich
+aufgenommen, ohne nachträgliche Bildbearbeitung. `capture-metadata-v2.json`
+zeichnet Ausschnitt, Eingaben, Bildmaße und Prüfsummen sowie Revision,
+ungesicherte Arbeitsbaumänderungen und einen Hash des verwendeten Buildinhalts
+auf. Anschließend alle Aufnahmen visuell prüfen und den Produktionsbuild für
+die aktualisierten Vorschau- und Landingbilder erneuern. Keine Aufnahme parallel
+zu Runtime-Schreibzugriffen oder reservierten QA-Testservern starten.
+
 ## Linkvorschau und Suchmaschinen
 
 `node tools/assets/prepare-social-card.mjs` rendert die Linkkarte aus dem vorhandenen

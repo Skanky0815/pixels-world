@@ -19,7 +19,7 @@ test(
     expect(found.homecoming.stage).toBe('waiting');
     expect(found.sara.visible).toBe(true);
     expect(found.sara.portrait.texture).toBe('sara-friendly');
-    await until(page, (s) => s.ballPlay.phase === 'tap-right' && s.pixel.visualFrame === 20, 8);
+    await until(page, (s) => s.ballPlay.phase === 'tap-right' && s.pixel.visualFrame === 7, 8);
     await expectCharacterView(page, 'pixel-ball.png', { x: 800, y: 62, width: 136, height: 104 });
     await until(page, (s) => s.ballPlay.elapsedMs >= 1600);
     const right = await state(page);

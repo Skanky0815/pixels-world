@@ -40,9 +40,13 @@ export async function climbToTableLanding(page: Page) {
 
 export async function climbFromTableToFridge(page: Page) {
   await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 581);
-  await move(page, ['ArrowUp'], (s) => s.pixel.bottom <= 170);
-  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 688);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 148) < 2);
+  await move(page, ['ArrowUp'], (s) => s.pixel.bottom <= 202);
+  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 676);
+  await move(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
+  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 180) < 2);
+  expect((await observe(page)).pixel.visualY).toBeCloseTo(198, 1);
+  // Auf der kleineren Auflage vor dem nächsten Sprung Abstand zur rechten Dose halten.
+  await move(page, ['ArrowLeft'], (s) => s.pixel.x <= 660);
 }
 
 export async function climbToCounterLanding(page: Page) {

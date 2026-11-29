@@ -1,0 +1,29 @@
+{
+  "tool": "Built-in Imagegen",
+  "assets": [
+    {
+      "name": "couch",
+      "prompt": "Generate a NEW production pixel-art game sprite sheet, genuinely transparent background. Reference image1 is STYLE/PALETTE only (Sara's approved Berlin Altbau apartment), reference image2 is old sofa GEOMETRY only. Exactly TWO cells arranged vertically, same sofa in both, front side-on orthographic, each silhouette same dimensions and placement. A modern low charcoal fabric two-seat sofa with subtly worn fine upholstery, thin dark outline, dark walnut legs, one muted aubergine cushion. Cell top: clean cozy sofa. Cell bottom: same sofa already somewhat worn, fine seam wear and small scuffs, no changed structure. Sofa proportions width:height about1.7:1, horizontal seat seam exactly37.5% from top to maintain gameplay platform. All four legs and full silhouette visible with air around. Draw at fine pixel-art resolution, dozens of small deliberate color clusters, subtle material shading; never upscale a coarse sprite. Neutral even diffuse ambient illumination: NO directed window light, NO glow, NO cast shadow outside silhouette. No room, people, text, labels, panel borders or checkerboard. Keep cells isolated on true alpha, enough space between. Output portrait contact sheet suitable to crop two production states.",
+      "references": [
+        "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png",
+        "assets/objects/couch/couch-cozy.png"
+      ]
+    },
+    {
+      "name": "bed",
+      "prompt": "Generate one NEW detailed pixel-art game production sprite, genuinely transparent background. Image1 STYLE only, image2 old bed GEOMETRY only. Straight side-on/front orthographic compact walnut bed, proportion2.06:1 wide, cream pillow on left, deep muted bordeaux/aubergine duvet with fine fabric folds and seam detail. Bed mattress top edge horizontal; upper mattress/duvet section about28% of complete bed height; dark slim wood frame under mattress, four legs and large completely TRANSPARENT walk-through void beneath bed between legs. No headboard projecting upward. Thin material-colored dark contour, small clean pixel clusters, native fine detail, like approved new apartment not old coarse sprite. Neutral even soft diffuse illumination, NO sunlight, no baked directional/cast shadows. No surroundings, no cat, no people, no labels, no text, no checkerboard. Full object centered with generous transparent margin.",
+      "references": [
+        "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png",
+        "assets/environment/bedroom/bedroom-bed.png"
+      ]
+    },
+    {
+      "name": "counter",
+      "prompt": "Generate one NEW fine detailed pixel-art game production sprite on genuinely transparent background. Image1 STYLE only, image2 old kitchen counter GEOMETRY and required proportions only. Straight frontal orthographic kitchen base cabinet run, exactly width:height1.62:1. Three warm muted bordeaux cabinet doors, dark walnut top with thin durable edge, small brushed brass vertical handles; visible fine wood grain and subtle paint material, slim dark plinth. All top/front opaque with absolutely NO holes in cabinet fronts. Crisp fine pixel clusters and thin dark material outlines, much finer than old image. Neutral even diffuse ambient light only, NO directional window light, NO cast shadow beyond silhouette, NO room. No sink or stove protruding over counter top. Full silhouette and flat top/flat feet baseline visible with transparent margin, no text, labels, people, cats or checkerboard.",
+      "references": [
+        "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png",
+        "assets/environment/kitchen/kitchen-counter.png"
+      ]
+    }
+  ]
+}

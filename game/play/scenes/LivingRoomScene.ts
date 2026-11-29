@@ -5,7 +5,6 @@ import { preloadTrashBinArt, trashBinArtReady } from '../assets/trash-bin-art';
 import { preloadPantryArt, pantryArtReady } from '../assets/pantry-art';
 import { AlbumBanners } from '../ui/AlbumBanners';
 import { EndingPresentation } from '../domain/ending-presentation';
-import { preloadSaraEndingArt } from '../assets/sara-ending-art';
 import { configureRoomHost } from '../host-resize';
 import { installFollowCamera } from '../follow-camera-preview';
 import { loadingScreen } from '../loading-screen';
@@ -58,11 +57,8 @@ import { roundResult, type RoundResult } from '../domain/round-result';
 import { RoundResultView } from '../ui/RoundResultView';
 import { Reconciliation } from '../domain/reconciliation';
 import { CharmPresentation } from '../domain/charm-presentation';
-import { preloadCharmArt } from '../assets/charm-art';
 import { ReconciliationView } from '../ui/ReconciliationView';
 import Phaser from 'phaser';
-import { ASSETS } from '../assets/definitions';
-import { spriteUrl } from '../assets/urls';
 import { characterRendering } from '../assets/character-rendering';
 import type { InputState } from '../input/input-state';
 import type { ResolvedRoom } from '../content/definitions';
@@ -170,11 +166,6 @@ export class LivingRoomScene extends Phaser.Scene {
     loadingScreen.track(this.load, Object.keys(DIALOGUE_PORTRAITS));
     preloadObjectAudio(this);
 
-    if (!characterRendering()) {
-      preloadCharmArt(this);
-      preloadSaraEndingArt(this);
-    }
-
     preloadDialoguePortraits(this);
     preloadVaseArt(this);
     preloadBedroomArt(this);
@@ -199,24 +190,10 @@ export class LivingRoomScene extends Phaser.Scene {
     preloadFavoriteBallArt(this);
 
     preloadFoodBowlArt(this);
-
-    if (!characterRendering()) {
-      this.preloadSprite(this.room.definition.pixelAsset);
-      this.preloadSprite('sara');
-    }
   }
 
   private isReady() {
     return this.scene.isActive() && !loadingScreen.blocking;
-  }
-
-  private preloadSprite(key: 'pixel' | 'sara') {
-    const asset = ASSETS[key];
-
-    this.load.spritesheet(key, spriteUrl(key), {
-      frameWidth: asset.frameWidth,
-      frameHeight: asset.frameHeight,
-    });
   }
 
   // eslint-disable-next-line max-lines-per-function -- Raum, Figuren und szenengebundene Diagnose werden in fester Aufbaufolge initialisiert.
@@ -432,6 +409,7 @@ export class LivingRoomScene extends Phaser.Scene {
             scene: this.scene.key,
             frame: this.game.loop.frame,
             windowParallax: characterRendering()?.windows?.(this) ?? [],
+            lighting: characterRendering()?.lighting?.(this) ?? null,
             generation,
             blurListeners: this.game.events.listenerCount(Phaser.Core.Events.BLUR),
             room: {
@@ -504,7 +482,7 @@ export class LivingRoomScene extends Phaser.Scene {
     this.plants = this.built.plants;
     this.vases = this.built.vases;
 
-    this.pixel = new Pixel(this, this.room.spawn);
+    this.pixel = new Pixel(this, this.room.spawn, this.room.definition.floor.y);
     connectObjectPhysics(
       this,
       this.built,
@@ -584,7 +562,7 @@ export class LivingRoomScene extends Phaser.Scene {
       () => this.returnToRooms(),
       this.room.dialogue,
     );
-    this.goalView = new GoalView(this, this.room.goal, this.difficulty);
+    this.goalView = new GoalView(this, this.room.goal, this.difficulty, room.floor.y);
     this.goalView.render(this.goal.snapshot(), this.started);
     this.menu = new PauseMenu({
       pause: (paused) => {
@@ -653,8 +631,16 @@ export class LivingRoomScene extends Phaser.Scene {
     this.reactionDamage.record(event, this.damagedObjectKind(event.objectId));
     this.recordDestruction(event);
     this.audio.playDamage(event);
-    this.events.emit('object-damaged', event, this.damagedObjectKind(event.objectId));
+    this.events.emit('object-damaged', event, this.damageFeedbackKind(event.objectId));
     this.discoverAlbum(event);
+  }
+
+  private damageFeedbackKind(objectId: string) {
+    const definition = this.built.entries.find((entry) => entry.object.id === objectId)?.definition;
+
+    return definition?.kind === 'pantry' && definition.config.appearance === 'pen-cup'
+      ? 'pen-cup'
+      : this.damagedObjectKind(objectId);
   }
 
   private damagedObjectKind(objectId: string) {
@@ -868,6 +854,7 @@ export class LivingRoomScene extends Phaser.Scene {
     else if (this.canPlay()) this.playFrame(input, elapsed);
     else this.advanceHomecoming(input, elapsed);
     this.presentFeedback(elapsed);
+    this.events.emit('round-daylight', this.round.snapshot(), elapsed);
   }
 
   private deferInput(input: InputState) {
@@ -978,7 +965,10 @@ export class LivingRoomScene extends Phaser.Scene {
   }
 
   private renderGoalRest() {
-    this.pixel.presentRest(this.goalRest.pose(motionPreferences.snapshot().reduced));
+    this.pixel.presentRest(
+      this.goalRest.pose(motionPreferences.snapshot().reduced),
+      this.goalRest.snapshot().elapsedMs,
+    );
   }
 
   private restingForSara() {
@@ -1039,6 +1029,8 @@ export class LivingRoomScene extends Phaser.Scene {
       pose.scale,
       this.foodEatingVisualX - this.foodEatingOrigin,
       pose.alignment < 1 ? anchorX < this.foodEatingOrigin : faceLeft,
+      'eat',
+      this.foodEating.snapshot().elapsedMs,
     );
     this.goalView.presentEating(this.foodEating.snapshot().active);
     this.goalView.render(this.goal.snapshot(), true);
@@ -1094,6 +1086,8 @@ export class LivingRoomScene extends Phaser.Scene {
       pose.scale,
       this.ballPlayVisualX - this.ballPlayOrigin,
       faceLeft,
+      'ball',
+      snapshot.elapsedMs,
     );
     this.goalView.presentBallPlay(offset, offset / 8, snapshot.active);
     this.goalView.render(this.goal.snapshot(), true);
@@ -1189,7 +1183,10 @@ export class LivingRoomScene extends Phaser.Scene {
       this.charmPresentation.motion.pose(motionPreferences.snapshot().reduced),
     );
 
-    this.pixel.presentCharm(homecomingCharmPose(pose, this.room.definition.homecomingSide));
+    this.pixel.presentCharm(
+      homecomingCharmPose(pose, this.room.definition.homecomingSide),
+      this.charmPresentation.snapshot(),
+    );
   }
 
   private readRoundResult() {
@@ -1244,8 +1241,8 @@ export class LivingRoomScene extends Phaser.Scene {
     const pose = this.ending.pose(motionPreferences.snapshot().reduced);
 
     if (!pose) return;
-    this.sara.renderEnding(pose);
     this.renderCharmMotion();
+    this.sara.renderEnding(pose, this.pixel.visualX);
   }
 
   private faceSara() {

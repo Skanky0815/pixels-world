@@ -1,0 +1,63 @@
+[
+  {
+    "name": "vases",
+    "columns": 4,
+    "rows": 2,
+    "cells": [
+      "terracotta-intact",
+      "blue-intact",
+      "gold-intact",
+      "mellow-intact",
+      "terracotta-shard",
+      "blue-shard",
+      "gold-shard",
+      null
+    ],
+    "detail": "Exactly FOUR columns by TWO rows, EIGHT equal square atlas cells. Row1: four small intact vases all proportion width:height18:28 and same bottom baseline: (1) warm terracotta ceramic round vase with narrow neck, (2) blue glazed ceramic vase with restrained cream decorative band, (3) warm aged brass/gold ceramic vase with delicate engraved ornament, (4) muted warm cream/mellow peach vase. Same coherent fine material realism as apartment. Row2: (1) ONE small terracotta triangular broken pottery shard, (2) ONE small blue ceramic shard, (3) ONE small gold/brass-colored shard, (4) COMPLETELY EMPTY TRANSPARENT CELL. Fragments must be single tiny shards, not broken piles or whole vases. No scattered fragments outside assigned cells.",
+    "prompt": "Use case: stylized-concept. Create NEW production pixel-art game sprites for Pixel's World. The reference image supplies ONLY approved fine pixel-art style and subdued material palette, NOT its sunlight, room or composition. Draw genuinely new fine pixel details, small deliberate clean color clusters and thin material-colored dark contours, not coarse upscaling. Orthographic straight-on side/front game view. Neutral even diffuse material illumination only: NO directional sunlight, NO glow or baked cast shadow. True transparent alpha background and all holes. Full silhouettes surrounded by generous transparent margins/gutters. No people, cats, room, table, floor, text, labels, watermark, border or checkerboard. Exact equal rectangular atlas cells, no separation lines. Exactly FOUR columns by TWO rows, EIGHT equal square atlas cells. Row1: four small intact vases all proportion width:height18:28 and same bottom baseline: (1) warm terracotta ceramic round vase with narrow neck, (2) blue glazed ceramic vase with restrained cream decorative band, (3) warm aged brass/gold ceramic vase with delicate engraved ornament, (4) muted warm cream/mellow peach vase. Same coherent fine material realism as apartment. Row2: (1) ONE small terracotta triangular broken pottery shard, (2) ONE small blue ceramic shard, (3) ONE small gold/brass-colored shard, (4) COMPLETELY EMPTY TRANSPARENT CELL. Fragments must be single tiny shards, not broken piles or whole vases. No scattered fragments outside assigned cells.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "herbs",
+    "columns": 3,
+    "rows": 2,
+    "cells": [
+      "basil-intact",
+      "parsley-intact",
+      "mint-intact",
+      "basil-bitten",
+      "parsley-bitten",
+      "mint-bitten"
+    ],
+    "detail": "Exactly THREE columns by TWO rows, SIX equal square cells. Top row: intact potted basil left, parsley center, mint right. Bottom row: the SAME respective potted herbs with some clearly bitten leaf edges/tips and missing leaves, retaining a readable full outer silhouette. Identical small warm terracotta pots with muted bordeaux rim across every cell, all pots same size, same x-center and bottom baseline. Each complete plant silhouette about width:height2:3. Basil broad rounded leaves; parsley frilly small leaves; mint pointed serrated leaves. Bottom versions retain same pot and overall scale, not shrunken or stretched. Fine natural leaf veins and pot material, neutral light.",
+    "prompt": "Use case: stylized-concept. Create NEW production pixel-art game sprites for Pixel's World. The reference image supplies ONLY approved fine pixel-art style and subdued material palette, NOT its sunlight, room or composition. Draw genuinely new fine pixel details, small deliberate clean color clusters and thin material-colored dark contours, not coarse upscaling. Orthographic straight-on side/front game view. Neutral even diffuse material illumination only: NO directional sunlight, NO glow or baked cast shadow. True transparent alpha background and all holes. Full silhouettes surrounded by generous transparent margins/gutters. No people, cats, room, table, floor, text, labels, watermark, border or checkerboard. Exact equal rectangular atlas cells, no separation lines. Exactly THREE columns by TWO rows, SIX equal square cells. Top row: intact potted basil left, parsley center, mint right. Bottom row: the SAME respective potted herbs with some clearly bitten leaf edges/tips and missing leaves, retaining a readable full outer silhouette. Identical small warm terracotta pots with muted bordeaux rim across every cell, all pots same size, same x-center and bottom baseline. Each complete plant silhouette about width:height2:3. Basil broad rounded leaves; parsley frilly small leaves; mint pointed serrated leaves. Bottom versions retain same pot and overall scale, not shrunken or stretched. Fine natural leaf veins and pot material, neutral light.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "pantry",
+    "columns": 2,
+    "rows": 3,
+    "cells": ["jar", "tin", "jar-broken", "tin-opened", "glass-shard", null],
+    "detail": "Exactly TWO columns by THREE rows, SIX equal square cells. Row1 left: closed clear glass pantry jar with tiny dry pasta and brass metal lid, proportion28:34. Row1 right: closed small warm cream cookie tin with muted bordeaux lid and subtle tiny heart motif (no lettering), proportion32:28. Row2 left: same jar BROKEN, lying low with a small bounded pile of pasta, brass lid and several glass pieces, wide horizontal spread proportion76:24, no intact jar. Row2 right: same tin opened and tilted sideways, lid separate with a few cookies nearby, wide horizontal spread proportion84:32; heart motif rotates with tin. Row3 left: exactly ONE tiny translucent pale gray glass shard. Row3 right: COMPLETELY EMPTY TRANSPARENT CELL. Full isolated contents/piles stay inside assigned cells. No extra objects, text or duplicated containers.",
+    "prompt": "Use case: stylized-concept. Create NEW production pixel-art game sprites for Pixel's World. The reference image supplies ONLY approved fine pixel-art style and subdued material palette, NOT its sunlight, room or composition. Draw genuinely new fine pixel details, small deliberate clean color clusters and thin material-colored dark contours, not coarse upscaling. Orthographic straight-on side/front game view. Neutral even diffuse material illumination only: NO directional sunlight, NO glow or baked cast shadow. True transparent alpha background and all holes. Full silhouettes surrounded by generous transparent margins/gutters. No people, cats, room, table, floor, text, labels, watermark, border or checkerboard. Exact equal rectangular atlas cells, no separation lines. Exactly TWO columns by THREE rows, SIX equal square cells. Row1 left: closed clear glass pantry jar with tiny dry pasta and brass metal lid, proportion28:34. Row1 right: closed small warm cream cookie tin with muted bordeaux lid and subtle tiny heart motif (no lettering), proportion32:28. Row2 left: same jar BROKEN, lying low with a small bounded pile of pasta, brass lid and several glass pieces, wide horizontal spread proportion76:24, no intact jar. Row2 right: same tin opened and tilted sideways, lid separate with a few cookies nearby, wide horizontal spread proportion84:32; heart motif rotates with tin. Row3 left: exactly ONE tiny translucent pale gray glass shard. Row3 right: COMPLETELY EMPTY TRANSPARENT CELL. Full isolated contents/piles stay inside assigned cells. No extra objects, text or duplicated containers.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "dishes",
+    "columns": 3,
+    "rows": 1,
+    "cells": ["cup", "plate", "shard"],
+    "detail": "Exactly THREE equal square cells in ONE horizontal row. Left: one cream ceramic cup with muted bordeaux rim, strong readable curved handle hole true transparent, proportion24:26, subtle ceramic material. Center: one very low flat cream ceramic dinner plate seen from slightly elevated side/front, muted bordeaux edge, proportion32:10, visible continuous rim. Right: ONE small cream/bordeaux pottery shard, proportion10:8. All same fine ceramic style, no liquid, no food, no saucer behind cup, no second objects.",
+    "prompt": "Use case: stylized-concept. Create NEW production pixel-art game sprites for Pixel's World. The reference image supplies ONLY approved fine pixel-art style and subdued material palette, NOT its sunlight, room or composition. Draw genuinely new fine pixel details, small deliberate clean color clusters and thin material-colored dark contours, not coarse upscaling. Orthographic straight-on side/front game view. Neutral even diffuse material illumination only: NO directional sunlight, NO glow or baked cast shadow. True transparent alpha background and all holes. Full silhouettes surrounded by generous transparent margins/gutters. No people, cats, room, table, floor, text, labels, watermark, border or checkerboard. Exact equal rectangular atlas cells, no separation lines. Exactly THREE equal square cells in ONE horizontal row. Left: one cream ceramic cup with muted bordeaux rim, strong readable curved handle hole true transparent, proportion24:26, subtle ceramic material. Center: one very low flat cream ceramic dinner plate seen from slightly elevated side/front, muted bordeaux edge, proportion32:10, visible continuous rim. Right: ONE small cream/bordeaux pottery shard, proportion10:8. All same fine ceramic style, no liquid, no food, no saucer behind cup, no second objects.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "food-bag",
+    "columns": 1,
+    "rows": 2,
+    "cells": ["intact", "spilled"],
+    "detail": "Exactly ONE column by TWO equal square cells. Top: one upright kraft/cream paper dry cat-food bag, folded top, muted bordeaux bottom band, small dark simple paw motif and tiny printed kibble shapes but absolutely NO lettering, proportion32:44. Bottom: SAME paper bag torn open and lying on its right side, a bounded small spill of brown kibble immediately beside it, full composition wide and low proportion96:28. Paw motif and printed kibble rotate physically with bag; only actual loose kibble rests on ground level. No upright bag in bottom cell, no second package. Same material and details, true transparent alpha around entire composition.",
+    "prompt": "Use case: stylized-concept. Create NEW production pixel-art game sprites for Pixel's World. The reference image supplies ONLY approved fine pixel-art style and subdued material palette, NOT its sunlight, room or composition. Draw genuinely new fine pixel details, small deliberate clean color clusters and thin material-colored dark contours, not coarse upscaling. Orthographic straight-on side/front game view. Neutral even diffuse material illumination only: NO directional sunlight, NO glow or baked cast shadow. True transparent alpha background and all holes. Full silhouettes surrounded by generous transparent margins/gutters. No people, cats, room, table, floor, text, labels, watermark, border or checkerboard. Exact equal rectangular atlas cells, no separation lines. Exactly ONE column by TWO equal square cells. Top: one upright kraft/cream paper dry cat-food bag, folded top, muted bordeaux bottom band, small dark simple paw motif and tiny printed kibble shapes but absolutely NO lettering, proportion32:44. Bottom: SAME paper bag torn open and lying on its right side, a bounded small spill of brown kibble immediately beside it, full composition wide and low proportion96:28. Paw motif and printed kibble rotate physically with bag; only actual loose kibble rests on ground level. No upright bag in bottom cell, no second package. Same material and details, true transparent alpha around entire composition.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  }
+]

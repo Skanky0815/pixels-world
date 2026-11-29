@@ -121,6 +121,7 @@ test('Gemeinsame Ausleerereignisse unterscheiden Decke, Müll, Kekse und Futter'
     ['tablecloth', 'feedbackTablecloth'],
     ['trash-bin', 'feedbackTrashBin'],
     ['pantry', 'feedbackPantryTin'],
+    ['pen-cup', 'feedbackPencils'],
     ['food-bag', 'feedbackFoodBag'],
     ['future-kind', 'feedbackFoodBag'],
   ] as const) {

@@ -11,6 +11,7 @@ export const BEDROOM_OBJECTS = {
     capabilities: ['climb', 'damage'],
     spawn: { size: 'large', category: 'furniture', random: false, reason: 'room-fixture' },
     geometry: { width: 40, height: 120 },
+    artHeight: 216,
     rules: CURTAIN_SLIDE,
     album: {
       id: 'curtain.khaki',

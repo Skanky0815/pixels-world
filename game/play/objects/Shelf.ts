@@ -54,7 +54,7 @@ export class Shelf implements Climbable {
         ? new FridgeArt(scene, b, floorY, this.id)
         : definition.appearance
           ? new StaticFurnitureArt(scene, b, floorY, definition.appearance)
-          : new ShelfArt(scene, b, this.decorations);
+          : new ShelfArt(scene, b, this.decorations, floorY);
     this.graphic = this.art.root;
     this.unsubscribeMotion = motionPreferences.subscribe(() => {
       if (motionPreferences.snapshot().reduced && !this.fridge) this.graphic.setAngle(0);
@@ -207,6 +207,10 @@ export class Shelf implements Climbable {
       debrisBoardHeight: this.art.debrisBoardHeight,
       angle: this.graphic.angle,
       y: this.graphic.y,
+      debrisVisualBottom:
+        this.art instanceof ShelfArt
+          ? this.graphic.y + this.art.debrisBottom + this.art.projection()
+          : null,
       fallProgress: this.fallProgress,
       isFridge: this.isFridge,
       fridge: this.fridge?.snapshot() ?? null,

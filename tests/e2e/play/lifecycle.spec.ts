@@ -50,7 +50,7 @@ test(
 
     // A fresh, undamaged round now covers the former standalone platform-reset case.
     await couch(page);
-    expect((await state(page)).pixel.bottom).toBeCloseTo(370, 0);
+    expect((await state(page)).pixel.bottom).toBeCloseTo(388, 0);
     await reset(page);
     expect((await state(page)).blurListeners).toBe(initial.blurListeners);
   },

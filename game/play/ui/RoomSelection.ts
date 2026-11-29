@@ -13,10 +13,10 @@ import { roomIcon } from './album-room-icons';
 import './room-selection.css';
 
 const previews = {
-  'living-room': { src: livingRoomPreview, alt: 'roomsPreview', width: 1100, height: 619 },
-  kitchen: { src: kitchenPreview, alt: 'roomsKitchenPreview', width: 1100, height: 619 },
-  bedroom: { src: bedroomPreview, alt: 'roomsBedroomPreview', width: 1100, height: 619 },
-  study: { src: studyPreview, alt: 'roomsStudyPreview', width: 1100, height: 619 },
+  'living-room': { src: livingRoomPreview, alt: 'roomsPreview', width: 1232, height: 640 },
+  kitchen: { src: kitchenPreview, alt: 'roomsKitchenPreview', width: 907, height: 510 },
+  bedroom: { src: bedroomPreview, alt: 'roomsBedroomPreview', width: 907, height: 510 },
+  study: { src: studyPreview, alt: 'roomsStudyPreview', width: 907, height: 510 },
 } as const;
 
 /** Menu presentation only: the scene owns room selection, reset and start state. */

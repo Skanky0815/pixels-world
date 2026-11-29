@@ -232,7 +232,8 @@ body.landing-page {
   flex-shrink: 0;
   width: 128px;
   height: 128px;
-  background: url('../../assets/pixel/pixel-sheet.png') 0 25% / 500% 500% no-repeat;
+  background: url('../../assets/ui/visual-overhaul-v1/pixel-walk-strip-v1.png') 0 0 / 600% 100%
+    no-repeat;
   image-rendering: pixelated;
 }
 .landing-finale {

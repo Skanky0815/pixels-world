@@ -1,0 +1,20 @@
+[
+  {
+    "name": "herbs",
+    "prompt": "Edit ONLY the background of this exact 3-column 2-row herb sprite atlas: remove ALL soft green/brown haze, colored glow, aura and shadow outside the actual opaque plant/pot silhouettes. Replace all those background pixels with genuine zero-alpha TRANSPARENCY. Preserve all six plants and pots pixel-for-pixel in identity, shape, palette, alignment, positions, cell grid and material shading. Preserve true alpha holes between leaves. No colored matte or halo anywhere. Do not add anything or redraw the plants. Atlas remains exactly3×2 with same six states.",
+    "reference": "sources/herbs-source-v1.png",
+    "selected": "sources/herbs-source-v2.png"
+  },
+  {
+    "name": "pantry",
+    "prompt": "Edit ONLY the background of this exact 2-column 3-row pantry sprite atlas: remove ALL soft colored halos, glow, aura and shadow outside the actual jar/tin/food/shard silhouettes. Those background pixels must become genuine zero-alpha TRANSPARENCY. Preserve all five existing object compositions, positions, shapes, cell layout, palette and material shading; preserve glass as readable transparent glass, keep actual food/fragments. Do not redraw objects. Bottom-right cell stays completely transparent. No colored matte or shadow. Exactly2×3 cells remain.",
+    "reference": "sources/pantry-source-v1.png",
+    "selected": "sources/pantry-source-v2.png"
+  },
+  {
+    "name": "vases",
+    "prompt": "Edit only the intact terracotta vase in the TOP-LEFT cell of this exact4-column2-row atlas: remove its diagonal hairline crack so the vase is clearly intact, restoring matching unbroken terracotta material. Keep its silhouette, contour, neck, colors, lighting, pixel-art style, size and position exactly unchanged. Preserve all other cells and the genuinely transparent background unchanged, including all three small shards and the empty bottom-right cell. No glow, no added background.",
+    "reference": "sources/vases-source-v1.png",
+    "selected": "sources/vases-source-v2.png"
+  }
+]

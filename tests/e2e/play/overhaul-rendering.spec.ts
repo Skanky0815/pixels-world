@@ -1,48 +1,45 @@
 /* eslint-disable max-lines-per-function -- Echte Eingaben und unveränderliche Beobachtungen bleiben pro Rendering-Szenario zusammen. */
 import { test, expect, start, state, until, waitForGame, holdUntil } from '../support/support';
-import { advanceRoundTo } from '../support/round-clock';
+import { advanceRoundTo, useIdleFrames } from '../support/round-clock';
 import type { Page } from '@playwright/test';
 import { observe, move as moveAny } from './kitchen-support';
+import reference from '../../../docs/qa/visual-overhaul-physics-v1.json' with { type: 'json' };
 
 const dev = 'http://127.0.0.1:4179/play.html';
+// Bewusste Sofa-Ausnahme: 18 Pixel tiefer endet der Sprung an der Unterseite sofort.
+// Die alte airborne-Messung bleibt im unveränderten Baselineinventar erhalten.
+const blockedUnderCouch = {
+  ...reference.airborne,
+  y: reference.spawn.y,
+  bottom: reference.spawn.bottom,
+  velocityY: 0,
+  grounded: true,
+};
 
 test.use({ viewport: { width: 1366, height: 900 } });
 
 async function moveAndJump(page: Page, art: boolean) {
   await start(page, `${dev}?room=living-room&room-seed=404${art ? '&art=overhaul' : ''}`);
+  expectPhysical((await state(page)).pixel, reference.spawn);
   await page.keyboard.down('ArrowRight');
-  await page.clock.runFor(350);
+  // Die RAF-Startphase kann 350 ms um einen Physikschritt verschieben; derselbe
+  // beobachtete Messpunkt hält Position, Tempo und Körpervergleich exakt.
+  await until(page, (s) => s.pixel.x >= reference.walking.x, 1);
   await page.keyboard.up('ArrowRight');
+  expectPhysical((await state(page)).pixel, reference.walking);
   await page.keyboard.down('Space');
   await page.clock.runFor(200);
   await page.keyboard.up('Space');
+  // Die kurze Landepose endet unabhängig von der RAF-Startphase vor dem Idlevergleich.
+  await until(page, (s) => s.pixel.grounded && s.pixel.visualTexture === 'overhaul-pixel-base', 1);
 
   return (await state(page)).pixel;
 }
 
-test('Renderingpilot ändert Texturen, nicht Pixels Körper oder Sprungbahn', async ({ page }) => {
-  const baseline = await moveAndJump(page, false);
-  const oldImages: string[] = [];
-
-  page.on('response', (response) => {
-    if (!response.headers()['content-type']?.startsWith('image/')) return;
-    const name = new URL(response.url()).pathname.split('/').at(-1);
-
-    if (['charm-sheet-v1.png', 'sara-sheet-v1.png', 'ending-sheet-v1.png'].includes(name ?? ''))
-      oldImages.push(name!);
-  });
-  const pilot = await moveAndJump(page, true);
-
-  expect(oldImages).toEqual([]);
-  expect(baseline.physicsTextureKind).toBe('image');
-  expect(pilot.physicsTextureKind).toBe('canvas');
-
-  expect(pilot.bodyWidth).toBe(52);
-  expect(pilot.bodyHeight).toBe(52);
-  expect(pilot.visualTexture).toBe('overhaul-pixel-movement');
-  expect(pilot.grounded).toBe(false);
-  expect(Math.abs(pilot.velocityY)).toBeGreaterThan(1);
-
+function expectPhysical(
+  actual: Awaited<ReturnType<typeof state>>['pixel'],
+  expected: typeof reference.spawn,
+) {
   for (const key of [
     'x',
     'y',
@@ -52,11 +49,64 @@ test('Renderingpilot ändert Texturen, nicht Pixels Körper oder Sprungbahn', as
     'bodyWidth',
     'bodyHeight',
   ] as const)
-    expect(pilot[key], key).toBeCloseTo(baseline[key], 3);
+    expect(actual[key], key).toBeCloseTo(expected[key], 3);
+  expect(actual.grounded).toBe(expected.grounded);
+  expect(actual.climbing).toBe(expected.climbing);
+}
+
+test('Neue Standardfiguren erhalten freie Physik und die bewusste tiefere Sofagrenze; DEV-Regler ändern keine Bewegung', async ({
+  page,
+}) => {
+  const oldImages: string[] = [];
+
+  page.on('response', (response) => {
+    if (!response.headers()['content-type']?.startsWith('image/')) return;
+    const name = new URL(response.url()).pathname.split('/').at(-1);
+
+    if (
+      [
+        'pixel-sheet.png',
+        'charm-sheet-v1.png',
+        'sara-sheet-v1.png',
+        'ending-sheet-v1.png',
+      ].includes(name ?? '')
+    )
+      oldImages.push(name!);
+  });
+  const regular = await moveAndJump(page, false);
+
+  expectPhysical(regular, blockedUnderCouch);
+  expect(regular.visualY).toBe(486);
+  expect(regular.physicsTextureKind).toBe('canvas');
+  expect(regular.visualTexture).toBe('overhaul-pixel-base');
+  await expect(page.locator('#rendering-pilot')).toHaveCount(0);
   await until(page, (s) => s.pixel.grounded);
-  expect((await state(page)).pixel.visualFrame).toBe(4);
+  expect((await state(page)).pixel.visualFrame).toBe(0);
   await page.clock.runFor(250);
   expect((await state(page)).pixel.visualTexture).toBe('overhaul-pixel-base');
+
+  const pilot = await moveAndJump(page, true);
+
+  expectPhysical(pilot, blockedUnderCouch);
+  expect(pilot.visualY).toBe(486);
+  expect(pilot.physicsTextureKind).toBe('canvas');
+  await expect(page.locator('#rendering-pilot')).toHaveCount(1);
+  expect(oldImages).toEqual([]);
+});
+
+test('Freier Sprung bleibt zur Vorhermessung unverändert und trennt Figur vom Körper', async ({
+  page,
+}) => {
+  await start(page, `${dev}?room=living-room&room-seed=404`);
+  await page.keyboard.down('Space');
+  await page.clock.runFor(200);
+  await page.keyboard.up('Space');
+  const pixel = (await state(page)).pixel;
+
+  expectPhysical(pixel, reference.freeFlight);
+  expect(pixel.visualY).toBeCloseTo(reference.freeFlight.bottom, 3);
+  expect(pixel.visualTexture).toBe('overhaul-pixel-movement');
+  expect(pixel.displayHeight).toBe(96);
 });
 
 test('Neue Sara bleibt bei Desktop, Tablet und Mobile mit Dialog im Bild', async ({ page }) => {
@@ -68,8 +118,11 @@ test('Neue Sara bleibt bei Desktop, Tablet und Mobile mit Dialog im Bild', async
     100,
   );
 
-  expect((await state(page)).sara.texture).toBe('overhaul-sara');
-  expect((await state(page)).sara.displayHeight).toBe(288);
+  expect((await state(page)).sara.texture).toBe('sara-reactions-v2');
+  expect((await state(page)).sara.displayHeight).toBe(272);
+  expect((await state(page)).sara.soleY).toBe(486);
+  expect((await state(page)).pixel.visualY).toBe(486);
+  await page.screenshot({ path: test.info().outputPath('foreground-sara-dialogue.png') });
 
   for (const [width, height] of [
     [1366, 900],
@@ -113,6 +166,7 @@ test('Fenster, Lampe und Monitor lassen sich unabhängig ohne Spielneustart verg
   const lamp = observed.lamps[0];
 
   expect(lamp).toBeDefined();
+  await page.screenshot({ path: test.info().outputPath('study-monitor-evening.png') });
 
   for (const [label, x, y] of [
     ['Lampenlicht', lamp.x + 50, lamp.y],
@@ -133,6 +187,11 @@ test('Fenster, Lampe und Monitor lassen sich unabhängig ohne Spielneustart verg
 
   await page.locator('#rendering-pilot summary').click();
   await page.getByLabel('Fensterlicht', { exact: true }).uncheck();
+  await page.getByLabel('Lichtvergleich', { exact: true }).selectOption('night');
+  await page.locator('#rendering-pilot summary').click();
+  await page.clock.runFor(32);
+  await page.screenshot({ path: test.info().outputPath('study-lights-disabled-night.png') });
+  await page.locator('#rendering-pilot summary').click();
   await page.getByLabel('Lichtvergleich', { exact: true }).selectOption('off');
   await page.clock.runFor(32);
   expect((await observe(page)).pixel.bodyWidth).toBe(52);
@@ -220,23 +279,20 @@ test('Fenstertiefe bewegt sich auch im schmalen Handy-Ausschnitt weiter', async 
 test('Tageszeiten und Zwischenstufen ändern Außenansicht und echtes Fensterlicht ohne Neustart', async ({
   page,
 }) => {
-  await start(page, `${dev}?room=living-room&art=overhaul&light=night&room-seed=404`);
-  const before = await state(page);
-
-  await holdUntil(page, ['ArrowRight'], (s) => s.camera.x > before.camera.x + 55);
+  await start(page, `${dev}?room=living-room&art=overhaul&light=night&room-seed=404&camera=room`);
   await page.clock.runFor(150);
   const window = (await state(page)).windowParallax![0];
   const glassX = window.frameX + 26;
   const glassY = window.frameY + 42;
   const night = await lightPatch(page, glassX, glassY);
-  const nightBeam = await lightPatch(page, window.frameX - 35, window.frameY + 205);
+  const nightBeam = await lightPatch(page, window.frameX + 135, window.frameY + 205);
 
   await page.locator('#rendering-pilot summary').click();
   await expect(page.getByLabel('Lichtvergleich', { exact: true })).toHaveValue('night');
   await page.getByLabel('Fensterlicht', { exact: true }).uncheck();
   await page.locator('#rendering-pilot summary').click();
   await page.clock.runFor(32);
-  expect((await lightPatch(page, window.frameX - 35, window.frameY + 205)).equals(nightBeam)).toBe(
+  expect((await lightPatch(page, window.frameX + 135, window.frameY + 205)).equals(nightBeam)).toBe(
     false,
   );
   expect((await lightPatch(page, glassX, glassY)).equals(night)).toBe(true);
@@ -264,17 +320,101 @@ test('Tageszeiten und Zwischenstufen ändern Außenansicht und echtes Fensterlic
   expect((await state(page)).pixel.bodyWidth).toBe(52);
 });
 
-test('Fenster links im Arbeitszimmer wirft Mondlicht nach innen in den Raum', async ({ page }) => {
+test('Beide Studyfenster beleuchten in derselben Richtung und behalten Mondlicht, Parallax und reduzierte Bewegung', async ({
+  page,
+}) => {
   await page.goto(`${dev}?room=study&art=overhaul&light=night&room-seed=404`);
   await waitForGame(page);
   await moveAny(page, ['Space'], (s) => s.started);
+  const initial = (await observe(page)).windowParallax!;
+
+  expect(initial.map((window) => [window.frameX, window.frameY])).toEqual([
+    [210, 38],
+    [690, 38],
+  ]);
   await moveAny(page, ['ArrowLeft'], (s) => s.pixel.x < 450);
   await page.clock.runFor(150);
-  const before = await lightPatch(page, 360, 278);
+  const moved = (await observe(page)).windowParallax!;
+
+  for (let index = 0; index < 2; index++) {
+    expect(moved[index].frameX).toBe(initial[index].frameX);
+    expect(moved[index].offsetX).not.toBe(initial[index].offsetX);
+    expect(moved[index].offsetX).toBe(moved[0].offsetX);
+  }
+
+  await page.goto(`${dev}?room=study&camera=room&art=overhaul&light=night&room-seed=404`);
+  await waitForGame(page);
+  await moveAny(page, ['Space'], (s) => s.started);
+  await page.clock.runFor(100);
+  await page.screenshot({ path: test.info().outputPath('study-two-windows-night.png') });
+  const before = [await lightPatch(page, 360, 278), await lightPatch(page, 840, 278)];
+  const opposite = await lightPatch(page, 660, 278);
 
   await page.locator('#rendering-pilot summary').click();
   await page.getByLabel('Fensterlicht', { exact: true }).uncheck();
   await page.locator('#rendering-pilot summary').click();
   await page.clock.runFor(32);
-  expect((await lightPatch(page, 360, 278)).equals(before)).toBe(false);
+  expect((await lightPatch(page, 360, 278)).equals(before[0])).toBe(false);
+  expect((await lightPatch(page, 840, 278)).equals(before[1])).toBe(false);
+  expect((await lightPatch(page, 660, 278)).equals(opposite)).toBe(true);
+  expect((await observe(page)).lighting).toMatchObject({ automatic: false, time: 3 });
+  await page.locator('#rendering-pilot summary').click();
+  await page.getByLabel('Fensterlicht', { exact: true }).check();
+  await page.getByLabel('Lichtvergleich', { exact: true }).selectOption('day');
+  await page.locator('#rendering-pilot summary').click();
+  await page.clock.runFor(32);
+  await page.screenshot({ path: test.info().outputPath('study-two-windows-day.png') });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('#game').focus();
+  await moveAny(page, ['ArrowLeft'], (s) => s.pixel.x < 330);
+  await page.clock.runFor(150);
+
+  for (const window of (await observe(page)).windowParallax!) {
+    expect(window.offsetX).toBe(0);
+    expect(window.offsetY).toBe(0);
+  }
+
+  await page.goto(`${dev}?room=study&camera=room&art=overhaul&light=night&room-seed=404`);
+  await waitForGame(page);
+  await moveAny(page, ['Space'], (s) => s.started);
+  await page.clock.runFor(100);
+  await page.screenshot({ path: test.info().outputPath('study-two-windows-full-night.png') });
+});
+
+test('Automatischer Tageslauf folgt dem echten Rundentimer, hält in Pause und startet nach Reset mittags', async ({
+  page,
+}) => {
+  await start(page, '/?camera=room&room-seed=404');
+  const initial = await state(page);
+
+  expect(initial.lighting?.automatic).toBe(true);
+  expect(initial.lighting!.time).toBeLessThan(0.01);
+  await page.screenshot({ path: test.info().outputPath('round-noon.png') });
+  await useIdleFrames(page);
+  await advanceRoundTo(page, initial.round.returnAtMs * 0.45);
+  const afternoon = await state(page);
+
+  expect(afternoon.lighting!.time).toBeCloseTo(
+    (3 * afternoon.round.elapsedMs) / afternoon.round.returnAtMs,
+    3,
+  );
+  expect(afternoon.lighting!.time).toBeGreaterThanOrEqual(1.35);
+  await page.screenshot({ path: test.info().outputPath('round-afternoon.png') });
+  await page.locator('.pause-toggle').click();
+  const paused = await state(page);
+
+  await page.clock.runFor(5000);
+  expect((await state(page)).round).toEqual(paused.round);
+  expect((await state(page)).lighting).toEqual(paused.lighting);
+  await page.locator('[data-pause-resume]').click();
+  await page.locator('#game').focus();
+  await advanceRoundTo(page, initial.round.returnAtMs);
+  await until(page, (s) => s.homecoming.stage === 'dialogue' && s.pixelReturn.stage === 'seated');
+  expect((await state(page)).lighting).toMatchObject({ automatic: true, time: 3 });
+  expect((await state(page)).round.endReason).toBe('timer');
+  await page.screenshot({ path: test.info().outputPath('round-homecoming-night.png') });
+  const generation = (await state(page)).generation;
+
+  await holdUntil(page, ['r'], (s) => s.generation > generation);
+  expect((await state(page)).lighting).toMatchObject({ automatic: true, time: 0 });
 });

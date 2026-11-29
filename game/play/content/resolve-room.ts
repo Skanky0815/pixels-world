@@ -240,6 +240,10 @@ function validateGeometry(
     `${path}.geometry.height`,
     value.kind === 'couch' ? Number.EPSILON : 42,
   );
+
+  if (value.kind === 'curtain' && value.artHeight !== undefined)
+    number(value.artHeight, `${path}.artHeight`, value.geometry.height);
+
   number(value.rules.damageIntervalMs, `${path}.rules.damageIntervalMs`, Number.EPSILON);
   integer(value.rules.maxDamage, `${path}.rules.maxDamage`, 1);
   integer(value.rules.damageValue, `${path}.rules.damageValue`);
@@ -664,12 +668,19 @@ class RoomResolver {
 
     bounds(area, room, `${path}.area`);
 
-    if (area.y + area.height > room.floor.y) fail(`${path}.area`, 'curtain extends below floor');
+    if (area.y + (d.artHeight ?? area.height) > room.floor.y)
+      fail(`${path}.area`, 'curtain extends below floor');
 
     return {
       ...base,
       kind: 'curtain',
-      config: { id: instance.id, area, rules: d.rules, appearance: d.appearance },
+      config: {
+        id: instance.id,
+        area,
+        rules: d.rules,
+        appearance: d.appearance,
+        artHeight: d.artHeight,
+      },
     };
   }
 

@@ -12,7 +12,7 @@ test('Fehlendes optionales Porträt blockiert weder Start noch Heimkehrdialog', 
   await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
   await page.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
   await seedRoundRandom(page);
-  await page.route('**/assets/sara-portrait-v1-*.png', (route) =>
+  await page.route('**/assets/sara-neutral-v1-*.png', (route) =>
     route.fulfill({ status: 503, body: 'Expected missing optional portrait' }),
   );
   await start(page, '/?round-profile=fast');

@@ -52,7 +52,7 @@ test('Sofa-Grafik verändert Sitzfläche und Regeln nicht', () => {
 
   assert.ok(legacy?.kind === 'couch');
   assert.equal(legacy.config.appearance, undefined);
-  assert.deepEqual(legacy.config.seat, { x: 180, y: 370, width: 254, height: 28 });
+  assert.deepEqual(legacy.config.seat, { x: 180, y: 388, width: 254, height: 28 });
   const couches = resolveRoom(COZY_REMIX, OBJECTS).objects.filter((o) => o.kind === 'couch');
 
   assert.equal(couches.length, 2);
@@ -61,7 +61,7 @@ test('Sofa-Grafik verändert Sitzfläche und Regeln nicht', () => {
   for (const couch of couches) {
     assert.equal(couch.config.appearance, 'worn');
     assert.equal(couch.config.rules.damageValue, 1);
-    assert.equal(couch.config.floorY - couch.config.seat.y, 98);
+    assert.equal(couch.config.floorY - couch.config.seat.y, 80);
   }
 });
 

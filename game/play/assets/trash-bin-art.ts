@@ -1,11 +1,13 @@
 import type Phaser from 'phaser';
-import intact from '../../../assets/objects/trash-bin/intact.png?url';
-import spilled from '../../../assets/objects/trash-bin/spilled.png?url';
+import { preloadWorldImage } from './world-image';
+
+const KEYS = ['trash-bin-intact', 'trash-bin-spilled'] as const;
+
 export function preloadTrashBinArt(scene: Phaser.Scene) {
-  scene.load.image('trash-bin-intact', intact);
-  scene.load.image('trash-bin-spilled', spilled);
+  for (const key of KEYS) preloadWorldImage(scene, key);
 }
 
+/** Scene restarts reuse the same already-loaded master textures. */
 export function trashBinArtReady(scene: Phaser.Scene) {
-  return ['trash-bin-intact', 'trash-bin-spilled'].every((key) => scene.textures.exists(key));
+  return KEYS.every((key) => scene.textures.exists(key));
 }

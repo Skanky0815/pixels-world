@@ -16,12 +16,12 @@ test(
     await expect(page.getByRole('button', { name: 'Sprung', exact: true })).toBeVisible();
     const before = (await state(page)).pixel.x;
 
-    await touch.press('right', 1);
-    await until(page, (s) => s.pixel.x > before + 35);
+    await touch.press('left', 1);
+    await until(page, (s) => s.pixel.x < before - 35);
     await touch.press('jump', 2);
     await until(page, (s) => !s.pixel.grounded && s.pixel.velocityY < 0);
     await touch.lift(2);
-    await expect(page.locator('[data-control="right"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-control="left"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-control="jump"]')).toHaveAttribute('aria-pressed', 'false');
     await touch.lift(1);
     await until(page, (s) => s.pixel.velocityX === 0);
