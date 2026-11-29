@@ -147,8 +147,8 @@ async function couch(page: Page) {
 }
 
 async function curtain(page: Page) {
-  // Walk under the furniture, using only real input to reach the curtain.
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 790);
+  // Aim at the cloth center, leaving the narrow switch-side strip free.
+  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 756);
   await holdUntil(page, ['ArrowUp'], (s) => s.pixel.climbing && s.pixel.y < 350);
 }
 
@@ -188,7 +188,7 @@ async function lowerShelf(page: Page) {
 }
 
 async function middleShelf(page: Page) {
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 790);
+  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 756);
   await holdUntil(page, ['ArrowUp'], (s) => s.pixel.climbing && s.pixel.y <= 220);
   await holdUntil(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 730);
   await holdUntil(page, ['ArrowRight'], (s) => s.pixel.velocityX >= 0);

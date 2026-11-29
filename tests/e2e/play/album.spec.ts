@@ -54,27 +54,39 @@ for (const mobile of [false, true]) {
       await loadIntro(page);
       await (await introAction(page, 'album')).click();
       const album = page.locator('.album-screen');
+      const pageSize = mobile ? 6 : 9;
 
       await expect(album).toBeVisible();
       await expect(album.locator('.album-overall')).toHaveText(
         `Insgesamt: 0 von ${albumEntries(true).length}`,
       );
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(9);
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(pageSize);
       await album.getByRole('button', { name: 'Nächste Seite', exact: true }).click();
-      await expect(album.locator('.album-pagination')).toContainText('Seite 2 von 2');
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(5);
+      await expect(album.locator('.album-pagination')).toContainText(
+        mobile ? 'Seite 2 von 3' : 'Seite 2 von 2',
+      );
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(mobile ? 6 : 5);
+
+      if (mobile) {
+        await album.getByRole('button', { name: 'Nächste Seite', exact: true }).click();
+        await expect(album.locator('.album-pagination')).toContainText('Seite 3 von 3');
+        await expect(album.locator('.album-tile:disabled')).toHaveCount(2);
+      }
+
       await expect(
         album.getByRole('button', { name: 'Nächste Seite', exact: true }),
       ).toBeDisabled();
+
+      if (mobile) await album.getByRole('button', { name: 'Vorige Seite', exact: true }).click();
       await album.getByRole('button', { name: 'Vorige Seite', exact: true }).click();
       await expect(album.locator('img')).toHaveCount(0);
       await expect(album).not.toContainText(/Vase|Sofa|Vorhang|Katzengras|Bücher/);
       await album.getByRole('tab', { name: 'Schlafzimmer', exact: true }).click();
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(9);
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(pageSize);
       await expect(album.locator('img')).toHaveCount(0);
       await expect(album).not.toContainText('Dieser Raum hat noch keine Album-Einträge.');
       await album.getByRole('tab', { name: 'Arbeitszimmer', exact: true }).click();
-      await expect(album.locator('.album-tile:disabled')).toHaveCount(9);
+      await expect(album.locator('.album-tile:disabled')).toHaveCount(pageSize);
       await expect(album.locator('img')).toHaveCount(0);
       await expect(album).not.toContainText('Dieser Raum hat noch keine Album-Einträge.');
       await expect(album.locator('.album-overall')).toHaveText(
@@ -87,7 +99,7 @@ for (const mobile of [false, true]) {
         'true',
       );
       await page.keyboard.press('ArrowLeft');
-      await expect(album.locator('.album-tile')).toHaveCount(9);
+      await expect(album.locator('.album-tile')).toHaveCount(pageSize);
       const before = await state(page);
 
       await page.clock.runFor(2000);

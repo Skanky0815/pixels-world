@@ -37,7 +37,7 @@ for (const [kind, recipe, speed] of [
     await recordAudio(page);
     await loadScenario(page, recipe);
 
-    if (kind === 'tablecloth') await move(page, ['ArrowRight'], (s) => s.pixel.x >= 580);
+    if (kind === 'tablecloth') await move(page, ['ArrowRight'], (s) => s.pixel.x >= 550);
     else await move(page, ['ArrowLeft'], (s) => s.pixel.left <= 1201);
     await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.velocityX) < 1);
     expect((await observe(page)).pixel.climbing).toBe(false);

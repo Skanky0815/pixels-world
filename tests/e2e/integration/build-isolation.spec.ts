@@ -211,7 +211,7 @@ test(
       ),
     ).toBe(true);
     expect([...loadedImages].some((url) => /pixel-idle-walk[^/]*\.png$/.test(url))).toBe(true);
-    expect([...loadedImages].some((url) => /sara-idle-walk[^/]*\.png$/.test(url))).toBe(true);
+    expect([...loadedImages].some((url) => /sara-base-v1[^/]*\.png$/.test(url))).toBe(true);
     await expect(page.locator('#rendering-pilot, .game-debug, .game-debug-toggle')).toHaveCount(0);
     expect(await page.evaluate(() => '__pixelTest' in window)).toBe(false);
   },

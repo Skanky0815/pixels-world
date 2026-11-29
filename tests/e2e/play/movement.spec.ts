@@ -170,11 +170,14 @@ test('Vorhang wird beim Anspringen ohne Hoch/Runter automatisch gegriffen', asyn
 
 // eslint-disable-next-line max-lines-per-function -- Arrange, Aktionen und Assertions dieses Szenarios bleiben gemeinsam lesbar; keine künstliche Aufteilung des Testablaufs.
 test('Klettern kollidiert mit Regalunterseite und Boden', async ({ page }) => {
+  const { loadScenario, state, holdUntil, framesPass } =
+    await import('./playground-object-support');
+
   await recordAudio(page);
-  await start(page);
-  await curtain(page);
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 826);
-  // Die obere Plattform überragt den rechten Rand des versetzten Vorhangs.
+  // Der öffentliche Editor stellt die Überlappung gezielt her; im Wohnzimmer liegt
+  // der schmalere Vorhang inzwischen vollständig neben diesem Regal.
+  await loadScenario(page, 'curtain-under-shelf');
+  await holdUntil(page, ['ArrowUp'], (s) => s.pixel.climbing && s.pixel.y < 350);
   await holdUntil(page, ['ArrowUp'], (s) => s.pixel.top <= 172);
   await page.keyboard.down('ArrowUp');
 

@@ -14,7 +14,7 @@ for (const kind of ['curtain', 'tablecloth', 'fridge'] as const)
     await move(page, ['Space'], (s) => s.started && s.pixel.grounded);
 
     if (kind === 'curtain') await move(page, ['ArrowRight'], (s) => s.pixel.x >= 790);
-    else if (kind === 'tablecloth') await move(page, ['ArrowRight'], (s) => s.pixel.x >= 580);
+    else if (kind === 'tablecloth') await move(page, ['ArrowRight'], (s) => s.pixel.x >= 550);
     else {
       await climbToCounterLanding(page);
       await move(page, ['ArrowLeft'], (s) => s.pixel.left <= 752);

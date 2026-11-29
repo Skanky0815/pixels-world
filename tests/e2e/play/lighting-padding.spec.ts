@@ -1,6 +1,7 @@
 /* eslint-disable max-lines-per-function -- Tatsächliche Canvaszeichnungen belegen Lichtfarbe und vollständige Randabdeckung ohne Engine-Zugriff. */
 import { test, expect, loadIntro } from '../support/support';
-import { until } from './kitchen-support';
+import { until, observe } from './kitchen-support';
+import { useIdleFrames } from '../support/round-clock';
 
 for (const room of ['living-room', 'kitchen', 'bedroom', 'study']) {
   test(`Nachtlicht deckt den gezeichneten Kamerarand vollständig ab: ${room}`, async ({ page }) => {
@@ -37,7 +38,6 @@ for (const room of ['living-room', 'kitchen', 'bedroom', 'study']) {
             const source = args[0];
 
             if (
-              !observed &&
               args.length === 9 &&
               source instanceof HTMLCanvasElement &&
               source.width === 1920 &&
@@ -67,10 +67,15 @@ for (const room of ['living-room', 'kitchen', 'bedroom', 'study']) {
         },
       );
     });
-    await loadIntro(page, `/play.html?room=${room}&art=overhaul&light=night`);
+    await loadIntro(page, `/play.html?room=${room}&round-profile=fast`);
     await page.keyboard.down('Space');
     await until(page, (s) => s.started);
     await page.keyboard.up('Space');
+    await useIdleFrames(page);
+    const before = await observe(page);
+
+    await page.clock.runFor(before.round.returnAtMs - before.round.elapsedMs);
+    await until(page, (s) => s.homecoming.stage === 'entering' && s.lighting?.time === 3);
     await expect
       .poll(() => page.evaluate(() => Reflect.get(window, '__qaLightingPadding')))
       .toEqual({

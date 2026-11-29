@@ -484,6 +484,8 @@ Die Standardkamera folgt Pixel auf dem Desktop im Contentbereich zwischen Header
 und Footer. Auf Touch-Geräten im Querformat füllt sie die gesamte verfügbare
 dynamische Browserfläche. Titel, Footer und permanenter HUD-Block sind ausgeblendet;
 Menü-Icon und transparente Steuertasten liegen innerhalb der Safe Areas darüber.
+An den Raumrändern reserviert die Kamera auch den sichtbaren Überhang außerhalb
+von Pixels schmalem Physikkörper, damit die Figur vor den Tasten frei bleibt.
 Dialoge, Banner und Ergebnisaktionen bleiben bei Bedarf über dem Spiel erreichbar.
 Ein nativer Drehen-Dialog sperrt das Spiel auf Handy und Tablet im Hochformat.
 `PlayActivity` pausiert unabhängig von Menü-, Fokus- und Tab-Pause; Rückdrehen
@@ -502,8 +504,10 @@ von Breite/grobem Zeiger zwischen Canvas- und DOM-Texten um.
 
 `OverlayLayout` misst tatsächliche Menü-, Touch-, Banner- und Rückkehrflächen auch
 nach Sprachwechsel. Priorität: Safe Areas und Bedienung, Banner, dann scrollbar
-begrenzter Dialog. Querformat setzt das Banner zwischen die unteren Touchgruppen,
-Hochformat auf schmalen Desktopfenstern darüber; die Dialogkarte hält die Kameramitte frei. Banner übernehmen
+begrenzter Dialog. Während des Spiels liegt das Banner zwischen den unteren
+Touchgruppen. Im kompakten Querformat-Ergebnis steht es gegenüber der Textkarte
+oben, mit freiem Menü-Icon; auf schmalen Desktopfenstern im Hochformat liegt es
+über den unteren Eingaben. Die Dialogkarte hält die Kameramitte frei. Banner übernehmen
 keinen Fokus und sperren keine Eingaben. Hauptmenü, Optionen, Information,
 Bestätigung, Levelwahl und Album bleiben eigene Screens innerhalb der gemeinsamen
 Seitenhülle. Einstellungsfeedback verändert den Fokus nicht und behauptet keine

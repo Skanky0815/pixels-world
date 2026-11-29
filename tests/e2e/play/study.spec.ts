@@ -41,7 +41,8 @@ for (const difficulty of ['easy', 'normal', 'hard'] as const) {
     await study(page, difficulty);
     await page.locator('#game').screenshot({ path: test.info().outputPath('study-start.png') });
     await desk(page);
-    await move(page, ['ArrowLeft'], (s) => s.pixel.x <= 520);
+    // Später abspringen, damit der schmale Körper die Fensterbank sicher erreicht.
+    await move(page, ['ArrowLeft'], (s) => s.pixel.x <= 500);
     await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 315);
     await move(page, ['ArrowRight'], (s) => s.pixel.velocityX >= 0);
     await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 222) < 2);

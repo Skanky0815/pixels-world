@@ -84,7 +84,7 @@ test('Slotvasen und feste Vasen bleiben erreichbar und werten jeden Bruch einmal
     s.vases.filter((v) => v.id.startsWith('lower-shelf:')).every((v) => v.state === 'broken'),
   );
   await expectChaos(page);
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 800);
+  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 756);
   await middleShelf(page);
   await holdUntil(
     page,
@@ -96,7 +96,7 @@ test('Slotvasen und feste Vasen bleiben erreichbar und werten jeden Bruch einmal
     (s) => s.vases.find((v) => v.id === 'middle-shelf:middle-slot')?.state === 'broken',
   );
   await expectChaos(page);
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 800);
+  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 756);
   await holdUntil(page, ['ArrowUp'], (s) => s.pixel.bottom <= 116);
   await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 835);
   await holdUntil(

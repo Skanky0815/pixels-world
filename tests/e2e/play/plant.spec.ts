@@ -27,8 +27,8 @@ test('Katzengras: Wartezeit, Knabberanimation und Wackeln; Weglaufen verhindert 
   expect(first.plant!).toMatchObject({ texture: 'catgrass-bitten', soilVisible: false });
   expect(first.pixel.animation).toBe('nibble');
   expect(first.pixel).toMatchObject({
-    displayWidth: 80,
-    displayHeight: 80,
+    displayWidth: 96,
+    displayHeight: 96,
     bodyWidth: 24,
     bodyHeight: 52,
   });
@@ -106,8 +106,8 @@ test('Katzengras: Topf kippt nach Warnung, zählt einmal und R stellt alles wied
   expect((await state(page)).plant!).toEqual({
     x: tipped.plant!.x - 10,
     y: tipped.plant!.y + 17,
-    visualY: tipped.plant!.y + 17,
-    contactVisualY: tipped.plant!.y + 17,
+    visualY: 486,
+    contactVisualY: 486,
     state: 'idle',
     texture: 'catgrass-intact',
     soilVisible: false,

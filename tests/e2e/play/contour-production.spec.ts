@@ -24,8 +24,8 @@ test('Produktionskonturen glätten Pixel, Sara und Möbel bei unveränderten Kö
             if (
               [
                 [480, 480],
-                [1536, 1728],
-                [1280, 1632],
+                [1280, 2048],
+                [1920, 1536],
                 [544, 320],
               ].some(([width, height]) => source.width === width && source.height === height)
             ) {
@@ -66,8 +66,8 @@ test('Produktionskonturen glätten Pixel, Sara und Möbel bei unveränderten Kö
 
   for (const [width, height] of [
     [480, 480],
-    [1536, 1728],
-    [1280, 1632],
+    [1280, 2048],
+    [1920, 1536],
     [544, 320],
   ])
     expect(

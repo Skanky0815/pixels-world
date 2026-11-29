@@ -2275,6 +2275,26 @@
           }
         }
       ]
+    },
+    "curtain-under-shelf": {
+      "base": "living-room",
+      "id": "curtain-under-shelf",
+      "supports": "supports-1",
+      "spawn": {
+        "x": 846,
+        "surfaceId": "floor"
+      },
+      "objects": [
+        {
+          "id": "curtain",
+          "variant": "warm-curtain",
+          "placement": {
+            "mode": "area",
+            "x": 800,
+            "y": 112
+          }
+        }
+      ]
     }
   }
 }

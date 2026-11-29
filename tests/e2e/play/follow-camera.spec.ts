@@ -147,5 +147,6 @@ async function clearOfControl(page: Page, direction: 'left' | 'right') {
   const gap = direction === 'left' ? left - controls.x - controls.width : controls.x - right;
 
   expect(gap).toBeGreaterThanOrEqual(2);
-  expect(gap).toBeLessThanOrEqual(8);
+  // Die vier Weltpixel der ruhigen Kamerazone können zusätzlich vorgehalten werden.
+  expect(gap).toBeLessThanOrEqual(8 + (4 * camera.zoom * canvas.width) / camera.width);
 }

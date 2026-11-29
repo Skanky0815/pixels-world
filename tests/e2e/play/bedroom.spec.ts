@@ -19,10 +19,17 @@ async function bedroom(page: Page, roomCamera = false) {
 }
 
 async function bed(page: Page) {
-  // Mit schmalerer Kollisionsfläche bis auf den Nachttisch statt nur an seine linke Kante springen.
-  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 255);
+  // Über der freien linken Nachttischhälfte abbremsen, ohne die Lampe rechts anzustoßen.
+  await move(
+    page,
+    ['Space', 'ArrowRight'],
+    (s) => s.pixel.x + Math.max(0, s.pixel.velocityX) ** 2 / 1400 >= 240,
+  );
   await move(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 404) < 2);
+  // Vorhang links und Lampe rechts frei lassen, bevor der nächste Sprung beginnt.
+  await move(page, ['ArrowRight'], (s) => s.pixel.x >= 234);
+  await until(page, (s) => s.pixel.grounded && s.pixel.velocityX === 0);
   await move(page, ['Space'], (s) => s.pixel.bottom <= 344);
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 393);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 386) < 2);
@@ -195,7 +202,7 @@ test('Wäschekorb gegen Wäschekorb: gleiche Varianten, begrenzte Kette und Rese
   await page.getByText('Objekte platzieren / bearbeiten', { exact: true }).click();
   await page.getByLabel('Objekt zum Spawnen').selectOption('laundry-basket');
 
-  for (const x of [360, 500]) {
+  for (const x of [360, 440]) {
     await page.getByLabel('X', { exact: true }).fill(String(x));
     await page.getByRole('button', { name: 'Spawnen', exact: true }).click();
     await untilPlayground(page, (s) => s.pixel.grounded);
@@ -203,9 +210,27 @@ test('Wäschekorb gegen Wäschekorb: gleiche Varianten, begrenzte Kette und Rese
 
   await page.locator('#game').focus();
   await movePlayground(page, ['ArrowRight'], (s) => s.pixel.x >= 270);
-  await movePlayground(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 358);
+  await movePlayground(
+    page,
+    ['Space', 'ArrowRight'],
+    (s) => s.pixel.x + Math.max(0, s.pixel.velocityX) ** 2 / 1400 >= 360,
+  );
   await movePlayground(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
   await untilPlayground(page, (s) => s.laundry[0].occupied && s.pixel.grounded);
+
+  // Im Korb abwechselnd auftreten, bevor er an den benachbarten Korb rollt.
+  // Geradeaus weiterlaufen ist inzwischen absichtlich ein freier Ausstieg.
+  for (const [key, progress] of [
+    ['ArrowRight', 0.3],
+    ['ArrowLeft', 0.6],
+    ['ArrowRight', 0.9],
+    ['ArrowLeft', 1],
+  ] as const)
+    await movePlayground(
+      page,
+      [key],
+      (s) => s.laundry[0].stage >= 1 || s.laundry[0].progress >= progress,
+    );
   await movePlayground(page, ['ArrowRight'], (s) => s.laundry[1].stage >= 1);
   await untilPlayground(page, (s) => s.laundry.every((item) => item.stage === 2));
   const ended = await snapshot(page);
@@ -233,11 +258,11 @@ test('Schlafzimmer: öffentlicher friedlicher Schlafplatz, Pause und bestätigte
   expect(resting.round.endReason).toBe('goal');
   expect(resting.lighting?.automatic).toBe(true);
   expect(resting.lighting!.time).toBeLessThan(3);
-  expect(resting.pixel.visualTexture).toBe('overhaul-pixel-charm');
+  expect(resting.pixel.visualTexture).toBe('overhaul-pixel-interaction');
   expect(resting.pixel).toMatchObject({ bottom: 468, visualY: 486 });
   expect(resting.goalView.visualY).toBe(486);
   await page.screenshot({ path: test.info().outputPath('cat-bed-rest-contact.png') });
-  expect([0, 16, 9, 17, 10, 11, 12]).toContain(resting.pixel.visualFrame);
+  expect(resting.pixel.visualFrame).toBe(11);
   expect(resting.goal.status).toBe('reached');
   expect(resting.goalView.texture).toBe('sleep-pad');
   expect(resting.chaos.damagedObjects).toBe(0);
@@ -251,9 +276,10 @@ test('Schlafzimmer: öffentlicher friedlicher Schlafplatz, Pause und bestätigte
   const entering = await observe(page);
 
   expect(entering.lighting).toMatchObject({ automatic: true, time: 3 });
-  expect(entering.pixel.visualTexture).toBe('overhaul-pixel-charm');
+  expect(entering.pixel.visualTexture).toBe('overhaul-pixel-interaction');
+  expect(entering.pixel.bottom).toBe(468);
   expect(entering.pixel.visualY).toBe(486);
-  expect([10, 11, 12]).toContain(entering.pixel.visualFrame);
+  expect(entering.pixel.visualFrame).toBe(11);
   await page.clock.runFor(500);
   expect((await observe(page)).pixel.x).toBeCloseTo(resting.pixel.x, 1);
   expect((await observe(page)).sara).toMatchObject({ visible: true, fallbackDoorVisible: false });
@@ -286,6 +312,7 @@ test('Schlafzimmer: Wäsche zerwühlen, herunterschieben und Korb durch echte Ke
   expect((await observe(page)).laundry[0].visualWidth).toBe(64);
   await page.screenshot({ path: test.info().outputPath('waesche-kleiner-gefaltet.png') });
   await bed(page);
+  const beforeLaundry = await observe(page);
 
   for (const target of [600, 528, 590, 528, 590]) {
     const current = await observe(page);
@@ -311,9 +338,9 @@ test('Schlafzimmer: Wäsche zerwühlen, herunterschieben und Korb durch echte Ke
     occupied: false,
     toppledBy: 'folded-laundry',
   });
-  expect(damaged.chaos.score).toBe(40);
+  expect(damaged.chaos.score - beforeLaundry.chaos.score).toBe(40);
   await page.clock.runFor(1000);
-  expect((await observe(page)).chaos.score).toBe(40);
+  expect((await observe(page)).chaos.score).toBe(damaged.chaos.score);
   await move(page, ['r'], (s) => s.generation > damaged.generation);
   expect((await observe(page)).laundry.every((item) => item.stage === 0 && item.events === 0)).toBe(
     true,
@@ -327,7 +354,12 @@ test('Schlafzimmer: in den Korb springen, bewegen und jederzeit wieder herausspr
   await bed(page);
   await underBed(page);
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 690);
-  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 746);
+  await move(
+    page,
+    ['Space', 'ArrowRight'],
+    (s) => s.pixel.x + Math.max(0, s.pixel.velocityX) ** 2 / 1400 >= 752,
+  );
+  await move(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
   await until(page, (s) => s.laundry[1].occupied && s.pixel.grounded);
   await move(page, ['ArrowRight'], (s) => s.laundry[1].stage >= 1);
   await move(page, ['Space'], (s) => !s.laundry[1].occupied && s.pixel.velocityY < 0);
@@ -343,7 +375,12 @@ test('Schlafzimmer: Pixel läuft ohne Sprung aus dem Korb, statt ihn mitzuziehen
   await bed(page);
   await underBed(page);
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 690);
-  await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 746);
+  await move(
+    page,
+    ['Space', 'ArrowRight'],
+    (s) => s.pixel.x + Math.max(0, s.pixel.velocityX) ** 2 / 1400 >= 752,
+  );
+  await move(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
   await until(page, (s) => s.laundry[1].occupied && s.pixel.grounded);
   await move(page, ['ArrowLeft'], (s) => !s.laundry[1].occupied);
   const released = await observe(page);
@@ -379,12 +416,16 @@ for (const viewport of [
       await until(page, (s) => s.started && s.pixel.grounded);
       await touch.press('right', 1);
       await touch.tap('jump');
-      await until(page, (s) => s.pixel.x >= 185);
+      await until(page, (s) => s.pixel.x + Math.max(0, s.pixel.velocityX) ** 2 / 1400 >= 240);
       await touch.lift(1);
       await touch.press('left', 2);
       await until(page, (s) => s.pixel.velocityX <= 0);
       await touch.lift(2);
       await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 404) < 2);
+      await touch.press('right', 1);
+      await until(page, (s) => s.pixel.x >= 234);
+      await touch.lift(1);
+      await until(page, (s) => s.pixel.grounded && s.pixel.velocityX === 0);
       await touch.tap('jump');
       await until(page, (s) => s.pixel.bottom <= 344);
       await touch.press('right', 1);

@@ -25,8 +25,8 @@ test('Sofa: verzögertes Kratzen, Animation, progressive Ereignisse und Bewegung
 
   expect(first.pixel.animation).toBe('scratch');
   expect(first.pixel).toMatchObject({
-    displayWidth: 80,
-    displayHeight: 80,
+    displayWidth: 96,
+    displayHeight: 96,
     bodyWidth: 24,
     bodyHeight: 52,
   });

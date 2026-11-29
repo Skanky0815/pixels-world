@@ -82,6 +82,9 @@
         &:has(.mobile-result:not([hidden])) .touch-directions {
           display: none;
         }
+        &:has(.mobile-result:not([hidden])) .touch-actions {
+          width: min(160px, calc(100% - var(--overlay-left) - var(--overlay-right)));
+        }
         #game {
           > .start-screen:not([hidden]) {
             font-size: 16px;

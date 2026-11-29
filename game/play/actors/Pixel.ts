@@ -229,6 +229,8 @@ export class Pixel {
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
 
     body.reset(x, this.sprite.y);
+    // Arcade.reset starts at the sprite corner; restore the configured body offset.
+    body.updateFromGameObject();
     this.visual.setDepth(1);
   }
 
