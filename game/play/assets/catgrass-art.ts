@@ -1,10 +1,8 @@
 import type Phaser from 'phaser';
-import intact from '../../../assets/objects/catgrass/catgrass-intact.png?url';
-import bitten from '../../../assets/objects/catgrass/catgrass-bitten.png?url';
-import soil from '../../../assets/objects/catgrass/catgrass-soil.png?url';
+import { preloadWorldImage } from './world-image';
+
+const KEYS = ['catgrass-intact', 'catgrass-bitten', 'catgrass-soil'] as const;
 
 export function preloadCatgrassArt(scene: Phaser.Scene) {
-  scene.load.image('catgrass-intact', intact);
-  scene.load.image('catgrass-bitten', bitten);
-  scene.load.image('catgrass-soil', soil);
+  for (const key of KEYS) preloadWorldImage(scene, key);
 }

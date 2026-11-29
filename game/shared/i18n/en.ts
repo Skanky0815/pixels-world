@@ -38,6 +38,7 @@ export const en: Record<keyof typeof de, string> = {
   feedbackTablecloth: 'Cloth pulled off!',
   feedbackTrashBin: 'Rubbish scattered!',
   feedbackPantryTin: 'Biscuits scattered!',
+  feedbackPencils: 'Pencils scattered!',
 
   tableclothWarning: 'Careful, the cloth is slipping …',
   saraDamageTablecloth0: 'You cleared the table very thoroughly, Pixel.',

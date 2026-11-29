@@ -1,0 +1,131 @@
+{
+  "tool": "Built-in Imagegen",
+  "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png",
+  "families": [
+    {
+      "name": "vases",
+      "version": 2,
+      "columns": 4,
+      "rows": 2,
+      "cells": [
+        "vase-terracotta",
+        "vase-blue",
+        "vase-gold",
+        "vase-mellow",
+        "vase-shard-terracotta",
+        "vase-shard-blue",
+        "vase-shard-gold",
+        null
+      ],
+      "source": "sources/vases-source-v2.png",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "name": "herbs",
+      "version": 2,
+      "columns": 3,
+      "rows": 2,
+      "cells": [
+        "herb-basil-intact",
+        "herb-parsley-intact",
+        "herb-mint-intact",
+        "herb-basil-bitten",
+        "herb-parsley-bitten",
+        "herb-mint-bitten"
+      ],
+      "source": "sources/herbs-source-v2.png",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "name": "pantry",
+      "version": 2,
+      "columns": 2,
+      "rows": 3,
+      "cells": [
+        "pantry-jar",
+        "pantry-tin",
+        "pantry-jar-broken",
+        "pantry-tin-opened",
+        "pantry-glass-shard",
+        null
+      ],
+      "source": "sources/pantry-source-v2.png",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "dishes",
+      "version": 1,
+      "columns": 3,
+      "rows": 1,
+      "cells": ["dish-cup", "dish-plate", "dish-shard"],
+      "source": "sources/dishes-source-v1.png",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "name": "food-bag",
+      "version": 2,
+      "columns": 1,
+      "rows": 2,
+      "cells": ["food-bag-intact", "food-bag-spilled"],
+      "note": "Lower cell corrected to bag left, open mouth and kibble on right, matching TopplingContainerArt base direction.",
+      "source": "sources/food-bag-source-v2.png",
+      "width": 887,
+      "height": 1774
+    },
+    {
+      "name": "trash-bin",
+      "version": 1,
+      "columns": 1,
+      "rows": 2,
+      "cells": ["trash-bin-intact", "trash-bin-spilled"],
+      "source": "sources/trash-bin-source-v1.png",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "name": "tablecloth-pattern",
+      "version": 1,
+      "columns": 1,
+      "rows": 1,
+      "cells": ["tablecloth-pattern"],
+      "opaque": true,
+      "source": "sources/tablecloth-pattern-source-v1.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "tablecloth-pile",
+      "version": 1,
+      "columns": 1,
+      "rows": 1,
+      "cells": ["tablecloth-pile"],
+      "source": "sources/tablecloth-pile-source-v1.png",
+      "width": 2191,
+      "height": 718
+    },
+    {
+      "name": "bowl",
+      "version": 1,
+      "columns": 1,
+      "rows": 1,
+      "cells": ["food-bowl"],
+      "source": "sources/bowl-source-v1.png",
+      "width": 1881,
+      "height": 836
+    },
+    {
+      "name": "ball",
+      "version": 1,
+      "columns": 1,
+      "rows": 1,
+      "cells": ["favorite-ball"],
+      "source": "sources/ball-source-v1.png",
+      "width": 1536,
+      "height": 1024
+    }
+  ]
+}

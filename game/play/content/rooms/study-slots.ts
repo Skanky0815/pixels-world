@@ -72,14 +72,14 @@ export const STUDY_WALL_SLOTS = {
   entries: [
     {
       id: 'study-desk-picture',
-      bounds: { x: 470, y: 40, width: 112, height: 120 },
+      bounds: { x: 386, y: 40, width: 112, height: 120 },
       capacity: 'large',
       categories: ['picture'],
       pool: Object.keys(variants),
     },
     {
       id: 'study-door-picture',
-      bounds: { x: 722, y: 70, width: 112, height: 120 },
+      bounds: { x: 538, y: 40, width: 112, height: 120 },
       capacity: 'large',
       categories: ['picture'],
       pool: Object.keys(variants),

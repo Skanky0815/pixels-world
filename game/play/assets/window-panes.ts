@@ -1,23 +1,23 @@
-import type { RoomDefinition } from '../play/content/definitions';
+import type { RoomDefinition } from '../content/definitions';
 
 const WINDOWS: Record<
   string,
   { width: number; height: number; panes: readonly (readonly number[])[] }
 > = {
   'room-window': {
-    width: 56,
-    height: 92,
+    width: 224,
+    height: 368,
     panes: [
-      [4, 8, 48, 35],
-      [4, 50, 48, 34],
+      [38, 36, 148, 129],
+      [38, 193, 148, 144],
     ],
   },
   'bedroom-window': {
-    width: 112,
-    height: 184,
+    width: 224,
+    height: 368,
     panes: [
-      [12, 14, 87, 72],
-      [12, 96, 87, 73],
+      [38, 36, 148, 129],
+      [38, 193, 148, 144],
     ],
   },
 };

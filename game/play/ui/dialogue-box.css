@@ -1,8 +1,8 @@
 /* Shared visual contract; level anchors and responsive camera regions own placement. */
 :root {
-  --dialogue-background: #403a35;
+  --dialogue-background: #332d3b;
   --dialogue-text: #fff1cf;
-  --dialogue-border: #d4b488;
+  --dialogue-border: #b9a488;
   --dialogue-accent: #e4c182;
   --dialogue-font: ui-monospace, SFMono-Regular, Consolas, monospace;
 }

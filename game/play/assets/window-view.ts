@@ -1,10 +1,11 @@
 import Phaser from 'phaser';
-import type { RoomDefinition } from '../play/content/definitions';
-import { motionPreferences } from '../play/settings/motion';
-import { windowParallaxOffset } from '../play/assets/window-parallax';
+import type { RoomDefinition } from '../content/definitions';
+import { motionPreferences } from '../settings/motion';
+import { windowParallaxOffset } from './window-parallax';
 
-import { windowPanes } from './overhaul-window-panes';
-import type { daylightAt } from './overhaul-daylight';
+import { windowPanes } from './window-panes';
+import type { daylightAt } from './daylight';
+import type { Bounds } from '../interactions/contracts';
 
 interface WindowView {
   frame: Phaser.GameObjects.Image;
@@ -13,6 +14,27 @@ interface WindowView {
   y: number;
 }
 const views = new WeakMap<Phaser.Scene, WindowView[]>();
+
+// eslint-disable-next-line max-lines-per-function -- Alle Öffnungen blicken auf dieselbe Außenwelt und denselben Mond; ein einzelnes Fenster behält seine bisherigen Anker.
+function panoramaBounds(room: RoomDefinition, fallback: Bounds) {
+  const windows = room.decorations.flatMap((entry) =>
+    entry.kind === 'image' && windowPanes(entry).length ? [entry.bounds] : [],
+  );
+
+  if (!windows.length) windows.push(fallback);
+  const x = Math.min(...windows.map((box) => box.x));
+  const y = Math.min(...windows.map((box) => box.y));
+  const first = windows[0] ?? fallback;
+
+  return {
+    x,
+    y,
+    width: Math.max(...windows.map((box) => box.x + box.width)) - x,
+    height: Math.max(...windows.map((box) => box.y + box.height)) - y,
+    moonX: first.x + first.width * 0.32,
+    moonY: first.y + first.height * 0.23,
+  };
+}
 
 // eslint-disable-next-line max-lines-per-function -- Rahmen, Glasöffnungen und Außenansicht werden an derselben bestehenden Raumdekoration aufgebaut.
 export function drawParallaxWindow(
@@ -24,6 +46,7 @@ export function drawParallaxWindow(
 
   if (decoration.kind !== 'image' || !openings.length) return false;
   const box = decoration.bounds;
+  const panorama = panoramaBounds(room, box);
   const frame = scene.add
     .image(box.x, box.y, decoration.asset)
     .setOrigin(0)
@@ -35,12 +58,12 @@ export function drawParallaxWindow(
   for (const { x, y, width, height } of openings) panes.fillRect(x, y, width, height);
   const mask = panes.createGeometryMask();
   const outside = scene.add.image(
-    box.x + box.width / 2,
-    box.y + box.height / 2,
+    panorama.x + panorama.width / 2,
+    panorama.y + panorama.height / 2,
     'overhaul-outside',
   );
   const image = outside.texture.getSourceImage();
-  const scale = Math.max(box.width / image.width, box.height / image.height) * 1.2;
+  const scale = Math.max(panorama.width / image.width, panorama.height / image.height) * 1.2;
 
   outside.setScale(scale).setMask(mask);
   const tint = scene.add
@@ -53,7 +76,7 @@ export function drawParallaxWindow(
     )
     .setMask(mask)
     .setBlendMode(Phaser.BlendModes.MULTIPLY);
-  const moon = drawMoon(scene, box.x + box.width * 0.32, box.y + box.height * 0.23);
+  const moon = drawMoon(scene, panorama.moonX, panorama.moonY);
 
   moon.setMask(mask).setAlpha(0);
   const light = (daylight: ReturnType<typeof daylightAt>) => {
@@ -84,7 +107,7 @@ export function drawParallaxWindow(
     );
 
     outside.setPosition(view.x + offset.x, view.y + offset.y);
-    moon.setPosition(box.x + box.width * 0.32 + offset.x, box.y + box.height * 0.23 + offset.y);
+    moon.setPosition(panorama.moonX + offset.x, panorama.moonY + offset.y);
   };
 
   update();

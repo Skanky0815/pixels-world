@@ -48,7 +48,7 @@ export class Carpet implements Interactable, Destructible {
   }
 
   private get visualOffset() {
-    return this.config.appearance === 'runner' ? 16 : 0;
+    return 20;
   }
 
   eligible(context: InteractionContext) {

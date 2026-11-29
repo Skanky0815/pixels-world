@@ -81,7 +81,7 @@ async function holdUntil(page: Page, held: string[], check: (s: ObjectState) => 
 
 async function couch(page: Page) {
   await holdUntil(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 265);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 370) < 2);
+  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 388) < 2);
 }
 
 async function curtain(page: Page) {

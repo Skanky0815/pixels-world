@@ -15,6 +15,7 @@ import type { EndingAnimation } from '../actors/sara-endings';
 import { SARA_CLIPS, SARA_SPRITE } from '../actors/sara-animations';
 import { homecomingPositions, type HomecomingSide } from '../content/homecoming-layout';
 import { characterRendering, applyRenderedFrame } from '../assets/character-rendering';
+import { floorActorY } from '../assets/floor-projection';
 const REACTION_LABELS = { calm: t('aSuspiciousLook'), annoyed: t('anExasperatedSigh'), angry: '…' };
 
 /** Scene-owned sprite and dialogue view; selection and timing stay in the domain. */
@@ -91,7 +92,12 @@ export class SaraReturnView {
     const sprite = art ?? { ...SARA_SPRITE, texture: 'sara' };
 
     return this.scene.add
-      .sprite(startX, this.layout.floorY, sprite.texture, 0)
+      .sprite(
+        startX,
+        art ? floorActorY(this.layout.floorY, this.layout.floorY) : this.layout.floorY,
+        sprite.texture,
+        0,
+      )
       .setOrigin(sprite.origin.x, sprite.origin.y)
       .setScale(sprite.scale)
       .setFlipX(this.layout.entrySide === 'left')
@@ -115,16 +121,18 @@ export class SaraReturnView {
   }
 
   // eslint-disable-next-line max-lines-per-function -- Textur, Fußanker und Handabstand werden gemeinsam aus der Abschlusszeit präsentiert.
-  renderEnding(pose: EndingPose) {
+  renderEnding(pose: EndingPose, pixelVisualX?: number) {
     const positions = homecomingPositions(this.layout.width, this.layout.entrySide);
     const art = characterRendering()?.sara;
 
     if (art) {
+      this.key = pose.key;
+      this.actor.setVisible(true);
       applyRenderedFrame(
         this.actor,
-        { ...art, frame: 0 },
-        positions.saraEndX,
-        this.layout.floorY,
+        art.ending(pose),
+        this.endingTarget(pose, pixelVisualX),
+        floorActorY(this.layout.floorY, this.layout.floorY),
         this.layout.entrySide === 'left',
       );
       this.root.setVisible(true);
@@ -147,6 +155,16 @@ export class SaraReturnView {
     this.actor.x = positions.saraEndX + (target - positions.saraEndX) * pose.approach;
     this.root.setVisible(true);
     this.actor.setVisible(true);
+  }
+
+  private endingTarget(pose: EndingPose, pixelVisualX?: number) {
+    const gap = characterRendering()?.sara.contactGap(pose) ?? pose.gap;
+    const positions = homecomingPositions(this.layout.width, this.layout.entrySide);
+    const direction = this.layout.entrySide === 'left' ? -1 : 1;
+    const contact = pixelVisualX ?? positions.pixelSeatX + pose.pixelX * direction;
+    const target = pose.kind === 'sulk' ? positions.saraEndX : contact + gap * direction;
+
+    return positions.saraEndX + (target - positions.saraEndX) * pose.approach;
   }
 
   private renderPortrait(snapshot: HomecomingSnapshot) {
@@ -189,7 +207,13 @@ export class SaraReturnView {
   private play(key: SaraAnimation) {
     if (key === this.key) return;
     this.key = key;
-    this.actor.setTexture(characterRendering()?.sara.texture ?? 'sara').play(key);
+    const geometry = animationGeometry(key);
+
+    this.actor
+      .setOrigin(geometry.origin.x, geometry.origin.y)
+      .setScale(geometry.scale)
+      .setTexture(geometry.texture)
+      .play(key);
   }
 
   setPaused(paused: boolean) {
@@ -237,7 +261,10 @@ function registerAnimations(scene: Phaser.Scene) {
     if (scene.anims.exists(key)) continue;
     scene.anims.create({
       key,
-      frames: clip.frames.map((frame) => ({ key: art?.texture ?? 'sara', frame })),
+      frames: clip.frames.map((frame: number) => ({
+        key: ('texture' in clip && clip.texture) || art?.texture || 'sara',
+        frame,
+      })),
       frameRate: clip.frameRate,
       repeat: clip.repeat,
     });
@@ -278,4 +305,17 @@ function fallbackDoor(
     scene.add.rectangle(center, floorY - 72, 64, 144, 0x705547),
     scene.add.circle(knob, floorY - 64, 4, 0xe4c182),
   ];
+}
+
+function animationGeometry(key: SaraAnimation) {
+  const art = characterRendering()?.sara;
+
+  if (!art) return { texture: 'sara', origin: SARA_SPRITE.origin, scale: SARA_SPRITE.scale };
+  const clip = art.clips[key];
+
+  return {
+    texture: clip.texture ?? art.texture,
+    origin: clip.origin ?? art.origin,
+    scale: clip.scale ?? art.scale,
+  };
 }

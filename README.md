@@ -1,4 +1,4 @@
-![Pixel’s World – Pixel wirft eine Vase vom Regal](assets/banner.png)
+![Pixel’s World – Pixel klettert an Saras Vorhang](assets/banner.png)
 
 # Pixel’s World
 

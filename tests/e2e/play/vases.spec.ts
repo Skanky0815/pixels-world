@@ -37,7 +37,9 @@ test('Vase bleibt stehen; Anschubsen und Fallen geben erst beim Bruch Punkte', a
   expect(pushed.vases[0].state).not.toBe('broken');
   expect(pushed.chaos.score).toBe(0);
   await until(page, (s) => s.vases[0].state === 'falling');
-  expect((await state(page)).chaos.score).toBe(0);
+  // Echte Buch-Folgeschäden zählen bereits; die Vase bleibt bis zum Bruch ungewertet.
+  expect((await state(page)).vases[0].shards).toBe(0);
+  await expectChaos(page);
   await until(page, (s) => s.vases[0].state === 'broken');
   // Gleichzeitig laufende Stoßgeräusche teilen das bestehende Limit von drei Stimmen.
   await expect.poll(() => audioCount(page, 0.48)).toBeGreaterThan(0);

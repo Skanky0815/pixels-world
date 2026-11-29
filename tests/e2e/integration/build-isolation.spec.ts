@@ -1,4 +1,5 @@
 import { test, expect, waitForLoadingScreen, enterSelectedRoom } from '../support/support';
+import { observeRenderedImages, renderedImages } from '../support/render-observer';
 
 test(
   'Produktionsbuild enthält weder Test-Schnittstelle noch Animationsvergleich',
@@ -52,6 +53,7 @@ test(
     await expect(page.locator('.start-screen')).toBeVisible();
     await page.keyboard.press('F2');
     await expect(page.locator('.game-debug, .game-debug-toggle')).toHaveCount(0);
+    await expect(page.locator('#rendering-pilot')).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Bereit, Pixel?' })).toBeVisible();
     // Also inspect delivered JS, so a delayed dynamic import cannot hide a leak.
     const scripts = [...loadedScripts];
@@ -82,6 +84,12 @@ test(
     for (const base of ['http://127.0.0.1:4174', 'http://127.0.0.1:4175/pixels-world']) {
       for (const path of [
         '/animation-compare.html',
+        '/overhaul-pilot.html',
+        '/game/dev/overhaul-pilot.ts',
+        '/game/dev/overhaul-rendering.ts',
+        '/game/dev/overhaul-lighting.ts',
+        '/game/dev/overhaul-lighting.css',
+        '/game/dev/overhaul-window.ts',
         '/charm-preview.html',
         '/game/dev/charm-preview.ts',
         '/game/dev/charm-preview.css',
@@ -160,3 +168,48 @@ async function checkPublicPages(request: import('@playwright/test').APIRequestCo
     }
   }
 }
+
+test(
+  'Neue Figuren werden regulär ausgeliefert; Pilotparameter öffnen keine Produktionswerkzeuge',
+  { tag: '@smoke' },
+  async ({
+    page,
+    // eslint-disable-next-line max-lines-per-function -- Echte Spielstart-Eingabe und unveränderte Canvas-Zeichnungen sichern neue Produktionsgrafik ohne DEV-/E2E-Zugang ab.
+  }) => {
+    await observeRenderedImages(page);
+    const loadedImages = new Set<string>();
+
+    page.on('response', (response) => {
+      if (response.ok() && response.headers()['content-type']?.startsWith('image/'))
+        loadedImages.add(new URL(response.url()).pathname);
+    });
+    await page.goto(
+      'http://127.0.0.1:4175/pixels-world/play.html?room=living-room&art=overhaul&round-profile=fast&light=night',
+    );
+    await waitForLoadingScreen(page);
+    await enterSelectedRoom(page);
+    await page.locator('#game').focus();
+    await page.keyboard.down('Space');
+    await page.clock.runFor(150);
+    await page.keyboard.up('Space');
+    await expect(page.locator('.start-screen')).toBeHidden();
+    await page.clock.runFor(100);
+    const rendered = await renderedImages(page);
+
+    expect(
+      rendered.some(
+        (image) =>
+          image.width === 480 &&
+          image.height === 480 &&
+          image.sourceWidth === 160 &&
+          image.sourceHeight === 160 &&
+          image.displayWidth === 160.5 &&
+          image.displayHeight === 160.5,
+      ),
+    ).toBe(true);
+    expect([...loadedImages].some((url) => /pixel-idle-walk[^/]*\.png$/.test(url))).toBe(true);
+    expect([...loadedImages].some((url) => /sara-idle-walk[^/]*\.png$/.test(url))).toBe(true);
+    await expect(page.locator('#rendering-pilot, .game-debug, .game-debug-toggle')).toHaveCount(0);
+    expect(await page.evaluate(() => '__pixelTest' in window)).toBe(false);
+  },
+);

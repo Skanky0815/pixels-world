@@ -1,0 +1,6 @@
+{
+  "name": "food-bag",
+  "prompt": "Edit ONLY the LOWER cell of this exact ONE-column TWO-row cat-food bag sprite atlas: horizontally mirror the complete lower composition, so the torn bag lies on the LEFT with its open mouth on the RIGHT and the spilled kibble lies to its RIGHT. Mirror the whole lower object/paw/print naturally together. Keep the UPPER upright bag cell exactly unchanged. Preserve lower silhouette details, dimensions, palette, fine pixel-art style and alpha background; no added objects, no glow, no resizing, no labels. Atlas stays exactly1×2 equal cells. This corrects its game falling-direction contract.",
+  "reference": "sources/food-bag-source-v1.png",
+  "selected": "sources/food-bag-source-v2.png"
+}

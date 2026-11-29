@@ -10,6 +10,7 @@ import {
   curtain,
   framesPass,
   reset,
+  couch,
 } from '../support/support';
 
 test(
@@ -27,8 +28,8 @@ test(
     await holdUntil(page, ['ArrowRight'], (s) => s.pixel.animation === 'walk' && s.pixel.x > 150);
     expect((await state(page)).pixel.flipX).toBe(false);
     expect((await state(page)).pixel).toMatchObject({
-      displayWidth: 64,
-      displayHeight: 64,
+      displayWidth: 80,
+      displayHeight: 80,
       bodyWidth: 52,
       bodyHeight: 52,
     });
@@ -77,6 +78,32 @@ test('Tastatursprünge landen auf Sofa und erstem Regal', async ({ page }) => {
   await expectActiveAudio(page, 1, false);
   await expectAudio(page, 0.16, 2);
   expect((await state(page)).pixel.x).toBeLessThan(664);
+});
+
+test('Tieferes Sofa lässt Pixel unten durchlaufen, aufsitzen und wieder auf den Boden laufen', async ({
+  page,
+  // eslint-disable-next-line max-lines-per-function -- Ein echter zusammenhängender Weg prüft freien Unterboden, Sitzauflage und Rückkehr zum Boden ohne Zustandssteuerung.
+}) => {
+  await page.setViewportSize({ width: 1366, height: 900 });
+  await start(page, '/?camera=room');
+  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 475);
+  expect((await state(page)).pixel).toMatchObject({
+    bottom: 468,
+    visualY: 486,
+    grounded: true,
+    bodyHeight: 52,
+  });
+  await holdUntil(page, ['ArrowLeft'], (s) => s.pixel.x <= 110);
+  expect((await state(page)).pixel.bottom).toBe(468);
+  await couch(page);
+  expect((await state(page)).pixel.bottom).toBeCloseTo(388, 1);
+  expect((await state(page)).pixel.visualY).toBeCloseTo(388, 1);
+  await page.screenshot({ path: test.info().outputPath('sofa-seated-contact.png') });
+  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 475);
+  await until(page, (s) => s.pixel.grounded && s.pixel.bottom === 468);
+  expect((await state(page)).pixel.bodyHeight).toBe(52);
+  expect((await state(page)).pixel.visualY).toBe(486);
+  await page.screenshot({ path: test.info().outputPath('sofa-ground-clearance.png') });
 });
 
 test('Vorhang: hoch, langsam rutschen, herunter und abspringen mit Schwerkraft', async ({
@@ -184,8 +211,8 @@ test('Pixel: Sprung, Scheitelpunkt, Fall, Landung und Klettern in Rückansicht',
   await start(page);
   await holdUntil(page, ['Space'], (s) => s.pixel.animation === 'jump' && !s.pixel.grounded);
   expect((await state(page)).pixel).toMatchObject({
-    displayWidth: 94,
-    displayHeight: 94,
+    displayWidth: 96,
+    displayHeight: 96,
     bodyWidth: 52,
     bodyHeight: 52,
   });
@@ -203,8 +230,8 @@ test('Pixel: Sprung, Scheitelpunkt, Fall, Landung und Klettern in Rückansicht',
     await until(page, (s) => s.pixel.animationFrame !== first);
     expect((await state(page)).pixel.flipX).toBe(false);
     expect((await state(page)).pixel).toMatchObject({
-      displayWidth: 80,
-      displayHeight: 80,
+      displayWidth: 96,
+      displayHeight: 96,
       bodyWidth: 52,
       bodyHeight: 52,
     });

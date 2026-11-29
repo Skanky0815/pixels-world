@@ -100,7 +100,8 @@ for (const room of ['living-room', 'cozy-remix']) {
     });
     expect(rug(complete).hairballX).toBeGreaterThanOrEqual(initial.area.x + 16);
     expect(rug(complete).hairballX).toBeLessThanOrEqual(initial.area.x + initial.area.width - 16);
-    expect(rug(complete).hairballY).toBeLessThan(initial.area.y + initial.area.height);
+    expect(rug(complete).hairballY).toBe(506);
+    expect(rug(complete).hairballY).toBeLessThan(initial.area.y + 20 + initial.area.height);
     expect(await page.evaluate(() => '__pixelTest' in window)).toBe(false);
     await page.clock.runFor(5000);
     expect(rug(await state(page))).toEqual(rug(complete));
@@ -114,6 +115,7 @@ for (const room of ['living-room', 'cozy-remix']) {
       body: await page.screenshot(),
       contentType: 'image/png',
     });
+    await page.screenshot({ path: test.info().outputPath('carpet-offset-hairball.png') });
     await reset(page);
     await expectAudio(page, 0.22, 1);
     await expectActiveAudio(page, 0.56, false);

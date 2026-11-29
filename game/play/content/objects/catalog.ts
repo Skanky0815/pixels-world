@@ -20,7 +20,7 @@ const cozyCouch = {
   asset: 'couch-default',
   appearance: 'cozy',
   capabilities: ['automatic', 'damage', 'platform'],
-  geometry: { width: 254, height: 28, seatRise: 98 },
+  geometry: { width: 254, height: 28, seatRise: 80 },
   reach: 20,
   rules: COUCH_SCRATCH,
 } as const;

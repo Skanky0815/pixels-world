@@ -1,3 +1,4 @@
+import { worldTextureDensity } from '../assets/world-image';
 import type Phaser from 'phaser';
 import type { RoomDefinition } from './definitions';
 
@@ -10,17 +11,18 @@ export function drawKitchenPreview(scene: Phaser.Scene, room: RoomDefinition, pa
   scene.add
     .tileSprite(x, 0, width, room.floor.y, 'kitchen-plaster')
     .setOrigin(0)
-    .setTileScale(2)
-    .setTilePosition(x / 2, 0);
+    .setTileScale(2 / worldTextureDensity(scene, 'kitchen-plaster'))
+    .setTilePosition((x * worldTextureDensity(scene, 'kitchen-plaster')) / 2, 0);
   scene.add
     .tileSprite(x, room.floor.y, width, room.height - room.floor.y + padding, 'kitchen-floor-tiles')
     .setOrigin(0)
-    .setTilePosition(x, 0);
+    .setTileScale(1 / worldTextureDensity(scene, 'kitchen-floor-tiles'))
+    .setTilePosition(x * worldTextureDensity(scene, 'kitchen-floor-tiles'), 0);
   scene.add
     .tileSprite(x, 0, width, 14, 'room-ceiling')
     .setOrigin(0)
-    .setTileScale(2)
-    .setTilePosition(x / 2, 0);
+    .setTileScale(2 / worldTextureDensity(scene, 'room-ceiling'))
+    .setTilePosition((x * worldTextureDensity(scene, 'room-ceiling')) / 2, 0);
   drawBacksplash(scene, room);
 }
 
@@ -40,7 +42,8 @@ function drawBacksplash(scene: Phaser.Scene, room: RoomDefinition) {
   if (top >= counter.y) return;
   scene.add
     .tileSprite(counter.x, top, counter.width, counter.y - top, 'kitchen-wall-tiles')
-    .setOrigin(0);
+    .setOrigin(0)
+    .setTileScale(1 / worldTextureDensity(scene, 'kitchen-wall-tiles'));
   scene.add
     .graphics()
     .lineStyle(2, 0x9b8464)

@@ -68,7 +68,7 @@ export const BEDROOM_WALL_SLOTS = {
   entries: [
     {
       id: 'bedroom-picture-door',
-      bounds: { x: 74, y: 96, width: 112, height: 120 },
+      bounds: { x: 74, y: 64, width: 112, height: 120 },
       capacity: 'large',
       categories: ['picture'],
       pool: picturePool,

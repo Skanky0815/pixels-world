@@ -33,6 +33,7 @@ export const OBJECT_DAMAGE_FEEDBACK: Readonly<
   tablecloth: { spill: 'feedbackTablecloth' },
   'trash-bin': { spill: 'feedbackTrashBin' },
   pantry: { spill: 'feedbackPantryTin' },
+  'pen-cup': { spill: 'feedbackPencils' },
 };
 export const PHASE_FEEDBACK: Record<
   RoundPhase | 'success' | 'failed' | 'peaceful' | 'eating' | 'playing' | 'resting',

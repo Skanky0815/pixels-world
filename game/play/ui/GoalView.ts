@@ -5,6 +5,7 @@ import { FAVORITE_BALL_TEXTURE } from '../assets/favorite-ball-art';
 import type Phaser from 'phaser';
 import type { MainGoal, ResolvedGoal } from '../domain/main-goal';
 import { worldPresentationDepth } from '../assets/character-rendering';
+import { projectChildren, surfaceDepth } from '../assets/object-projection';
 export class GoalView {
   private readonly root: Phaser.GameObjects.Container;
   private readonly image: Phaser.GameObjects.Image;
@@ -16,6 +17,7 @@ export class GoalView {
     scene: Phaser.Scene,
     private readonly goal: ResolvedGoal,
     private readonly difficulty: Difficulty,
+    floorY: number,
   ) {
     this.root = scene.add
       .container(0, 0)
@@ -33,6 +35,7 @@ export class GoalView {
     this.baseY = goal.surfaceY;
     this.marker = createGoalMarker(scene, goal, difficulty);
     this.root.add([this.marker, this.image]);
+    projectChildren(this.root, () => surfaceDepth(scene, goal.x, goal.surfaceY, floorY));
   }
 
   render(goal: ReturnType<MainGoal['snapshot']>, started: boolean) {
@@ -61,6 +64,7 @@ export class GoalView {
       ballTexture: this.image.texture.key,
       ballVisible: this.root.visible && this.image.visible,
       ballX: this.image.x,
+      visualY: this.image.getWorldTransformMatrix().ty,
       ballRotation: this.image.rotation,
       markerVisible: this.root.visible && this.marker.visible,
       markerWidth: this.marker.getBounds().width,

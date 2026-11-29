@@ -1,8 +1,9 @@
 /* eslint-disable max-lines-per-function -- Zusammenhängende Farb- und Öffnungsverträge bleiben als gezielte Szenarien lesbar. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { daylightAt, lightTime } from '../../game/dev/overhaul-daylight.ts';
-import { windowPanes } from '../../game/dev/overhaul-window-panes.ts';
+import { daylightAt, lightTime, roundDaylightTime } from '../../game/play/assets/daylight.ts';
+import { RoundController } from '../../game/play/domain/round-controller.ts';
+import { windowPanes } from '../../game/play/assets/window-panes.ts';
 
 test('Tageslicht geht stetig über warme Zwischenstufen in kühles Mondlicht über', () => {
   assert.deepEqual(daylightAt(-1), daylightAt(0));
@@ -51,4 +52,31 @@ test('Fensterlicht und Außenmaske treffen beide Gläser bei beiden Rahmenformat
     }),
     [],
   );
+});
+
+test('Rundenlicht startet mittags, hält bei Pause und erreicht am echten Timerende die Nacht', () => {
+  const round = new RoundController({ minDurationMs: 1000, maxDurationMs: 1000 });
+
+  assert.equal(roundDaylightTime(round.snapshot(), 0, 0), 0);
+  round.advance(450, 0);
+  assert.equal(roundDaylightTime(round.snapshot(), 0, 450), 1.35);
+  round.advance(5000, 0, false);
+  assert.equal(roundDaylightTime(round.snapshot(), 1.35, 0), 1.35);
+  round.advance(550, 0);
+  assert.equal(round.snapshot().endReason, 'timer');
+  assert.equal(roundDaylightTime(round.snapshot(), 1.35, 550), 3);
+  round.reset();
+  assert.equal(roundDaylightTime(round.snapshot(), 3, 0), 0);
+});
+
+test('Frühes Ziel springt nicht in die Nacht und blendet nur mit aktiver Zeit vor der Heimkehr', () => {
+  const round = new RoundController({ minDurationMs: 10000, maxDurationMs: 10000 });
+
+  round.advance(1000, 0, true, true);
+  assert.equal(round.snapshot().endReason, 'goal');
+  const daytime = 0.3;
+
+  assert.equal(roundDaylightTime(round.snapshot(), daytime, 0), daytime);
+  assert.equal(roundDaylightTime(round.snapshot(), daytime, 100), 0.6);
+  assert.equal(roundDaylightTime(round.snapshot(), daytime, 1000), 3);
 });

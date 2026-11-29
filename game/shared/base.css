@@ -2,7 +2,7 @@
 @import './ui/button.css';
 
 :root {
-  --popup-background: #403a35;
+  --popup-background: #332d3b;
   --popup-text: #fff1cf;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   color: #f3e3c9;

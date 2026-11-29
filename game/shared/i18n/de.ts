@@ -39,6 +39,7 @@ export const de = {
   feedbackTablecloth: 'Decke abgezogen!',
   feedbackTrashBin: 'Müll verteilt!',
   feedbackPantryTin: 'Kekse verteilt!',
+  feedbackPencils: 'Stifte verteilt!',
 
   tableclothWarning: 'Vorsicht, die Decke rutscht …',
   saraDamageTablecloth0: 'Du hast wirklich gründlich abgeräumt, Pixel.',

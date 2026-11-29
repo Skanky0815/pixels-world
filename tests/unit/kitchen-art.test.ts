@@ -18,8 +18,10 @@ test('Küchenmöbel passen exakt zu ihren Auflagen und behalten transparente Zwi
           )
         : image(platform.appearance);
 
-    assert.equal(png.width, platform.bounds.width);
-    assert.equal(png.height, KITCHEN_PREVIEW.floor.y - platform.bounds.y);
+    const scale = platform.appearance === 'fridge' ? 0.9 : 1;
+
+    assert.equal(png.width * scale, platform.bounds.width);
+    assert.equal(png.height * scale, KITCHEN_PREVIEW.floor.y - platform.bounds.y);
     const alpha = png.data.filter((_, index) => index % 4 === 3);
 
     assert.ok(alpha.includes(255));

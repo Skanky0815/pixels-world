@@ -1,4 +1,6 @@
 import type Phaser from 'phaser';
+import { characterRendering } from '../assets/character-rendering';
+import { spillContactInset } from '../assets/spill-contact';
 import type { TopplingContainerProfile } from './TopplingContainer';
 import type { Toppling } from '../interactions/toppling';
 import { motionPreferences } from '../settings/motion';
@@ -8,10 +10,15 @@ export class TopplingContainerArt {
   private readonly intact: Phaser.GameObjects.Image;
   private readonly spilled: Phaser.GameObjects.Image;
 
+  // eslint-disable-next-line max-lines-per-function -- Intakter Körper und Endbild mit vermessenem Kontaktpunkt teilen denselben Lebenszyklus.
   constructor(scene: Phaser.Scene, profile: TopplingContainerProfile) {
     this.intact = scene.add.image(0, 0, profile.intactTexture).setOrigin(0.5, 1);
     this.spilled = scene.add
-      .image(0, 0, profile.spilledTexture)
+      .image(
+        0,
+        characterRendering() ? spillContactInset(profile.spilledTexture) : 0,
+        profile.spilledTexture,
+      )
       .setOrigin(0.5, 1)
       .setVisible(false);
     this.root = scene.add.container(0, 0, [this.intact, this.spilled]);
@@ -42,6 +49,7 @@ export class TopplingContainerArt {
       spilledTexture: this.spilled.texture.key,
       intactVisible: this.intact.visible,
       spilledVisible: this.spilled.visible,
+      spilledVisualY: this.spilled.getWorldTransformMatrix().ty,
     };
   }
 }

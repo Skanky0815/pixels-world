@@ -1,0 +1,10 @@
+# Kühlschrank · offene Tür mit festem Korpus
+
+Eingebautes Imagegen; unveränderte gewählte Quelle `sources/fridge-open-source-v2.png`.
+Referenz 1: neu gezeichneter geschlossener Kühlschrank (`exports/fridge-upright.png`).
+Referenz 2: bisherige Öffnungsgeometrie (`../../objects/fridge/open.png`).
+Der erste Dreieratlas bleibt als Herkunft erhalten; sein geöffneter Korpus war
+beim Einpassen zu schmal. Die neue Quelle hält den Korpus bei ungefähr 77 %
+der Gesamtbreite, damit er beim Öffnen dieselbe Breite wie geschlossen behält.
+
+Use case: stylized-concept. Asset type: ONE transparent OPEN refrigerator state for Pixel's World. Reference1 is the newly approved fine pixel-art CLOSED cream fridge, sole material/style/cabinet shape reference. Reference2 old open fridge is STRICT geometry/foreshortened-door reference only. Newly DRAW a detailed OPEN version of reference1 using EXACT overall proportions of reference2: main cabinet has width:height1:2, and the complete opened silhouette has width:height0.65. This means maincabinet width76.9% of finalsilhouette and narrow openeddoor only23.1%. DO NOT compress the maincabinet when opening. Cabinet still exactlyaswideandas tall as reference1; right-hinged door turned almost edge-on to RIGHT with strongly FORESHORTENED inner-door widthonly30%cabinetwidth. Show full cabinet interior, neutral dark gray shelves with a few cream jars, milkcarton, carrots, leafyvegetables and a little clutter. Cream enamel, brasshandle on left whenclosed (now on openrightdoor), darkwalnut outline and burgundy bottomtrim matchingreference1, smallconnectedfeet. Allfood andhinges cleanlydrawn, unlitinterior(noemission), softneutraldiffuselighting(no bakedwindowbeam). Fine newlydrawncrisp pixel-artclusters/thincoloredcontours, no coarseupscaling. One assetonly, entirefullsilhouetteuncropped with transparentmargin, genuinealphabackground, nofloor/shadows/text/grid/brand/checkerboard. Portraitcanvas approx1024x1536; totalfridgeheightabout1300pixels, cabinetwidth650pixels, narrowdooradds195pixels. Preserve height andcabinetbulk, NOT a thin tallcabinet with awidedoor.

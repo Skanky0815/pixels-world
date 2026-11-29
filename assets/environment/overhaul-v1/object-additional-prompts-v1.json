@@ -1,0 +1,47 @@
+[
+  {
+    "name": "trash-bin",
+    "columns": 1,
+    "rows": 2,
+    "cells": ["intact", "spilled"],
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. NEW detailed fine pixel-art production sprite for Pixel's World. Reference apartment supplies STYLE and material palette ONLY, not composition or sunlight. Orthographic straight-on side/front game view, fine native clean pixel clusters and thin material-colored dark contours, no coarse upscale. Completely even neutral diffuse material illumination, no directed light, cast shadow, aura or glow. Full silhouette with generous transparent margins on genuine alpha background. No room, floor, other objects, cats, people, text, labels, border, checkerboard or watermark. Exactly ONE column by TWO equal square isolated atlas cells. Top: ONE small charcoal/anthracite matte kitchen rubbish bin with muted bordeaux lid, metal rim and simple foot pedal, upright and CLOSED, proportion48:60. Bottom: the SAME bin tipped horizontally over to the RIGHT, open end/lid visible, separate matching lid and only a FEW small paper scraps and vegetable peels immediately outside. Full bottom composition wide/low proportion132:46. Do NOT repeat an upright bin in bottom cell. Same identifiable bin material/body across both states, no warm glow.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "tablecloth-pattern",
+    "columns": 1,
+    "rows": 1,
+    "cells": ["pattern"],
+    "transparent": false,
+    "prompt": "Use case: stylized-concept. Generate a NEW fully opaque seamless square pixel-art fabric MATERIAL TEXTURE, no transparent pixels. Fine native small pixel clusters, muted deep bordeaux and warm cream gingham check with thin charcoal accent threads and subtle woven fiber detail. Perfectly flat orthographic frontal material sample, uniform neutral diffuse illumination edge-to-edge. Four edges tile seamlessly. Absolutely no fold, shadow, directional light, vignette, glow, border, margins, room, people, cat, text, watermark or checkerboard background; the check IS the fabric pattern. Restrained palette matching Sara's Berlin apartment.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "tablecloth-pile",
+    "columns": 1,
+    "rows": 1,
+    "cells": ["pile"],
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. NEW detailed fine pixel-art production sprite for Pixel's World. Reference apartment supplies STYLE and material palette ONLY, not composition or sunlight. Orthographic straight-on side/front game view, fine native clean pixel clusters and thin material-colored dark contours, no coarse upscale. Completely even neutral diffuse material illumination, no directed light, cast shadow, aura or glow. Full silhouette with generous transparent margins on genuine alpha background. No room, floor, other objects, cats, people, text, labels, border, checkerboard or watermark. ONE crumpled tablecloth lying as a low horizontal bounded fabric pile, proportion112:36. Deep muted bordeaux and warm cream small gingham checks with fine charcoal accent threads, fine woven fibers and folds drawn in material shading, no ambient cast shadow. Same check fabric as a warm alternative Berlin kitchen tablecloth. Full complete cloth edges visible, no table or objects inside/on it.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "bowl",
+    "columns": 1,
+    "rows": 1,
+    "cells": ["bowl"],
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. NEW detailed fine pixel-art production sprite for Pixel's World. Reference apartment supplies STYLE and material palette ONLY, not composition or sunlight. Orthographic straight-on side/front game view, fine native clean pixel clusters and thin material-colored dark contours, no coarse upscale. Completely even neutral diffuse material illumination, no directed light, cast shadow, aura or glow. Full silhouette with generous transparent margins on genuine alpha background. No room, floor, other objects, cats, people, text, labels, border, checkerboard or watermark. ONE low wide cream ceramic cat-food bowl with muted bordeaux rim and tiny understated paw motif on front, proportion36:16. A small amount of brown kibble visible inside elliptical opening. Clean continuous thick ceramic edge, subtle fine ceramic material, flat stable bottom baseline. No loose food outside bowl, no saucer, no extra objects.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "ball",
+    "columns": 1,
+    "rows": 1,
+    "cells": ["ball"],
+    "transparent": true,
+    "prompt": "Use case: stylized-concept. NEW detailed fine pixel-art production sprite for Pixel's World. Reference apartment supplies STYLE and material palette ONLY, not composition or sunlight. Orthographic straight-on side/front game view, fine native clean pixel clusters and thin material-colored dark contours, no coarse upscale. Completely even neutral diffuse material illumination, no directed light, cast shadow, aura or glow. Full silhouette with generous transparent margins on genuine alpha background. No room, floor, other objects, cats, people, text, labels, border, checkerboard or watermark. ONE small round muted sage-green rubber cat toy ball, exact circular silhouette, one thin simple curved manufacturing seam. Restrained fine rubber texture and subtle neutral material shading only. Readable at tiny game size, no face, eyes, icons, holes, attached feathers, string, glow or ground shadow.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  }
+]

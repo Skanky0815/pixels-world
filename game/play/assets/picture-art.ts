@@ -1,7 +1,8 @@
 import type Phaser from 'phaser';
-import pixel from '../../../assets/objects/pictures/picture-pixel.png?url';
-import berlin from '../../../assets/objects/pictures/picture-berlin.png?url';
-import cozy from '../../../assets/objects/pictures/picture-cozy.png?url';
+import { preloadWorldImage } from './world-image';
+
+const KEYS = ['picture-pixel', 'picture-berlin', 'picture-cozy'] as const;
+
 export function preloadPictureArt(scene: Phaser.Scene) {
-  for (const [key, url] of Object.entries({ pixel, berlin, cozy })) scene.load.image(`picture-${key}`, url);
+  for (const key of KEYS) preloadWorldImage(scene, key);
 }

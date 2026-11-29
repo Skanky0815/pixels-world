@@ -1,0 +1,339 @@
+[
+  {
+    "name": "vases",
+    "source": "sources/vases-source-v2.png",
+    "width": 1774,
+    "height": 887,
+    "minAlpha": 0,
+    "maxAlpha": 255,
+    "columns": 4,
+    "rows": 2,
+    "cells": [
+      {
+        "key": "vase-terracotta",
+        "index": 0,
+        "cell": [0, 0, 443, 443],
+        "alphaBounds": [119, 117, 205, 275],
+        "opaquePixelsAt192": 37844
+      },
+      {
+        "key": "vase-blue",
+        "index": 1,
+        "cell": [443, 0, 444, 443],
+        "alphaBounds": [563, 117, 205, 275],
+        "opaquePixelsAt192": 37805
+      },
+      {
+        "key": "vase-gold",
+        "index": 2,
+        "cell": [887, 0, 443, 443],
+        "alphaBounds": [1008, 117, 203, 275],
+        "opaquePixelsAt192": 37609
+      },
+      {
+        "key": "vase-mellow",
+        "index": 3,
+        "cell": [1330, 0, 444, 443],
+        "alphaBounds": [1451, 117, 204, 275],
+        "opaquePixelsAt192": 37669
+      },
+      {
+        "key": "vase-shard-terracotta",
+        "index": 4,
+        "cell": [0, 443, 443, 444],
+        "alphaBounds": [167, 608, 114, 108],
+        "opaquePixelsAt192": 7315
+      },
+      {
+        "key": "vase-shard-blue",
+        "index": 5,
+        "cell": [443, 443, 444, 444],
+        "alphaBounds": [610, 608, 112, 112],
+        "opaquePixelsAt192": 7241
+      },
+      {
+        "key": "vase-shard-gold",
+        "index": 6,
+        "cell": [887, 443, 443, 444],
+        "alphaBounds": [1055, 611, 112, 105],
+        "opaquePixelsAt192": 7488
+      },
+      {
+        "key": null,
+        "index": 7,
+        "cell": [1330, 443, 444, 444],
+        "alphaBounds": null,
+        "opaquePixelsAt192": 0
+      }
+    ]
+  },
+  {
+    "name": "herbs",
+    "source": "sources/herbs-source-v2.png",
+    "width": 1536,
+    "height": 1024,
+    "minAlpha": 0,
+    "maxAlpha": 254,
+    "columns": 3,
+    "rows": 2,
+    "cells": [
+      {
+        "key": "herb-basil-intact",
+        "index": 0,
+        "cell": [0, 0, 512, 512],
+        "alphaBounds": [106, 65, 316, 409],
+        "opaquePixelsAt192": 77754
+      },
+      {
+        "key": "herb-parsley-intact",
+        "index": 1,
+        "cell": [512, 0, 512, 512],
+        "alphaBounds": [580, 45, 354, 429],
+        "opaquePixelsAt192": 72525
+      },
+      {
+        "key": "herb-mint-intact",
+        "index": 2,
+        "cell": [1024, 0, 512, 512],
+        "alphaBounds": [1103, 54, 328, 420],
+        "opaquePixelsAt192": 68310
+      },
+      {
+        "key": "herb-basil-bitten",
+        "index": 3,
+        "cell": [0, 512, 512, 512],
+        "alphaBounds": [115, 565, 311, 421],
+        "opaquePixelsAt192": 73407
+      },
+      {
+        "key": "herb-parsley-bitten",
+        "index": 4,
+        "cell": [512, 512, 512, 512],
+        "alphaBounds": [579, 552, 355, 434],
+        "opaquePixelsAt192": 60458
+      },
+      {
+        "key": "herb-mint-bitten",
+        "index": 5,
+        "cell": [1024, 512, 512, 512],
+        "alphaBounds": [1104, 555, 319, 431],
+        "opaquePixelsAt192": 59199
+      }
+    ]
+  },
+  {
+    "name": "pantry",
+    "source": "sources/pantry-source-v2.png",
+    "width": 1024,
+    "height": 1536,
+    "minAlpha": 0,
+    "maxAlpha": 254,
+    "columns": 2,
+    "rows": 3,
+    "cells": [
+      {
+        "key": "pantry-jar",
+        "index": 0,
+        "cell": [0, 0, 512, 512],
+        "alphaBounds": [168, 176, 190, 319],
+        "opaquePixelsAt192": 41405
+      },
+      {
+        "key": "pantry-tin",
+        "index": 1,
+        "cell": [512, 0, 512, 512],
+        "alphaBounds": [638, 233, 256, 245],
+        "opaquePixelsAt192": 52968
+      },
+      {
+        "key": "pantry-jar-broken",
+        "index": 2,
+        "cell": [0, 512, 512, 512],
+        "alphaBounds": [33, 754, 451, 180],
+        "opaquePixelsAt192": 30601
+      },
+      {
+        "key": "pantry-tin-opened",
+        "index": 3,
+        "cell": [512, 512, 512, 512],
+        "alphaBounds": [540, 687, 451, 247],
+        "opaquePixelsAt192": 58927
+      },
+      {
+        "key": "pantry-glass-shard",
+        "index": 4,
+        "cell": [0, 1024, 512, 512],
+        "alphaBounds": [223, 1247, 63, 64],
+        "opaquePixelsAt192": 1971
+      },
+      {
+        "key": null,
+        "index": 5,
+        "cell": [512, 1024, 512, 512],
+        "alphaBounds": null,
+        "opaquePixelsAt192": 0
+      }
+    ]
+  },
+  {
+    "name": "dishes",
+    "source": "sources/dishes-source-v1.png",
+    "width": 2172,
+    "height": 724,
+    "minAlpha": 0,
+    "maxAlpha": 255,
+    "columns": 3,
+    "rows": 1,
+    "cells": [
+      {
+        "key": "dish-cup",
+        "index": 0,
+        "cell": [0, 0, 724, 724],
+        "alphaBounds": [127, 154, 476, 415],
+        "opaquePixelsAt192": 139094
+      },
+      {
+        "key": "dish-plate",
+        "index": 1,
+        "cell": [724, 0, 724, 724],
+        "alphaBounds": [773, 273, 626, 191],
+        "opaquePixelsAt192": 93594
+      },
+      {
+        "key": "dish-shard",
+        "index": 2,
+        "cell": [1448, 0, 724, 724],
+        "alphaBounds": [1699, 258, 241, 214],
+        "opaquePixelsAt192": 30159
+      }
+    ]
+  },
+  {
+    "name": "food-bag",
+    "source": "sources/food-bag-source-v2.png",
+    "width": 887,
+    "height": 1774,
+    "minAlpha": 0,
+    "maxAlpha": 255,
+    "columns": 1,
+    "rows": 2,
+    "cells": [
+      {
+        "key": "food-bag-intact",
+        "index": 0,
+        "cell": [0, 0, 887, 887],
+        "alphaBounds": [237, 164, 413, 588],
+        "opaquePixelsAt192": 224233
+      },
+      {
+        "key": "food-bag-spilled",
+        "index": 1,
+        "cell": [0, 887, 887, 887],
+        "alphaBounds": [89, 1201, 703, 362],
+        "opaquePixelsAt192": 178868
+      }
+    ]
+  },
+  {
+    "name": "trash-bin",
+    "source": "sources/trash-bin-source-v1.png",
+    "width": 1024,
+    "height": 1536,
+    "minAlpha": 0,
+    "maxAlpha": 254,
+    "columns": 1,
+    "rows": 2,
+    "cells": [
+      {
+        "key": "trash-bin-intact",
+        "index": 0,
+        "cell": [0, 0, 1024, 768],
+        "alphaBounds": [355, 181, 312, 500],
+        "opaquePixelsAt192": 146485
+      },
+      {
+        "key": "trash-bin-spilled",
+        "index": 1,
+        "cell": [0, 768, 1024, 768],
+        "alphaBounds": [84, 1017, 855, 320],
+        "opaquePixelsAt192": 153889
+      }
+    ]
+  },
+  {
+    "name": "tablecloth-pattern",
+    "source": "sources/tablecloth-pattern-source-v1.png",
+    "width": 1254,
+    "height": 1254,
+    "minAlpha": 255,
+    "maxAlpha": 255,
+    "columns": 1,
+    "rows": 1,
+    "cells": [
+      {
+        "key": "tablecloth-pattern",
+        "index": 0,
+        "cell": [0, 0, 1254, 1254],
+        "alphaBounds": [0, 0, 1254, 1254],
+        "opaquePixelsAt192": 1572516
+      }
+    ]
+  },
+  {
+    "name": "tablecloth-pile",
+    "source": "sources/tablecloth-pile-source-v1.png",
+    "width": 2191,
+    "height": 718,
+    "minAlpha": 0,
+    "maxAlpha": 255,
+    "columns": 1,
+    "rows": 1,
+    "cells": [
+      {
+        "key": "tablecloth-pile",
+        "index": 0,
+        "cell": [0, 0, 2191, 718],
+        "alphaBounds": [180, 166, 1829, 391],
+        "opaquePixelsAt192": 475225
+      }
+    ]
+  },
+  {
+    "name": "bowl",
+    "source": "sources/bowl-source-v1.png",
+    "width": 1881,
+    "height": 836,
+    "minAlpha": 0,
+    "maxAlpha": 255,
+    "columns": 1,
+    "rows": 1,
+    "cells": [
+      {
+        "key": "food-bowl",
+        "index": 0,
+        "cell": [0, 0, 1881, 836],
+        "alphaBounds": [474, 284, 934, 315],
+        "opaquePixelsAt192": 262815
+      }
+    ]
+  },
+  {
+    "name": "ball",
+    "source": "sources/ball-source-v1.png",
+    "width": 1536,
+    "height": 1024,
+    "minAlpha": 0,
+    "maxAlpha": 254,
+    "columns": 1,
+    "rows": 1,
+    "cells": [
+      {
+        "key": "favorite-ball",
+        "index": 0,
+        "cell": [0, 0, 1536, 1024],
+        "alphaBounds": [617, 360, 301, 303],
+        "opaquePixelsAt192": 70780
+      }
+    ]
+  }
+]

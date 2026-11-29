@@ -86,6 +86,7 @@ export const STUDY = {
     { kind: 'rect', bounds: { x: 0, y: 0, width: 960, height: 12 }, color: 0xf1eee5 },
     { kind: 'image', asset: 'bedroom-door', bounds: { x: 848, y: 252, width: 112, height: 216 } },
     { kind: 'image', asset: 'bedroom-window', bounds: { x: 210, y: 38, width: 112, height: 184 } },
+    { kind: 'image', asset: 'bedroom-window', bounds: { x: 690, y: 38, width: 112, height: 184 } },
     { kind: 'image', asset: 'study-monitor', bounds: { x: 504, y: 224, width: 110, height: 96 } },
   ],
   objects: [

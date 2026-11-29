@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Ricos Korrektur: frontales niedrigeres Bett, dünne materialfarbene Kühlschrankkonturen",
+  "tasks": [
+    {
+      "key": "bed5",
+      "source": "sources/bed-source-v5.png",
+      "reference": "sources/bed-source-v4.png",
+      "prompt": "Edit the referenced warm cozy BED sprite, preserving walnut/Bordeaux/cream identity, prominent upholstered headboard at LEFT, two cream pillows, rumpled burgundy duvet, foldedcream knittedthrow and modest footboardatRIGHT. Correct perspective to nearly FRONTAL SIDE ELEVATION matching a sidescroller sofa: top horizontal, posts vertical, footboard visible mainly as narrow endpost with a smallstraight insetpanel, NOT large diagonal polygon protrudingforward. Mild 4foot depth only, no isometric angle. Make bed LOWER WITH SHORTER LEGS: sturdy upholstered base, four narrower wooden legs below, rear pair slightly shorter; fullyOPEN TRANSPARENT CENTRAL UNDERPASS below base with no drawers/crossbar/bedskirt. This is a low bed, not a table/cot or tall bunk. Semantic vertical ratios of whole alpha-croppedbed: headboardhighest0%; mattress sleeping/walksurface30.95%; thick upholsteredbasebottom58.33%; rearfootsole89.29%; frontfootsole100%. Final render264wide×168high. Thus headboard52above mattress, paddedbaseto46belowmattress, frontlegs70high, rears52high. Preservecozy bedding and meaningfulheadboard; fourlegs readable withshorter rear pair. Entirecentral80%underbed transparent, room forcat. Neutral finelydetailed pixelart material texture, no paintedroomlight, glow, floor, castshadow or background. Genuine transparentbackground. One entirebed isolated withmargin."
+    },
+    {
+      "key": "fridgeClosed2",
+      "source": "sources/fridge-upright-source-v2.png",
+      "reference": "sources/fridge-upright-reference-v1.png",
+      "prompt": "Edit the referenced fridge sprite ONLY to soften its HEAVY OUTLINE. Preserve exact silhouette, cream rounded retro enamel body, narrow burgundy lower stripe, brass handle, foot positions, opening state, perspective and interior contents. REMOVE the thick black/darkbrown cartoon stroke along outside AND interior panels/handle/jars. Replace with a SINGLE FINE MATERIAL-COLORED EDGE: warmgray/taupe against cream, brass shadow against brass, muted burgundy against stripe, subtle lowcontrast bevel/shading. No multi-pixel dark rim. At final gamebody144wide this contour should be ONLY ONE visible pixel, similar subtle edge weight to fine walnut/cloth game furniture. Refined detailed PIXEL ART not vector/blur. Maintain cream palette and dimensions exactly; no new decorativeobjects or text. No background, no castshadow, no glow, genuinelytransparentbackground and fullsprite margins. State CLOSED: entirely closeddoor, bodywidth/height exactly1:2. Use originalreference only foridentity/geometry, drawnewfineedges."
+    },
+    {
+      "key": "fridgeAjar2",
+      "source": "sources/fridge-ajar-source-v2.png",
+      "reference": "sources/fridge-ajar-reference-v1.png",
+      "prompt": "Edit the referenced fridge sprite ONLY to soften its HEAVY OUTLINE. Preserve exact silhouette, cream rounded retro enamel body, narrow burgundy lower stripe, brass handle, foot positions, opening state, perspective and interior contents. REMOVE the thick black/darkbrown cartoon stroke along outside AND interior panels/handle/jars. Replace with a SINGLE FINE MATERIAL-COLORED EDGE: warmgray/taupe against cream, brass shadow against brass, muted burgundy against stripe, subtle lowcontrast bevel/shading. No multi-pixel dark rim. At final gamebody144wide this contour should be ONLY ONE visible pixel, similar subtle edge weight to fine walnut/cloth game furniture. Refined detailed PIXEL ART not vector/blur. Maintain cream palette and dimensions exactly; no new decorativeobjects or text. No background, no castshadow, no glow, genuinelytransparentbackground and fullsprite margins. State AJAR: doorpartlyopen withsame narrowinteriorgap asreference, whole spritebodywidth/height1:2 andcabinetremainsunchangedfromclosedstate."
+    },
+    {
+      "key": "fridgeOpen4",
+      "source": "sources/fridge-open-source-v4.png",
+      "reference": "sources/fridge-open-source-v3.png",
+      "prompt": "Edit the referenced fridge sprite ONLY to soften its HEAVY OUTLINE. Preserve exact silhouette, cream rounded retro enamel body, narrow burgundy lower stripe, brass handle, foot positions, opening state, perspective and interior contents. REMOVE the thick black/darkbrown cartoon stroke along outside AND interior panels/handle/jars. Replace with a SINGLE FINE MATERIAL-COLORED EDGE: warmgray/taupe against cream, brass shadow against brass, muted burgundy against stripe, subtle lowcontrast bevel/shading. No multi-pixel dark rim. At final gamebody144wide this contour should be ONLY ONE visible pixel, similar subtle edge weight to fine walnut/cloth game furniture. Refined detailed PIXEL ART not vector/blur. Maintain cream palette and dimensions exactly; no new decorativeobjects or text. No background, no castshadow, no glow, genuinelytransparentbackground and fullsprite margins. State OPEN: preserve ALL approved messycontents (tiltedmilkcarton, overturnedjamjar/drip, lidaskew, scatteredcarrots/greens, looseeggs/tippedcarton). Preserve cabinet76.6%oftotalwidth andopenedrightdoor23.4%, samecabinetheight/widthasclosed. Onlyremoveheavyoutline, notchaos."
+    }
+  ]
+}

@@ -383,9 +383,9 @@ test('Playground: Kratzpatch folgt der Sitzfläche', async ({ page }) => {
   await untilPlayground(page, (s) => s.pixel.x >= 395);
   await page.keyboard.up('ArrowRight');
   await page.keyboard.up('Space');
-  await untilPlayground(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 370) < 2);
+  await untilPlayground(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 388) < 2);
   await untilPlayground(page, (s) => 'damage' in s.object && s.object.damage === 1);
-  expect((await couchSnapshot(page)).marks[0].y).toBe(331);
+  expect((await couchSnapshot(page)).marks[0].y).toBe(349);
 });
 
 async function tearSnapshot(page: Page) {

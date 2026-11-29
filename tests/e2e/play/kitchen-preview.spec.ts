@@ -133,6 +133,8 @@ test(
 
     expect(seated.sara.x).toBe(114);
     expect(seated.pixel.flipX).toBe(true);
+    expect(seated.sara.soleY).toBe(486);
+    expect(seated.pixel.visualY).toBe(486);
     expect(Math.abs(seated.pixel.x - 178)).toBeLessThanOrEqual(4);
     await info.attach('sara-von-links', {
       body: await page.screenshot(),
@@ -153,6 +155,14 @@ test(
     expect(ending.sara.flipX).toBe(true);
     expect(ending.sara.x).toBeLessThan(ending.pixel.x);
     expect(ending.pixel.visualFlipX).toBe(true);
+    await until(page, (s) => s.ending.complete);
+    const contact = await observe(page);
+
+    expect(contact.ending.kind).toBe('head');
+    expect(contact.sara.soleY).toBe(486);
+    expect(contact.pixel.visualY).toBe(486);
+    expect(Math.abs(contact.sara.x - contact.pixel.visualX)).toBeCloseTo(70, 4);
+    await page.screenshot({ path: info.outputPath('kitchen-head-left-contact.png') });
   },
 );
 
@@ -164,14 +174,17 @@ test('Beide festen Küchenregale sind über den Tisch erreichbar', async ({ page
   await page.keyboard.up('Space');
   await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 255);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 398) < 2);
+  expect((await observe(page)).pixel.visualY).toBeCloseTo(406, 1);
+  await page.screenshot({ path: info.outputPath('stool-seated-contact.png') });
   await move(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 430);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 328) < 2);
   await move(page, ['ArrowRight'], (s) => s.pixel.x >= 500);
   await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 330);
   await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 218) < 2);
   await move(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 90);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 202) < 2);
+  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 170) < 2);
   expect((await observe(page)).shelves.every((s) => s.enabled && s.damage === 0)).toBe(true);
+  await page.screenshot({ path: info.outputPath('kitchen-higher-door-shelf.png') });
   await info.attach('kuechenregale', {
     body: await page.screenshot(),
     contentType: 'image/png',

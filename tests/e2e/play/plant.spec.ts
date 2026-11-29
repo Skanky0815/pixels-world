@@ -106,6 +106,7 @@ test('Katzengras: Topf kippt nach Warnung, zählt einmal und R stellt alles wied
   expect((await state(page)).plant!).toEqual({
     x: tipped.plant!.x - 10,
     y: tipped.plant!.y + 17,
+    visualY: tipped.plant!.y + 17,
     state: 'idle',
     texture: 'catgrass-intact',
     soilVisible: false,

@@ -3,12 +3,14 @@ import { motionPreferences } from '../settings/motion';
 import Phaser from 'phaser';
 import { PIXEL_ANIMATIONS, pixelAnimation } from './pixel-animations';
 import { CURTAIN_SLIDE } from '../interactions/curtain-sliding';
+import { surfaceDepth } from '../assets/object-projection';
 import type { InputState } from '../input/input-state';
 import type { CharmPose } from '../domain/charm-motion';
 import {
   characterRendering,
   applyRenderedFrame,
   worldPresentationDepth,
+  type CharmPlayback,
 } from '../assets/character-rendering';
 
 import type { Bounds, GroundAction } from '../interactions/contracts';
@@ -41,6 +43,7 @@ export class Pixel {
   constructor(
     private readonly scene: Phaser.Scene,
     spawn: { readonly x: number; readonly bottom: number },
+    private readonly floorY = spawn.bottom,
   ) {
     registerAnimations(scene);
     this.sprite = scene.physics.add
@@ -60,12 +63,23 @@ export class Pixel {
     const rendering = characterRendering();
 
     if (rendering)
-      applyRenderedFrame(this.visual, rendering.motion('idle', 0), spawn.x, spawn.bottom, false);
+      applyRenderedFrame(
+        this.visual,
+        rendering.motion('idle', 0),
+        spawn.x,
+        this.visualBottom(spawn.bottom, spawn.x),
+        false,
+      );
   }
 
   /** Engine boundary: only used by the scene to wire collision pairs. */
   get collider() {
     return this.sprite;
+  }
+
+  /** Read-only presentation anchor for visual contact with Sara. */
+  get visualX() {
+    return this.visual.x;
   }
 
   get x() {
@@ -156,7 +170,7 @@ export class Pixel {
           this.visual,
           rendering.motion('climb', 0),
           body.center.x + 22,
-          body.bottom,
+          this.visualBottom(body.bottom, body.center.x),
           true,
         );
     }
@@ -168,7 +182,14 @@ export class Pixel {
 
   /** Presentation only: the successful goal freezes the real body until homecoming. */
   // eslint-disable-next-line max-lines-per-function -- Optionales Renderprofil und bisheriger Export teilen denselben unveränderten Zielanker.
-  presentGoalAction(frame: number, scale: number, offset: number, faceLeft: boolean) {
+  presentGoalAction(
+    frame: number,
+    scale: number,
+    offset: number,
+    faceLeft: boolean,
+    action?: string,
+    elapsed?: number,
+  ) {
     this.visualAction = null;
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
     const rendering = characterRendering();
@@ -176,9 +197,9 @@ export class Pixel {
     if (rendering) {
       applyRenderedFrame(
         this.visual,
-        rendering.goal(frame),
+        rendering.goal(frame, action, elapsed),
         body.center.x + offset,
-        body.bottom,
+        this.visualBottom(body.bottom, body.center.x + offset),
         faceLeft,
       );
       this.visual.setDepth(worldPresentationDepth(20));
@@ -195,9 +216,9 @@ export class Pixel {
   }
 
   /** The shared belly frames rest at the cat bed without moving the real body. */
-  presentRest(pose: CharmPose) {
+  presentRest(pose: CharmPose, elapsed = 0) {
     this.visual.stop();
-    this.presentCharm(pose);
+    this.presentCharm(pose, { action: 'roll', elapsed: elapsed + 700, phase: 'loop' });
     this.visual.setDepth(1);
   }
 
@@ -211,7 +232,7 @@ export class Pixel {
 
   /** Only the visible sprite follows charm poses; physics and regular animations stay untouched. */
   // eslint-disable-next-line max-lines-per-function -- Beide Texturauflösungen folgen derselben bestehenden Charme-Choreografie.
-  presentCharm(pose: CharmPose) {
+  presentCharm(pose: CharmPose, playback?: CharmPlayback) {
     this.visualAction = null;
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
     const rendering = characterRendering();
@@ -219,9 +240,9 @@ export class Pixel {
     if (rendering) {
       applyRenderedFrame(
         this.visual,
-        rendering.pose(pose),
+        rendering.pose(pose, playback),
         body.center.x + pose.x,
-        body.bottom - pose.y,
+        this.visualBottom(body.bottom, body.center.x + pose.x) - pose.y,
         pose.faceLeft,
         pose.stretch,
       );
@@ -405,7 +426,7 @@ export class Pixel {
         this.visual,
         rendering.motion(animation, this.visualElapsed(animation, time)),
         body.center.x,
-        body.bottom,
+        this.visualBottom(body.bottom, body.center.x),
         this.flipX,
       );
 
@@ -424,6 +445,10 @@ export class Pixel {
       .setFlipX(this.flipX)
       .setScale(scale * (1 - pulse), scaleY)
       .setPosition(body.center.x, body.bottom - 16 * scaleY);
+  }
+
+  private visualBottom(bottom: number, x: number) {
+    return bottom + surfaceDepth(this.scene, x, bottom, this.floorY);
   }
 
   private visualElapsed(action: string, time: number) {

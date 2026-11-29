@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { projectImage, surfaceDepth } from '../assets/object-projection';
 import type { ImpactBody, ImpactHit } from '../domain/impact-world';
 import { PictureFalling, type PictureRules } from '../interactions/picture-falling';
 import {
@@ -24,6 +25,8 @@ export class WallPicture implements Interactable, Destructible {
   private readonly model: PictureFalling;
   private readonly history = new DamageHistory();
   private readonly art: Phaser.GameObjects.Image;
+  private readonly artProjection: () => number;
+  private bottomY = 0;
   // eslint-disable-next-line max-lines-per-function -- Modell und transparente PNG teilen denselben unveränderlichen Wandanker.
   constructor(
     scene: Phaser.Scene,
@@ -40,6 +43,9 @@ export class WallPicture implements Interactable, Destructible {
       )
       .setDepth(0.4);
     this.draw();
+    this.artProjection = projectImage(this.art, () =>
+      surfaceDepth(scene, this.art.x, this.bottomY, config.floorY),
+    );
   }
 
   eligible(context: InteractionContext) {
@@ -81,6 +87,7 @@ export class WallPicture implements Interactable, Destructible {
       .setDisplaySize(area.width, height)
       .setAngle(angle + shake)
       .setY(startY + (this.config.floorY - bottomExtent - startY) * p * p);
+    this.bottomY = this.art.y + bottomExtent;
   }
 
   // eslint-disable-next-line max-lines-per-function -- Der vollständige Kontaktvertrag hält aktuelle Geometrie, Masse und Bewegungszustand zusammen.
@@ -93,7 +100,7 @@ export class WallPicture implements Interactable, Destructible {
       enabled: true,
       surface: 'loose',
       moving: this.model.snapshot().state === 'falling',
-      bounds: { x: b.x, y: b.y, width: b.width, height: b.height },
+      bounds: { x: b.x, y: b.y - this.artProjection(), width: b.width, height: b.height },
     };
   }
 
@@ -116,6 +123,7 @@ export class WallPicture implements Interactable, Destructible {
       ...this.history.snapshot(),
       x: this.art.x,
       y: this.art.y,
+      visualY: this.art.getWorldTransformMatrix().ty,
       angle: this.art.angle,
       texture: this.art.texture.key,
       displayWidth: this.art.displayWidth,

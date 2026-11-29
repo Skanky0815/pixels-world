@@ -1,8 +1,8 @@
 import type Phaser from 'phaser';
-import curtain from '../../../assets/objects/curtain/curtain-rust.png?url';
-import tear from '../../../assets/objects/curtain/curtain-tear.png?url';
+import { preloadWorldImage } from './world-image';
+
+const KEYS = ['curtain-rust', 'curtain-tear'] as const;
 
 export function preloadCurtainArt(scene: Phaser.Scene) {
-  scene.load.image('curtain-rust', curtain);
-  scene.load.image('curtain-tear', tear);
+  for (const key of KEYS) preloadWorldImage(scene, key);
 }

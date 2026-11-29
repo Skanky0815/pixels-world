@@ -1,0 +1,17 @@
+[
+  {
+    "name": "couch-scratch",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. ONE isolated small fabric SCRATCH DAMAGE overlay for charcoal sofa, width:height0.875:1. Three narrow vertical slightly curved claw slashes with a few pale gray frayed upholstery threads and tiny dark recesses. Ragged fine thin strands with transparent spaces between; NO sofa, no paw or animal, no dark background patch, no floor. This is a reusable small materialdamage decal, fine pixelart.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "hairball",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. ONE small cartoon cat hairball, width:height2:1, a low irregular oval lump of fine matted warmgray/brown cat fur with a few short tufts. Subdued natural color, no eyes, no face, no organs, no gore or slime, not a creature. Tiny reusable floor-debris sprite, no shadow.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  },
+  {
+    "name": "shelves",
+    "prompt": "Use case: stylized-concept. NEW production raster sprite for Pixel's World. Reference is STYLE only: Sara's Berlin Altbau apartment, fine detailed pixel art with small deliberate clean pixel clusters, thin dark material-specific contours, no coarse upscaling. Orthographic straight-on side/front game view, no isometric perspective. Genuinely transparent background and holes. Neutral even diffuse material illumination ONLY, no sunlight, no glow, no cast shadow beyond silhouette. Full silhouette, generous clear margins. No people, cat, room, floor, text, labels or checkerboard. ONE modular SHELF ASSET FAMILY sprite sheet, exactlyTHREE equal-sized cells arranged vertically with big transparentgutters. TOPCELL: one long horizontal dark walnut shelfboard front view width:height8:1, straightflat upperedge andloweredge, thin visible woodgrain andnarrowtoplip, cutverticalleftandrightends, NO bracketsattached. MIDDLECELL: one small snapped jagged endpiece from SAME walnutboard, roughlysquare, visiblepale brokenwoodfibers anddarkbark edge, isolated. BOTTOMCELL: one slender mattecharcoal triangular wall-shelf bracket, width:height0.4:1, thin verticalwallstrap anddiagonalstrut, isolated. No fullroom, no wall, no furniture or objects on shelf.",
+    "reference": "assets/environment/living-room/overhaul-pilot-v1/sources/room-empty-source-v1.png"
+  }
+]

@@ -1,11 +1,13 @@
 import type Phaser from 'phaser';
-import pattern from '../../../assets/objects/tablecloth/pattern.png?url';
-import pile from '../../../assets/objects/tablecloth/pile.png?url';
+import { preloadWorldImage } from './world-image';
+
+const KEYS = ['tablecloth-pattern', 'tablecloth-pile'] as const;
+
 export function preloadTableclothArt(scene: Phaser.Scene) {
-  scene.load.image('tablecloth-pattern', pattern);
-  scene.load.image('tablecloth-pile', pile);
+  for (const key of KEYS) preloadWorldImage(scene, key);
 }
 
+/** Scene restarts reuse the same already-loaded master textures. */
 export function tableclothArtReady(scene: Phaser.Scene) {
-  return ['tablecloth-pattern', 'tablecloth-pile'].every((key) => scene.textures.exists(key));
+  return KEYS.every((key) => scene.textures.exists(key));
 }

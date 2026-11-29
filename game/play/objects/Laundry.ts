@@ -1,3 +1,4 @@
+import { projectChildren, surfaceDepth } from '../assets/object-projection';
 import type Phaser from 'phaser';
 import { DamageHistory } from '../domain/chaos-event';
 import type { ImpactBody, ImpactHit } from '../domain/impact-world';
@@ -39,8 +40,9 @@ export class Laundry {
   private nudgeMs = 0;
   private toppledBy: string | null = null;
 
+  // eslint-disable-next-line max-lines-per-function -- Modell, logischer Bildanker und getrennte Auflagenprojektion werden gemeinsam initialisiert.
   constructor(
-    scene: Phaser.Scene,
+    private readonly scene: Phaser.Scene,
     private readonly config: LaundryConfig,
   ) {
     this.id = config.id;
@@ -48,6 +50,9 @@ export class Laundry {
     this.model = new LaundryMotion(config.id, config.rules);
     this.art = new LaundryArt(scene, config.appearance);
     this.reset();
+    projectChildren(this.art.root, () =>
+      surfaceDepth(scene, this.art.root.x, this.art.root.y, config.floorY),
+    );
   }
 
   eligible(context: InteractionContext) {
@@ -175,6 +180,10 @@ export class Laundry {
       ...this.history.snapshot(),
       x: this.art.root.x,
       y: this.art.root.y,
+      visualY:
+        this.art.root.y +
+        surfaceDepth(this.scene, this.art.root.x, this.art.root.y, this.config.floorY),
+      imageVisualY: this.art.visualY,
       velocityX: this.velocityX,
       occupied: this.occupied,
       dropping: this.dropping,

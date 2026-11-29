@@ -120,7 +120,7 @@ test.describe('Wandbilder mit Touch', () => {
     await until(page, (s) => s.pixel.x >= 265);
     await touch.lift(2);
     await touch.lift(1);
-    await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 370) < 2);
+    await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 388) < 2);
     await touch.press('right');
     await until(page, (s) => s.pixel.x >= 335);
     await touch.lift();

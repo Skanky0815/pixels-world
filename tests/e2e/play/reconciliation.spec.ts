@@ -110,14 +110,17 @@ test(
     expect(complete.reconciliation.progress).toBe(1);
     expect(complete.sara.canvasTextVisible).toBe(false);
     expect(complete.charmMotion).toMatchObject({ action: 'roll', phase: 'loop' });
-    expect(complete.pixel.visualTexture).toBe('pixel-charm');
+    expect(complete.pixel.visualTexture).toBe('overhaul-pixel-charm');
     expect(complete.pixel.displayWidth).toBe(96);
     expect(complete.ending.kind).toBe('belly');
-    expect(complete.sara.texture).toBe('sara-ending');
+    expect(complete.pixel.visualY).toBe(486);
+    expect(complete.sara.soleY).toBe(486);
+    expect(complete.sara.texture).toMatch(/^sara-ending-[01]-v2$/);
     expect(complete.sara.animationKey).toBe('sara-ending-belly');
     await expectEndingPause(page);
     await until(page, (s) => s.ending.complete);
-    expect((await state(page)).sara.frame).toBe(5);
+    expect((await state(page)).sara.frame).toBe(3);
+    await page.screenshot({ path: test.info().outputPath('foreground-belly-contact.png') });
     await expectResult(page, 'success');
     expect(await page.evaluate(() => Object.isFrozen(window.__pixelTest?.reconciliation))).toBe(
       true,
@@ -220,7 +223,10 @@ test(
     expect(failed.chaos).toEqual(frozen.chaos);
     expect(failed.objects).toEqual(frozen.objects);
     expect(failed.ending.kind).toBe('sulk');
-    expect((await state(page)).sara.frame).toBe(15);
+    expect((await state(page)).sara.texture).toBe('sara-reactions-v2');
+    expect((await state(page)).sara.animationKey).toBe('sara-ending-sulk');
+    expect((await state(page)).sara.frame).toBe(10);
+    expect((await state(page)).sara.soleY).toBe(486);
     const held = (await state(page)).sara;
 
     await page.clock.runFor(1000);
@@ -321,14 +327,17 @@ for (const width of [390, 1024]) {
     expect((await state(page)).charmMotion.action).toBe('purr');
     await correctArrow(page);
     expect((await state(page)).charmMotion.action).toBe('paw');
-    expect((await state(page)).pixel.displayWidth).toBe(64);
+    await until(page, (s) => s.charmMotion.phase === 'loop', 100);
+    expect((await state(page)).pixel.displayWidth).toBe(96);
+    expect((await state(page)).pixel.visualTexture).toBe('overhaul-pixel-charm');
+    expect([7, 8]).toContain((await state(page)).pixel.visualFrame);
     await correctArrow(page);
     await until(page, (s) => s.charmMotion.phase === 'loop', 100);
     const belly = await state(page);
 
     expect(belly.charmMotion.action).toBe('roll');
-    expect(belly.pixel.visualTexture).toBe('pixel-charm');
-    expect(belly.pixel.visualFrame).toBeGreaterThanOrEqual(8);
+    expect(belly.pixel.visualTexture).toBe('overhaul-pixel-charm');
+    expect([10, 11, 12]).toContain(belly.pixel.visualFrame);
     expect(belly.pixel.x).toBe(seated.x);
     expect(belly.pixel.bottom).toBe(seated.bottom);
     expect(belly.pixel.visualX + belly.pixel.displayWidth / 2).toBeLessThan(belly.room.width);
@@ -348,7 +357,7 @@ for (const width of [390, 1024]) {
       reduced.visualY,
       reduced.displayHeight,
     ]);
-    expect(held.visualFrame).toBe(8);
+    expect(held.visualFrame).toBe(10);
     expect((await state(page)).reconciliation.stage).toBe('complete');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
@@ -368,7 +377,7 @@ async function expectEndingPause(page: Page) {
   const reduced = page.getByRole('checkbox', { name: 'Bewegung reduzieren' });
 
   await reduced.check();
-  expect((await state(page)).sara.frame).toBe(5);
+  expect((await state(page)).sara.frame).toBe(3);
   expect((await state(page)).pixel.visualX).toBe(paused.pixel.visualX);
   await page.clock.runFor(1000);
   expect((await state(page)).ending).toEqual(paused.ending);

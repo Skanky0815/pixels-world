@@ -3,7 +3,8 @@ import { advanceRoundTo, useIdleFrames } from '../support/round-clock';
 import { expectCharacterView, prepareCharacterView } from './character-visuals';
 import { FAST_ROUND_CONFIG } from '../../../tools/qa/e2e-timing';
 import { ROUND_CONFIG } from '../../../game/play/domain/round-controller';
-import { SARA_CLIPS } from '../../../game/play/actors/sara-animations';
+import saraMotion from '../../../assets/sara/overhaul-proportions-v2/animation-metadata-v1.json' with { type: 'json' };
+import saraProduction from '../../../assets/sara/production-v1/metadata-v1.json' with { type: 'json' };
 
 const fullRound = process.env.E2E_FULL_ROUND === '1';
 const timing = fullRound ? ROUND_CONFIG : FAST_ROUND_CONFIG;
@@ -54,11 +55,11 @@ test(
       markerVisible: false,
     });
     expect(finished.sara.animationKey).toBe('sara-enter');
-    expect(finished.sara.texture).toBe('sara');
-    expect(SARA_CLIPS['sara-enter'].frames).toContain(finished.sara.frame);
-    expect(finished.sara.soleY).toBe(468);
-    expect(finished.sara.originY).toBe(90 / 96);
-    expect(finished.sara.displayHeight).toBe(192);
+    expect(finished.sara.texture).toBe('overhaul-sara');
+    expect(saraMotion.clips.walk.frames).toContain(finished.sara.frame);
+    expect(finished.sara.soleY).toBe(486);
+    expect(finished.sara.originY).toBe(540 / 576);
+    expect(finished.sara.displayHeight).toBe(288);
     expect(await page.evaluate(() => Object.isFrozen(window.__pixelTest?.round))).toBe(true);
     await page.keyboard.down('ArrowRight');
     await page.keyboard.down('Space');
@@ -84,9 +85,17 @@ test(
     expect((await state(page)).pixelReturn).toEqual(paused.pixelReturn);
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await until(page, (s) => s.homecoming.stage === 'dialogue');
+    await until(
+      page,
+      (s) => s.sara.frame === saraProduction.clips[s.homecoming.selection!.anger].frames.at(-1),
+      100,
+    );
     const dialogue = await state(page);
 
-    expect(dialogue.sara.frame).toBe(SARA_CLIPS[dialogue.homecoming.animationKey].frames.at(-1));
+    const reaction = dialogue.homecoming.selection!.anger;
+
+    expect(dialogue.sara.texture).toBe('sara-reactions-v2');
+    expect(dialogue.sara.frame).toBe(saraProduction.clips[reaction].frames.at(-1));
     expect(dialogue.sara.dialogueText).toContain(finished.homecoming.selection?.dialogue);
     expect(dialogue.homecoming.selection?.peaceful).toBe(false);
     await test.info().attach('sara-dialogue', {
@@ -107,9 +116,9 @@ test(
     await until(page, (s) => s.pixel.visualFrame === 0, 8);
     await expectCharacterView(page, 'sara-homecoming.png', {
       x: 730,
-      y: 280,
+      y: 210,
       width: 200,
-      height: 200,
+      height: 280,
     });
     await page.clock.runFor(10_000);
     expect((await state(page)).homecoming).toEqual(seated.homecoming);

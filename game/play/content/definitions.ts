@@ -136,6 +136,7 @@ export type ObjectDefinition =
       readonly appearance?: CurtainConfig['appearance'];
       readonly asset: 'curtain-default';
       readonly geometry: { readonly width: number; readonly height: number };
+      readonly artHeight?: number;
       readonly rules: TearConfig;
     })
   | (Base & {

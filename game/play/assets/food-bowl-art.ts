@@ -1,6 +1,10 @@
 import type Phaser from 'phaser';
-import bowl from '../../../assets/objects/food-bowl/food-bowl.png?url';
+import { preloadWorldImage } from './world-image';
+
 export const FOOD_BOWL_TEXTURE = 'food-bowl';
+
+const KEYS = ['food-bowl'] as const;
+
 export function preloadFoodBowlArt(scene: Phaser.Scene) {
-  scene.load.image(FOOD_BOWL_TEXTURE, bowl);
+  for (const key of KEYS) preloadWorldImage(scene, key);
 }

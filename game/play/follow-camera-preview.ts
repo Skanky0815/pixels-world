@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { followsPixel, DESKTOP_FOLLOW_ZOOM } from './camera-mode';
 import { SARA_SPRITE } from './actors/sara-animations';
 import { characterRendering } from './assets/character-rendering';
+import { floorActorY } from './assets/floor-projection';
 
 function actorFrameHeight() {
   const sara = characterRendering()?.sara ?? SARA_SPRITE;
@@ -22,9 +23,10 @@ export function installFollowCamera(
   target: Phaser.Physics.Arcade.Sprite,
   floorY: number,
 ) {
-  const refresh = () => refreshCamera(scene, target, floorY);
+  const visibleFloor = characterRendering() ? floorActorY(floorY, floorY) : floorY;
+  const refresh = () => refreshCamera(scene, target, visibleFloor);
   const frameActors = () => {
-    scene.cameras.main.followOffset.y = actorFollowOffset(target, floorY);
+    scene.cameras.main.followOffset.y = actorFollowOffset(target, visibleFloor);
   };
 
   refresh();

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Ricos lokale Rückmeldung: Schlafzimmer dunkler/gräuer/khaki/gemütlicher, Kühlschrankchaos, blauer Ball",
+  "wardrobe": {
+    "source": "sources/wardrobe-source-v2.png",
+    "reference": "sources/wardrobe-source-v1.png",
+    "prompt": "Edit the referenced wardrobe sprite for Pixel's World, preserving the EXACT two-door front elevation, full silhouette, brass handles, height-to-width ratio, panel structure and feet. Change walnut-brown wood to painted warm MEDIUM GRAY, visibly gray rather than brown, nuanced gray wood grain, charcoal panel grooves, slightly weathered warm gray paint. Preserve fine detailed pixel-art texture; no smoothed vector look. No floor, no cast shadow, no external glow, no baked directional sunlight. One single wardrobe full height on genuinely transparent background, isolated complete silhouette with small safety margin. Existing game contract is120×278 logical, so preserve tall proportions and clear flat top contact edge. Reference is edit target; do not add objects."
+  },
+  "revisions": [
+    {
+      "family": "ball",
+      "source": "sources/ball-source-v2.png",
+      "reference": "sources/ball-source-v1.png",
+      "prompt": "Edit the referenced single cat toy ball sprite. Preserve its round silhouette and diagonal seam, simple fine pixel-art material shading, matching Pixel's World assets. Change the entire ball body to recognizable rich BLUE: medium cobalt blue body, darker navy seam, subtle light blue texture highlights. This is Pixel's familiar BLUE favorite ball, not green, teal or gray. Isolated single sphere centered, genuinely transparent background. No glow, no cast floor shadow, no text, no extra items. It exports to32×32 physicalpixels so clear blue color and round outline matter."
+    },
+    {
+      "family": "bed",
+      "source": "sources/bed-source-v2.png",
+      "reference": "sources/bed-source-v1.png",
+      "prompt": "Edit this side-elevation bed sprite for a cozy bedroom in Pixel's World. Preserve EXACT full silhouette bounding dimensions, walnut thin horizontal frame, four tall narrow wooden legs, and LARGE EMPTY TRANSPARENT UNDERPASS; the game needs Pixel to walk under the bed. The top20% of the sprite contains mattress and bedding; bottom80% is mostly empty air between legs. Make ONLY bedding cozier: softly rumpled thick burgundy duvet with visible stitched fold lines, warm cream folded sheet, two soft cream pillows overlapping at left, subtle knitted throw folded on duvet. Keep bed top support surface horizontal and low; no high headboard, no bedding hanging down into underpass, no extra objects/background. Fine detailed warm pixel art matching original, neutral material lighting, genuinely transparentbackground, no ground shadow. Keep original overallheight towidthratio and legspositions."
+    },
+    {
+      "family": "curtain",
+      "source": "sources/bedroom-curtain-source-v2.png",
+      "reference": "sources/curtains-source-v1.png",
+      "prompt": "Create a new bedroom-only sprite family using the TOP RIGHT olive/khaki curtain and BOTTOM RIGHT tear patch from reference as edit targets; ignore burgundy leftcolumn. Exactly TWO separate images arranged horizontally with ample transparent separation: LEFT one complete narrow hanging KHaki curtain, RIGHT one isolated matching torn fabric damage patch. Curtain warm sand KHAKI beige/olive: clear khaki fabric, less dark green than reference, vertical folds and fine woven texture. Curtain proportion40width×216height, a long narrow fabric panel with small gathered header and gentle hem. Patch18width×26height, frayed khaki fibers around a narrow transparent slit, distinct clean edge, same clothpalette. No rod, window, wall, tassels or floor. Neutral diffuse lighting, fine pixelart, genuinelytransparentbackground. Source atlas only these2sprites no labels."
+    },
+    {
+      "family": "plaster",
+      "source": "sources/bedroom-plaster-source-v2.png",
+      "reference": null,
+      "prompt": "A single completely seamless tileable fine pixel-art painted plaster wall material for Pixel's World bedroom. Flat front-on orthographic texture, uniformly DARK FOREST GREEN, basecolor hex#24483b (36,72,59); small quiet plastergrain and subtle paint irregularities within a narrow tone range. Deep muted bluegreen rather than sage, olive or pale green. Tile edges mustmatch exactly; no light rim, no separator border, no bevel, no panels, no mortar, no broad gradients, no directional sunlight, no vignette, no objects. Fill entireimage opaquely edge toedge. Subtle pixelclusters and restrained handcrafted texture; feels like cozy Berlin Altbau darkgreenpainted wall."
+    },
+    {
+      "family": "fridge",
+      "source": "sources/fridge-open-source-v3.png",
+      "reference": "sources/fridge-open-source-v2.png",
+      "prompt": "Edit referenced OPEN cream retro refrigerator sprite for Pixel's World. Preserve EXACT upright cabinet dimensions, cream enamel/burgundy base stripe/brasshandle, same top,feet and opened rightdoor silhouette. Cabinet mustoccupy76.6% of totalwidth, rightdoor23.4%; existing exportwidth416height640 withcabinet320pixels, notshrinkingwhenopen. Add clearlyVISIBLE DOMESTIC CHAOS inside ratherthan tidy groceries: tilted milkcarton wedgeddiagonally; overturned smalljamjar with darkredjam spilled acrossinternalshelf; loose carrots+leafygreens scatteredon all shelves; lopsidedtub lid partlyoff; an eggcarton tipped atbottom with two eggs rollednearinsidefront. Keep ALL mess WITHIN thefridge's existing transparent silhouette and interiorshelves; no newfloorobjects/particles, no stretchedcanvas or enlargedbounds. Not broken appliance, no smashedglass, no gore. Recognizablecoherent creamfridge, detailedfinepixelart neutralmateriallighting, no externalglow or roomlight, genuinelytransparentbackground. Doorandbody proportionmustremainexact; only contents become messy."
+    }
+  ],
+  "bedPerspectiveCorrection": {
+    "source": "sources/bed-source-v3.png",
+    "reference": "sources/bed-source-v2.png",
+    "prompt": "Edit the referenced cozy bed sprite for Pixel's World. Preserve the EXACT burgundy rumpled duvet, two cream pillows at LEFT, folded cream knitted throw at RIGHT, warm walnut frame, horizontal thin mattress support, full wide bed silhouette and LARGE EMPTY TRANSPARENT UNDERPASS. The ONLY structural correction is clearer subtle depth and FOUR distinct wooden legs: TWO FRONT legs near outer left/right edge reaching the lowest baseline, PLUS TWO REAR legs set a little inward and slightly to the right in shallow side-perspective, clearly separately visible under the frame. Rear legs must end at89% of the alpha-cropped full sprite height measured from the uppermost pillow; frontleg soles end at100%. Thus the rear pair is shorter, with soles about11% of fullheight ABOVE the frontpair. Each wooden leg narrow (roughly3% of full bedwidth); no crossbar across the empty space. Use the same fine detailed pixel art and neutral diffuse material lighting. Add only a very subtle visible top-depth plane to the existing frame, not isometric, not dramatic perspective. DO NOT ADD headboard, footboard, bedside tables, clutter, floor, cast shadow, glow or room background. Do not fill the empty under-bed space or hang bedding into it. Single entire bed, genuine transparent background, generous clear margin. This exports to528×256 pixels; FOUR LEGS should remain individually readable at half that size. Reference is edit target, preserve bedding identity, colors and proportions."
+  },
+  "bedConstructionCorrection": {
+    "source": "sources/bed-source-v4.png",
+    "reference": "sources/bed-source-v3.png",
+    "prompt": "Redraw the referenced bed as a CLEARLY RECOGNIZABLE COZY BED for Pixel's World fine pixel-art game, NOT a table or thin cot. Reference preserves palette/softbedding identity only; change the furniture construction. Single bed seen from horizontal side with subtle depth, warm WALNUT SUBSTANTIAL HEADBOARD at LEFT/PILLOW END, headboard rises visibly above pillows and has inset upholstered burgundy central panel, narrow rounded woodposts. At RIGHT a modest matching WALNUT FOOTBOARD, lower than pillows but rising above mattress edge, clear visible bed end not just a pole. Two soft cream pillows LEFT, rumpled burgundy duvet and folded cream knitthrow RIGHT preserve cozy identity. Layered thick soft mattress with cream welt edge, upholstered BURGUNDY BASE below it (not thin flat tableplank), warm walnut lower border. Four distinct narrowlegs, frontpair at outerleft/right and rearpair setinward, rearsolebaseline slightlyhigher thanfront. VERY IMPORTANT OPEN CENTRAL UNDER-BED PASSAGE: below solid mattress/base, central80% of bedwidth is completely empty TRANSPARENT AIR, no crossbars, bedskirt, drawers, storage or hangingblankets. Frontlegs runonly from solidbase down tofrontfloor; rearlegs a little shorter. The reference's tablelook came from thinplank+4overlonglegs; correct using headboard, footboard, thick mattress and upholsteredbase whilepreserving neededemptyair. Semantic vertical proportions of alpha-croppedbed: highestheadboard y0%; horizontal TOP OF MATTRESS sleeping/walking surface at26.3%; upholsteredbase bottomat52.5%; rearfeetends90.9%; frontfeetends100%. Bed headboard+footboard are at extremeends so centralmattresssurface remainsclear forwalk contact. Overall finalbed rendered264width×198height, theseproportions intentional forcatunderpass. Fourlegs individuallylegible atactualgame size. Match neutral detailedpixelart materials, no painterly blur, no lightingglow, no groundshadow. No room, floor, people, cat orbackground. Genuine transparentbackground andsmall clear margin. Produce one completeisolatedbed sprite, no labels or atlas."
+  }
+}
