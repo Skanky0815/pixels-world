@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1-beta.1](https://github.com/Skanky0815/pixels-world/compare/v0.9.0...v0.9.1-beta.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **game:** polish mobile play and unify character animations for beta ([71ac297](https://github.com/Skanky0815/pixels-world/commit/71ac2970adab5efb76f9498e2f3a0af1434b7a7c)), closes [#409](https://github.com/Skanky0815/pixels-world/issues/409)
+
 ## [0.9.0](https://github.com/Skanky0815/pixels-world/compare/v0.8.0...v0.9.0) (2026-11-29)
 
 
