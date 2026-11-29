@@ -9,26 +9,6 @@ import {
   type TearMark,
 } from '../../game/play/objects/curtain-tear-position.ts';
 
-function art(name: string) {
-  return PNG.sync.read(
-    readFileSync(new URL(`../../assets/objects/curtain/curtain-${name}.png`, import.meta.url)),
-  );
-}
-
-// eslint-disable-next-line max-lines-per-function -- Beide tatsächlichen Exportdateien werden gemeinsam auf Zellmaße und Alpha geprüft.
-test('Vorhang und Risspatch besitzen ihre transparenten Exportzellen', () => {
-  for (const [name, width, height] of [
-    ['rust', 56, 178],
-    ['tear', 12, 20],
-  ] as const) {
-    const image = art(name);
-    const alpha = [...image.data].filter((_, index) => index % 4 === 3);
-
-    assert.deepEqual([image.width, image.height], [width, height]);
-    assert.ok(alpha.includes(0) && alpha.some((value) => value > 0));
-  }
-});
-
 // eslint-disable-next-line max-lines-per-function -- Acht wiederholte Kontakte an allen Rändern sichern freie, vollständige Patchpositionen statt Stapeln oder Überschreiten der Kletterfläche.
 test('Acht Vorhangrisse bleiben getrennt innerhalb der Fläche', () => {
   const area = { x: 120, y: 80, width: 112, height: 356 };

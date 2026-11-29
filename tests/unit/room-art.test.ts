@@ -1,42 +1,13 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+
 import { test } from 'node:test';
-import { PNG } from 'pngjs';
+
 import { LIVING_ROOM } from '../../game/play/content/rooms/living-room.ts';
 import { COZY_REMIX } from '../../game/play/content/rooms/cozy-remix.ts';
 import { OBJECTS } from '../../game/play/content/objects/catalog.ts';
 import { resolveRoom } from '../../game/play/content/resolve-room.ts';
 import { populateSpawnSlots } from '../../game/play/content/spawn-slots.ts';
 import type { RoomDefinition } from '../../game/play/content/definitions.ts';
-
-const dimensions = {
-  plaster: [64, 64],
-  panel: [48, 64],
-  floor: [48, 12],
-  ceiling: [48, 7],
-  picture: [54, 56],
-  window: [56, 92],
-  door: [56, 108],
-  rug: [215, 15],
-};
-
-// eslint-disable-next-line max-lines-per-function -- Zusammengehöriger Asset-Aufbau bzw. vollständiger Geometrie- und Szenariotest bleibt als ein Ablauf lesbar.
-test('Raumset besitzt kleine wiederverwendbare Module und echte Transparenz für Fenster, Tür und Teppich', () => {
-  for (const [key, size] of Object.entries(dimensions)) {
-    const image = PNG.sync.read(
-      readFileSync(
-        new URL(`../../assets/environment/living-room/room-${key}.png`, import.meta.url),
-      ),
-    );
-
-    assert.deepEqual([image.width, image.height], size);
-    const alpha = image.data.filter((_, i) => i % 4 === 3);
-
-    assert.ok(alpha.some((a) => a >= 192));
-
-    if (['window', 'door', 'rug'].includes(key)) assert.ok(alpha.some((a) => a === 0));
-  }
-});
 
 // eslint-disable-next-line max-lines-per-function -- Zusammengehöriger Asset-Aufbau bzw. vollständiger Geometrie- und Szenariotest bleibt als ein Ablauf lesbar.
 test('Beide Räume verwenden getrennte Kulissenelemente ohne Bücher und gültige Bildgrenzen', () => {

@@ -1,7 +1,16 @@
-# Tasse, Teller und Keramikscherbe
+# dishes · Quellen und aktuelle Grafiken
 
-Eigene Pixel-Art für [#226](https://github.com/Skanky0815/pixels-world/issues/226), erzeugt mit dem integrierten Bildwerkzeug. Cremefarbene Keramik mit Bordeauxrand und warmbraunen Konturen passt zum Küchenset. Für bessere Lesbarkeit haben Tasse und Teller kräftigere dunkle Konturen, einen klaren Henkel und einen durchgehenden Tellerrand (Quellen v2). Die unveränderten transparenten Originale liegen in `sources/`; die vollständigen [Prompts](generation-prompts.md) gehören zur Quelle.
+Die aktuellen Spiel- und Albumgrafiken stammen aus der [gemeinsamen Weltproduktion](../../environment/overhaul-v1/README.md).
+Export: `node tools/assets/prepare-world-overhaul.mjs --complete`.
+Maße, Zustände, Quellenrechtecke und Prüfsummen stehen im dortigen Katalog und Exportmanifest.
 
-`node tools/assets/prepare-dish-assets.mjs` exportiert `cup.png` (24×26), `plate.png` (32×10) und `shard.png` (10×8). Das Werkzeug beschneidet Alpha-Grenzen ab 192, sampelt per Nearest-Neighbour auf die halbe Zielgröße und schreibt die unveränderten RGB-Samples als 2×2-Cluster mit binärem Alpha. Bei den v2-Quellen werden die äußersten Samplepunkte an den Alpha-Grenzen ausgerichtet, damit der Export die dünnen Außenkonturen erhält; die Scherbe behält ihre bisherige Abtastung. Der transparente Hintergrund stammt aus der Erzeugung. Nur die kleinen Exporte werden im Spiel gebündelt.
+Zugeordnete Schlüssel: `dish-cup`, `dish-plate`, `dish-shard`.
 
-Intaktes und fallendes Geschirr verwendet denselben Sprite mit tatsächlicher Bewegung und Drehung. Sieben begrenzte Scherben bilden den einmaligen Bruchzustand. Reduzierte Bewegung unterdrückt die Drehung; Reset entfernt die Scherben. Beide Varianten nutzen dieselbe gemeinsame Physik und Schadenshistorie wie Vasen.
+Die früheren kleinen Laufzeitexports und ihre abgelösten Exportskripte sind in #432
+entfernt. Hier verbleibende Originale, Prompts und ausgewählte Geometriereferenzen
+dokumentieren die Herkunft; sie werden nicht zusätzlich als alte Spielgrafik geladen.
+
+Unveränderte Originale liegen unter `sources/`.
+Vollständige Prompts: [generation-prompts.md](generation-prompts.md).
+
+Bestandsentscheidung und vollständiges Bildinventar: [Bildbereinigung](../../../docs/qa/image-cleanup.md).

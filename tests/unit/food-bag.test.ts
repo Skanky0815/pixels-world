@@ -1,8 +1,7 @@
 /* eslint-disable max-lines-per-function -- Vollständige Beutelzustände, Speichertransaktionen und veröffentlichte Kataloggrenzen werden gemeinsam geprüft. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+
 import { Toppling, FOOD_BAG_RULES } from '../../game/play/interactions/toppling.ts';
 import { ChaosScore } from '../../game/play/domain/chaos.ts';
 import { chaosEvent } from '../../game/play/domain/chaos-event.ts';
@@ -123,32 +122,3 @@ test('Veröffentlichter Beutel erweitert die Sammlung, während die erste Erfolg
     16,
   );
 });
-
-test('Beutel und begrenzter Streuzustand besitzen echte PNGs mit binärem Alpha und identischen Pixelclustern', () => {
-  for (const [name, width, height] of [
-    ['intact', 32, 44],
-    ['spilled', 96, 28],
-  ] as const) {
-    const image = PNG.sync.read(
-      readFileSync(new URL(`../../assets/objects/food-bag/food-bag-${name}.png`, import.meta.url)),
-    );
-
-    assert.equal(image.width, width);
-    assert.equal(image.height, height);
-    assert.ok(image.data.some((value, index) => index % 4 === 3 && value === 0));
-
-    for (let y = 0; y < height; y += 2)
-      for (let x = 0; x < width; x += 2) {
-        const offset = (y * width + x) * 4;
-
-        assertCluster(image, offset, width);
-      }
-  }
-});
-
-function assertCluster(image: PNG, offset: number, width: number) {
-  assert.ok(image.data[offset + 3] === 0 || image.data[offset + 3] === 255);
-
-  for (const next of [offset + 4, offset + width * 4, offset + width * 4 + 4])
-    assert.deepEqual(image.data.subarray(offset, offset + 4), image.data.subarray(next, next + 4));
-}

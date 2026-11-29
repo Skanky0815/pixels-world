@@ -2,8 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EndingPresentation } from '../../game/play/domain/ending-presentation.ts';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+
 import { CharmMotion } from '../../game/play/domain/charm-motion.ts';
 
 const seated = () => new CharmMotion().pose();
@@ -79,30 +78,4 @@ test('Ruhige Endpose behält Pixels Anker und legt Saras Hand sichtbar vor ihn',
   assert.equal(displayed.frame, reducedPixel.frame);
   assert.equal(displayed.behindSara, true);
   assert.equal(new EndingPresentation().pose(), null);
-});
-
-test('Jede Abschlussgruppe startet mit dem vollständigen unveränderten Idle ohne Nachbarzelle', () => {
-  const idle = PNG.sync.read(
-    readFileSync(new URL('../../assets/sara/sara-sheet-v1.png', import.meta.url)),
-  );
-  const sheet = PNG.sync.read(
-    readFileSync(new URL('../../assets/sara/ending-v1/ending-sheet-v1.png', import.meta.url)),
-  );
-  const expected = Buffer.alloc(96 * 96 * 4);
-
-  for (let y = 0; y < 96; y++)
-    idle.data.copy(expected, (y * 96 + 16) * 4, y * idle.width * 4, (y * idle.width + 64) * 4);
-
-  for (const row of [0, 1, 2]) {
-    const actual = Buffer.alloc(96 * 96 * 4);
-
-    for (let y = 0; y < 96; y++)
-      sheet.data.copy(
-        actual,
-        y * 96 * 4,
-        (row * 96 + y) * sheet.width * 4,
-        ((row * 96 + y) * sheet.width + 96) * 4,
-      );
-    assert.deepEqual(actual, expected);
-  }
 });

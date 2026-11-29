@@ -5,37 +5,11 @@ import {
 } from '../../game/play/objects/couch-scratch-position.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+
 import { OBJECTS } from '../../game/play/content/objects/catalog.ts';
 import { LIVING_ROOM } from '../../game/play/content/rooms/living-room.ts';
 import { COZY_REMIX } from '../../game/play/content/rooms/cozy-remix.ts';
 import { resolveRoom } from '../../game/play/content/resolve-room.ts';
-
-function art(name: string) {
-  return PNG.sync.read(
-    readFileSync(new URL(`../../assets/objects/couch/couch-${name}.png`, import.meta.url)),
-  );
-}
-
-// eslint-disable-next-line max-lines-per-function -- Tatsächliche PNGs sichern Zellgrößen, freie Bodenfläche und unterschiedliche Stofffarben ohne identische Varianten.
-test('Sofa-Exporte haben gemeinsame Maße und echte Transparenz', () => {
-  for (const name of ['cozy', 'worn']) {
-    const image = art(name);
-
-    assert.deepEqual([image.width, image.height], [136, 80]);
-    assert.equal(image.data[(79 * 136 + 68) * 4 + 3], 0);
-    assert.ok(image.data.some((value, index) => index % 4 === 3 && value > 0));
-  }
-
-  assert.notDeepEqual(art('cozy').data, art('worn').data);
-  const patch = art('scratch');
-
-  assert.deepEqual([patch.width, patch.height], [14, 16]);
-  const alpha = [...patch.data].filter((_, index) => index % 4 === 3);
-
-  assert.ok(alpha.includes(0) && alpha.some((value) => value > 0));
-});
 
 // eslint-disable-next-line max-lines-per-function -- Resolver-Vertrag prüft unbekannte Grafik, optionale Auswahl und zwei voneinander getrennte Sofa-Konfigurationen.
 test('Sofa-Grafik verändert Sitzfläche und Regeln nicht', () => {

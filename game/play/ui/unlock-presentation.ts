@@ -4,8 +4,8 @@ import type { AlbumEntry } from '../content/album/discovery.ts';
 import { ALBUM_ART } from './album-art.ts';
 
 const ACHIEVEMENT_ART = {
-  love: new URL('../../../assets/community/slack-v1/pixel_love.png', import.meta.url).href,
-  chaos: new URL('../../../assets/community/slack-v1/pixel_chaos.png', import.meta.url).href,
+  love: `${import.meta.env?.BASE_URL ?? '/'}downloads/pixel-slack-emojis/pixel_love.png`,
+  chaos: `${import.meta.env?.BASE_URL ?? '/'}downloads/pixel-slack-emojis/pixel_chaos.png`,
 } as const;
 
 export interface UnlockPresentation {

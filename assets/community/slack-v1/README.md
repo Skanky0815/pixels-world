@@ -1,6 +1,6 @@
 # Pixel-Slack-Emojis
 
-![Okay-Pixel](pixel_approved.png) ![Nein-Pixel](pixel_nein.png) ![Chaos-Pixel](pixel_chaos.png) ![Unschulds-Pixel](pixel_war_nicht_ich.png) ![Herz-Pixel](pixel_love.png) ![Pixel bei der Arbeit](pixel_in_progress.png) ![Fragender Pixel](pixel_question.png) ![Pixel hat eine Idee](pixel_idee.png) ![Urlaubs-Pixel](pixel_urlaub.png) ![Müder Pixel](pixel_muede.png) ![Bittender Pixel](pixel_bitte.png) ![Pixel beim Fressen](pixel_essen.png) ![Pixel geht kurz weg](pixel_afk.png) ![Dankbarer Pixel](pixel_danke.png) ![Lachender Pixel](pixel_lol.png)
+![Okay-Pixel](../../../public/downloads/pixel-slack-emojis/pixel_approved.png) ![Nein-Pixel](../../../public/downloads/pixel-slack-emojis/pixel_nein.png) ![Chaos-Pixel](../../../public/downloads/pixel-slack-emojis/pixel_chaos.png) ![Unschulds-Pixel](../../../public/downloads/pixel-slack-emojis/pixel_war_nicht_ich.png) ![Herz-Pixel](../../../public/downloads/pixel-slack-emojis/pixel_love.png) ![Pixel bei der Arbeit](../../../public/downloads/pixel-slack-emojis/pixel_in_progress.png) ![Fragender Pixel](../../../public/downloads/pixel-slack-emojis/pixel_question.png) ![Pixel hat eine Idee](../../../public/downloads/pixel-slack-emojis/pixel_idee.png) ![Urlaubs-Pixel](../../../public/downloads/pixel-slack-emojis/pixel_urlaub.png) ![Müder Pixel](../../../public/downloads/pixel-slack-emojis/pixel_muede.png) ![Bittender Pixel](../../../public/downloads/pixel-slack-emojis/pixel_bitte.png) ![Pixel beim Fressen](../../../public/downloads/pixel-slack-emojis/pixel_essen.png) ![Pixel geht kurz weg](../../../public/downloads/pixel-slack-emojis/pixel_afk.png) ![Dankbarer Pixel](../../../public/downloads/pixel-slack-emojis/pixel_danke.png) ![Lachender Pixel](../../../public/downloads/pixel-slack-emojis/pixel_lol.png)
 
 Fünfzehn statische Reaktionen im Stil von Pixels freigegebenem Porträt und Idle-Master:
 
@@ -22,10 +22,10 @@ Fünfzehn statische Reaktionen im Stil von Pixels freigegebenem Porträt und Idl
 | `pixel_idee.png`          | `:pixel_idee:`          | Begeisterter Pixel mit Glühbirne                                                     |
 | `pixel_question.png`      | `:pixel_question:`      | Frage / Weiß nicht: schiefes Köpfchen mit Fragezeichen                               |
 
-`pixel-slack-emojis.zip` enthält die fünfzehn Upload-PNGs und `Namen.txt`.
+[`pixel-slack-emojis.zip`](../../../public/downloads/pixel-slack-emojis.zip) enthält die fünfzehn Upload-PNGs und `Namen.txt`.
 Entpacken, in Slack das Emoji-Menü öffnen, „Emoji hinzufügen“ wählen und die PNGs
-mit den Namen aus der Tabelle einzeln hinzufügen. Die lokale `preview.html` zeigt
-128-, 32- und 22-Pixel-Proben auf hellen und dunklen Hintergründen.
+mit den Namen aus der Tabelle einzeln hinzufügen. Die Landingpage zeigt die kanonischen Vorschaubilder. Die doppelte lokale
+Bild-/ZIP-Kopie und separate Vorschau sind in #432 entfernt.
 
 Die PNGs sind 128×128 Pixel groß, transparent und jeweils kleiner als 128 KB,
 entsprechend [Slacks Empfehlung](https://slack.com/help/articles/206870177-Add-custom-emoji-and-aliases-to-your-workspace).
@@ -55,9 +55,9 @@ Der Export prüft die Dateigröße und erzeugt Namensliste, Vorschau und ZIP ern
 
 ## Landingpage-Download
 
-Der Export kopiert die fünfzehn Vorschaubilder nach
+Der Export schreibt die fünfzehn kanonischen Upload-/Vorschaubilder direkt nach
 `public/downloads/pixel-slack-emojis/` und das ZIP nach
-`public/downloads/pixel-slack-emojis.zip`. Die Landingpage zeigt die Motive auf
-Desktop ab 1001 Pixeln mit fünf Spalten und drei Reihen, auf Tablets mit drei und auf dem Handy mit zwei Spalten und bietet einen direkten
-Download ohne Anmeldung. Texte und Bildbeschreibungen sind DE/EN vorhanden.
-Die kleinen PNG-Vorschauen sind für die Offline-Landingpage im Workbox-Cache enthalten; das ZIP bleibt ausgeschlossen. Die großen Quellen bleiben ausschließlich hier im Asset-Verzeichnis.
+`public/downloads/pixel-slack-emojis.zip`. Spiel, Erfolge und Landingpage verwenden
+dieselben öffentlichen Dateien mit dem konfigurierten Anwendungspfad. Es gibt keine
+zweite PNG- oder ZIP-Kopie unter `assets/`. Die Quellen und vollständigen Prompts
+bleiben hier. Die PNGs bleiben im Offline-Landingcache, das ZIP bleibt ausgeschlossen.

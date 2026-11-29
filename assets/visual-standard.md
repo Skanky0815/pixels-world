@@ -80,8 +80,7 @@ Die folgenden Exporte laufen ausschließlich mit Repository-Eingaben:
 
 ```sh
 node tools/assets/prepare-overhaul-pilot.mjs
-node tools/assets/prepare-sara-proportions.mjs
-node tools/assets/prepare-sara-proportions-animation.mjs
+node tools/assets/prepare-sara-unified.mjs
 ```
 
 Metadaten dokumentieren Raster, Quellbounds, Maßstab, Anker und Clipfolgen.
