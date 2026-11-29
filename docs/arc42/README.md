@@ -167,7 +167,11 @@ Die größere Dialogkarte verwendet mindestens 16 px Schrift und bleibt bei Beda
 scrollbar; die Kamera hält die Figuren auf der textfreien Seite sichtbar.
 Touchzielgrößen und Safe Areas bleiben erhalten. Die Lichtmaske deckt dieselbe
 zusätzliche Wand-/Bodenfläche wie der Kamerahintergrund ab, damit auch außerhalb
-der logischen Raumgrenzen kein heller Nachtstreifen entsteht. Am Rundenende gibt es genau eine primäre Folgeaktion;
+der logischen Raumgrenzen kein heller Nachtstreifen entsteht. Beim Canvas-Start wird
+`multiply` direkt über die unterstützte Zeichenoperation freigeschaltet, unabhängig
+von Phasers pixelbasiertem Farbtest. Veränderte Pixelauslesewerte durch Browser-
+Datenschutzeinstellungen dürfen die Lichtmaske nicht deckend über den Raum legen.
+Am Rundenende gibt es genau eine primäre Folgeaktion;
 Bewegungstasten und der dann redundante HUD-Phasenhinweis sind in allen
 Orientierungen ausgeblendet. Die schmale Hochformatkarte in Desktopfenstern behält einen lesbaren
 Scrollbereich für Ausgang und Ergebnisdetails. Im kompakten Querformat erscheint

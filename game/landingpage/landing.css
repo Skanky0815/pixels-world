@@ -2,6 +2,15 @@
 
 @import '../shared/base.css';
 
+html:has(body.landing-page) {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(body.landing-page) {
+    scroll-behavior: auto;
+  }
+}
+
 body.landing-page {
   display: block;
   padding: 0 32px;
@@ -30,10 +39,33 @@ body.landing-page {
   top: 12px;
 }
 .landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  isolation: isolate;
   margin: 0;
   padding: 22px 0;
   border-bottom: 1px solid #685044;
   gap: 24px;
+}
+.landing-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc((100% - 100vw) / 2);
+  z-index: -1;
+  background: #2d242ceb;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.landing-page section[id] {
+  scroll-margin-top: var(--landing-nav-offset, 112px);
+}
+.landing-page .landing-header nav > a[aria-current] {
+  color: #fff1cf;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #d8af79;
+  text-underline-offset: 7px;
 }
 .wordmark {
   display: inline-flex;
@@ -195,6 +227,9 @@ body.landing-page {
   }
 }
 @media (max-width: 680px) {
+  .landing-page section[id] {
+    scroll-margin-top: var(--landing-nav-offset, 200px);
+  }
   .landing-rooms {
     padding: 40px 0;
   }
@@ -701,4 +736,14 @@ body.landing-page {
   font:
     17px/1.65 system-ui,
     sans-serif;
+}
+
+/* Illustrated banner precedes the unchanged introduction and gameplay capture. */
+.landing-page .landing-banner {
+  margin-top: 32px;
+}
+.landing-page .landing-banner img {
+  aspect-ratio: 3 / 1;
+  image-rendering: auto;
+  border-radius: 8px;
 }

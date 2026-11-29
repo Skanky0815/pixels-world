@@ -35,30 +35,6 @@
       ]
     },
     {
-      "file": "assets/banner.png",
-      "room": "living-room",
-      "camera": "follow",
-      "selector": "#game",
-      "viewport": {
-        "width": 1280,
-        "height": 560
-      },
-      "width": 1232,
-      "height": 400,
-      "sha256": "50b229cdf8a237b529c9af40acbcb5733d9658d627d31ba1bcaf9366ac0f386a",
-      "actions": [
-        "Hauptmenü: Spielen",
-        "Zimmerwahl: living-room",
-        "Zimmer betreten",
-        "Leertaste: Runde starten",
-        "2200 ms normale Spielzeit",
-        "3000 ms echte Rechts-Eingabe zum Vorhang",
-        "900 ms hochklettern",
-        "100 ms Ausklang",
-        "Breites reales Spielfenster1280×560, 250 ms Kameranachlauf"
-      ]
-    },
-    {
       "file": "assets/landing/kitchen.png",
       "room": "kitchen",
       "camera": "room",
@@ -205,11 +181,11 @@
     "file": "public/social/pixels-world.png",
     "width": 1200,
     "height": 630,
-    "sha256": "63aae4ff57279775771f4b45f1f122ede42129691c245bc1277d031d54a56e86",
+    "sha256": "c875374c1db8a45f360c3abc10becb413b190ad6387114629296eeb206e77763",
     "sourceBanner": "assets/banner.png",
-    "sourceBannerSha256": "50b229cdf8a237b529c9af40acbcb5733d9658d627d31ba1bcaf9366ac0f386a",
+    "sourceBannerSha256": "f015dafd3f6e001ebce6cffb36e17a4cb050ac78128340e17ad5ac812d5b3148",
     "export": "node tools/assets/prepare-social-card.mjs",
-    "composition": "Complete native game banner in existing HTML/CSS card; separate text, no painted inserts"
+    "composition": "Complete illustrated banner in HTML/CSS card; separate tagline, not a gameplay screenshot"
   },
   "provenancePolicy": "Per-capture provenance overrides the shared provenance for individually refreshed images."
 }

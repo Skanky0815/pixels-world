@@ -335,6 +335,7 @@ export const en: Record<keyof typeof de, string> = {
     'Pixel is home alone. The furniture is still standing. How long will that last? That’s up to you.',
   landingPlay: 'Play now →',
   landingPlayNote: 'In your browser · no account · keyboard & touch',
+  landingBannerAlt: 'Pixel’s World: Sara tries to catch Pixel in the living room at dusk.',
   landingRoomAlt: 'Pixel explores Sara’s living room with a sofa, shelves and a curtain.',
   landingRoomsEyebrow: 'SARA’S APARTMENT',
   landingRoomsTitle: 'Four rooms. Four chances for chaos.',
