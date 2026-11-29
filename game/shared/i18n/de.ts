@@ -344,6 +344,8 @@ export const de = {
     'Pixel ist allein zu Hause. Die Möbel stehen noch. Wie lange das so bleibt? Das liegt ganz bei dir.',
   landingPlay: 'Jetzt spielen →',
   landingPlayNote: 'Direkt im Browser · ohne Konto · Tastatur & Touch',
+  landingBannerAlt:
+    'Pixel’s World: Sara versucht Pixel im Wohnzimmer bei Abenddämmerung zu fangen.',
   landingRoomAlt: 'Pixel erkundet Saras Wohnzimmer mit Sofa, Regalen und Vorhang.',
   landingRoomsEyebrow: 'SARAS WOHNUNG',
   landingRoomsTitle: 'Vier Räume. Vier Gelegenheiten für Chaos.',

@@ -56,10 +56,9 @@ Sprung-, Kletter- und Versöhnungseingaben sowie eine kontrollierte Browser-Uhr
 und einen dokumentierten Startzufall. Sie lehnt DEV-Seiten und den E2E-Observer
 ab. Saras Heimkehr durchläuft die normalen Produktionszeiten; das Album wird
 erst nach einer wirklich erfolgreichen Versöhnung mit genau einem bestätigten
-Sofafund aufgenommen. Alle unbekannten Einträge bleiben geheim. Das Banner
-zeigt eine eigenständige echte Kletteraufnahme im breiten 1280×560-Spielfenster,
-kein zusammengesetztes Motiv. Der responsive Spielausschnitt wird so aufgenommen;
-die fertige PNG wird nicht nachträglich zugeschnitten oder gestreckt.
+Sofafund aufgenommen. Alle unbekannten Einträge bleiben geheim.
+
+Das illustrierte Banner wird getrennt gepflegt und von Spielaufnahmen nicht überschrieben.
 
 PNG-Dateien werden unmittelbar aus dem sichtbaren Spiel-/Album-Bereich
 aufgenommen, ohne nachträgliche Bildbearbeitung. `capture-metadata-v2.json`
@@ -104,8 +103,14 @@ und [Schema.org VideoGame](https://schema.org/VideoGame).
 node tools/assets/capture-production-art.mjs --url http://127.0.0.1:5405/pixels-world/ --dist dist --only pixel-and-sara --room study
 ```
 
+## Illustriertes Banner
+
+README, Landingpage und Linkvorschau verwenden dasselbe zentrale `assets/banner.png` (1800 × 600 Pixel). Es ist mit der integrierten Bildgenerierung erstellte Key Art: Sara versucht Pixel im Wohnzimmer bei Abenddämmerung zu fangen. Keine Spielaufnahme. Die Titelgrafik wurde auf die Ausgabegröße verkleinert, damit sie unter der bestehenden PWA-Cachegrenze bleibt. Es gibt keine zusätzlichen Motivkopien oder Entwurfsbilder im Repository.
+
+Nach einer Änderung von `assets/banner.png` die Linkkarte mit `node tools/assets/prepare-social-card.mjs` erneuern. Die Spielaufnahme-Pipeline besitzt kein Bannerziel mehr.
+
 `--only` nimmt eine kommaseparierte Auswahl aus `living-room`, `kitchen`,
-`bedroom`, `study`, `banner`, `pixel-and-sara` und `album` auf. `--room` wählt
+`bedroom`, `study`, `pixel-and-sara` und `album` auf. `--room` wählt
 den Raum für Pixel und Sara; ohne Angabe bleibt die ursprüngliche Wohnzimmerroute.
 Zum Beispiel aktualisiert `--only bedroom,pixel-and-sara --room study` die
 Schlafzimmerkarte und die Arbeitszimmer-Heimkehr. Die Albumroute benötigt das

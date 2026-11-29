@@ -21,7 +21,7 @@ const { values } = parseArgs({
 const selected = new Set(values.only?.split(',') ?? []);
 const roomIds = ['living-room', 'kitchen', 'bedroom', 'study'];
 assert.ok(
-  [...selected].every((name) => [...roomIds, 'banner', 'pixel-and-sara', 'album'].includes(name)),
+  [...selected].every((name) => [...roomIds, 'pixel-and-sara', 'album'].includes(name)),
   'Unknown capture target',
 );
 assert.ok(roomIds.includes(values.room), 'Unknown character capture room');
@@ -199,8 +199,7 @@ async function capture(session, filename, selector = '#game') {
 }
 async function rooms() {
   for (const room of ['living-room', 'kitchen', 'bedroom', 'study']) {
-    if (values.only && !selected.has(room) && !(room === 'living-room' && selected.has('banner')))
-      continue;
+    if (values.only && !selected.has(room)) continue;
     const session = await openRoom(room);
     if (room === 'kitchen') {
       await session.page.keyboard.down('ArrowRight');
@@ -210,20 +209,6 @@ async function rooms() {
       session.actions.push('450 ms echter Sprung nach rechts zum Hocker', '1200 ms Landung');
     }
     if (!values.only || selected.has(room)) await capture(session, `assets/landing/${room}.png`);
-    if (room === 'living-room' && (!values.only || selected.has('banner'))) {
-      await press(session.page, 'ArrowRight', 3000);
-      await press(session.page, 'ArrowUp', 900);
-      await session.page.clock.runFor(100);
-      session.actions.push(
-        '3000 ms echte Rechts-Eingabe zum Vorhang',
-        '900 ms hochklettern',
-        '100 ms Ausklang',
-      );
-      await session.page.setViewportSize({ width: 1280, height: 560 });
-      await session.page.clock.runFor(250);
-      session.actions.push('Breites reales Spielfenster1280×560, 250 ms Kameranachlauf');
-      await capture(session, 'assets/banner.png');
-    }
     await session.context.close();
   }
 }
@@ -294,7 +279,11 @@ async function charactersAndAlbum() {
 }
 try {
   await rooms();
-  if (!values.only || selected.has('pixel-and-sara') || selected.has('album'))
+  if (
+    !values.only ||
+    selected.has('pixel-and-sara') ||
+    selected.has('album')
+  )
     await charactersAndAlbum();
   const metadataFile = resolve(root, 'assets/landing/capture-metadata-v2.json');
   let output = metadata;

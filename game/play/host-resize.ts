@@ -2,10 +2,12 @@ import Phaser from 'phaser';
 import { followsPixel } from './camera-mode';
 import { OverlayLayout } from './ui/OverlayLayout';
 import { TouchOrientationGuard } from './ui/TouchOrientationGuard';
+import { configureCanvasBlending } from './assets/canvas-blending';
 
 /** CSS grid can settle after the window resize event; track the actual game host. */
 // eslint-disable-next-line max-lines-per-function -- Host und Overlaybeobachter teilen die Lebensdauer des Spiels.
 export function observeGameHost(game: Phaser.Game) {
+  configureCanvasBlending(game);
   let pending = 0;
   const schedule = () => {
     cancelAnimationFrame(pending);

@@ -18,7 +18,7 @@ try {
     h1{margin:0 0 19px;font-size:43px;line-height:1.2;letter-spacing:-.5px}
     p{margin:0;color:#e4c182;font-size:27px;line-height:1.4}
     </style><img src="data:image/png;base64,${banner}" alt=""><section>
-    <h1>Ein Zimmer. Eine Katze. Dein Chaos.</h1><p>Kostenlos im Browser · Tastatur &amp; Touch</p></section></html>`);
+    <h1>Vier Räume. Eine Katze. Dein Chaos.</h1><p>Kostenlos im Browser · Tastatur &amp; Touch</p></section></html>`);
   await page.locator('img').evaluate((image) => image.decode());
   const social = await page.screenshot({
     path: fileURLToPath(new URL('../../public/social/pixels-world.png', import.meta.url)),
@@ -36,7 +36,7 @@ try {
       sourceBannerSha256: hash(bannerBytes),
       export: 'node tools/assets/prepare-social-card.mjs',
       composition:
-        'Complete native game banner in existing HTML/CSS card; separate text, no painted inserts',
+        'Complete illustrated banner in HTML/CSS card; separate tagline, not a gameplay screenshot',
     };
     writeFileSync(metadataFile, JSON.stringify(metadata, null, 2) + '\n');
   }

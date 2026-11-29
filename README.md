@@ -1,4 +1,4 @@
-![Pixel’s World – Pixel klettert an Saras Vorhang](assets/banner.png)
+![Pixel’s World – Sara versucht Pixel bei Abenddämmerung zu fangen](assets/banner.png)
 
 # Pixel’s World
 
