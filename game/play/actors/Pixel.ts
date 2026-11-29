@@ -5,6 +5,11 @@ import { PIXEL_ANIMATIONS, pixelAnimation } from './pixel-animations';
 import { CURTAIN_SLIDE } from '../interactions/curtain-sliding';
 import type { InputState } from '../input/input-state';
 import type { CharmPose } from '../domain/charm-motion';
+import {
+  characterRendering,
+  applyRenderedFrame,
+  worldPresentationDepth,
+} from '../assets/character-rendering';
 
 import type { Bounds, GroundAction } from '../interactions/contracts';
 type Activity = GroundAction | 'climbing' | 'sliding';
@@ -23,6 +28,8 @@ export class Pixel {
   private landingUntil = 0;
   private overlapsCurtain = false;
   private action: Activity = 'idle';
+  private visualAction: string | null = null;
+  private visualSince = 0;
   private progress: PhysicsProgress = Object.freeze({ step: 0, x: 0, y: 0 });
   private readonly sampleProgress = () => {
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
@@ -37,7 +44,7 @@ export class Pixel {
   ) {
     registerAnimations(scene);
     this.sprite = scene.physics.add
-      .sprite(spawn.x, spawn.bottom - 16 * SCALE, 'pixel')
+      .sprite(spawn.x, spawn.bottom - 16 * SCALE, 'pixel', 0)
       .setScale(SCALE);
     this.sprite.setBodySize(26, 26).setOffset(3, 6).setCollideWorldBounds(true);
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
@@ -50,6 +57,10 @@ export class Pixel {
       .sprite(spawn.x, spawn.bottom - 32, 'pixel', 0)
       .setScale(SCALE)
       .setDepth(1);
+    const rendering = characterRendering();
+
+    if (rendering)
+      applyRenderedFrame(this.visual, rendering.motion('idle', 0), spawn.x, spawn.bottom, false);
   }
 
   /** Engine boundary: only used by the scene to wire collision pairs. */
@@ -138,6 +149,16 @@ export class Pixel {
           .setScale(2.5)
           .setFlipX(true)
           .setPosition(body.center.x + 22, body.bottom - 40);
+      const rendering = characterRendering();
+
+      if (!hidden && rendering)
+        applyRenderedFrame(
+          this.visual,
+          rendering.motion('climb', 0),
+          body.center.x + 22,
+          body.bottom,
+          true,
+        );
     }
   }
 
@@ -146,8 +167,24 @@ export class Pixel {
   }
 
   /** Presentation only: the successful goal freezes the real body until homecoming. */
+  // eslint-disable-next-line max-lines-per-function -- Optionales Renderprofil und bisheriger Export teilen denselben unveränderten Zielanker.
   presentGoalAction(frame: number, scale: number, offset: number, faceLeft: boolean) {
+    this.visualAction = null;
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
+    const rendering = characterRendering();
+
+    if (rendering) {
+      applyRenderedFrame(
+        this.visual,
+        rendering.goal(frame),
+        body.center.x + offset,
+        body.bottom,
+        faceLeft,
+      );
+      this.visual.setDepth(worldPresentationDepth(20));
+
+      return;
+    }
 
     this.visual
       .setTexture('pixel', frame)
@@ -173,8 +210,25 @@ export class Pixel {
   }
 
   /** Only the visible sprite follows charm poses; physics and regular animations stay untouched. */
+  // eslint-disable-next-line max-lines-per-function -- Beide Texturauflösungen folgen derselben bestehenden Charme-Choreografie.
   presentCharm(pose: CharmPose) {
+    this.visualAction = null;
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
+    const rendering = characterRendering();
+
+    if (rendering) {
+      applyRenderedFrame(
+        this.visual,
+        rendering.pose(pose),
+        body.center.x + pose.x,
+        body.bottom - pose.y,
+        pose.faceLeft,
+        pose.stretch,
+      );
+      this.visual.setDepth(pose.behindSara ? 11 : 13);
+
+      return;
+    }
 
     this.visual
       .setTexture(pose.sheet === 'charm' ? 'pixel-charm' : 'pixel', pose.frame)
@@ -344,6 +398,20 @@ export class Pixel {
     animation: keyof typeof PIXEL_ANIMATIONS,
     time: number,
   ) {
+    const rendering = characterRendering();
+
+    if (rendering) {
+      applyRenderedFrame(
+        this.visual,
+        rendering.motion(animation, this.visualElapsed(animation, time)),
+        body.center.x,
+        body.bottom,
+        this.flipX,
+      );
+
+      return;
+    }
+
     const scale = PIXEL_ANIMATIONS[animation].scale;
     const pulse =
       animation === 'retch' && !motionPreferences.snapshot().reduced
@@ -356,6 +424,15 @@ export class Pixel {
       .setFlipX(this.flipX)
       .setScale(scale * (1 - pulse), scaleY)
       .setPosition(body.center.x, body.bottom - 16 * scaleY);
+  }
+
+  private visualElapsed(action: string, time: number) {
+    if (action !== this.visualAction || time < this.visualSince) {
+      this.visualAction = action;
+      this.visualSince = time;
+    }
+
+    return time - this.visualSince;
   }
 
   // eslint-disable-next-line max-lines-per-function -- Der flache Beobachtungsvertrag bleibt vollständig an einer Stelle sichtbar.
@@ -387,6 +464,10 @@ export class Pixel {
       animationFrame: this.frame,
       flipX: this.flipX,
       texture: this.sprite.texture.key,
+      physicsTextureKind:
+        this.sprite.texture.getSourceImage() instanceof HTMLCanvasElement
+          ? ('canvas' as const)
+          : ('image' as const),
     };
   }
 

@@ -63,6 +63,7 @@ import { ReconciliationView } from '../ui/ReconciliationView';
 import Phaser from 'phaser';
 import { ASSETS } from '../assets/definitions';
 import { spriteUrl } from '../assets/urls';
+import { characterRendering } from '../assets/character-rendering';
 import type { InputState } from '../input/input-state';
 import type { ResolvedRoom } from '../content/definitions';
 import { buildObjects } from '../content/build-objects';
@@ -165,10 +166,15 @@ export class LivingRoomScene extends Phaser.Scene {
 
   // eslint-disable-next-line max-lines-per-function -- Zusammengehöriger Asset-Aufbau bzw. vollständiger Geometrie- und Szenariotest bleibt als ein Ablauf lesbar.
   preload() {
+    characterRendering()?.preload(this);
     loadingScreen.track(this.load, Object.keys(DIALOGUE_PORTRAITS));
     preloadObjectAudio(this);
-    preloadCharmArt(this);
-    preloadSaraEndingArt(this);
+
+    if (!characterRendering()) {
+      preloadCharmArt(this);
+      preloadSaraEndingArt(this);
+    }
+
     preloadDialoguePortraits(this);
     preloadVaseArt(this);
     preloadBedroomArt(this);
@@ -193,8 +199,11 @@ export class LivingRoomScene extends Phaser.Scene {
     preloadFavoriteBallArt(this);
 
     preloadFoodBowlArt(this);
-    this.preloadSprite(this.room.definition.pixelAsset);
-    this.preloadSprite('sara');
+
+    if (!characterRendering()) {
+      this.preloadSprite(this.room.definition.pixelAsset);
+      this.preloadSprite('sara');
+    }
   }
 
   private isReady() {
@@ -247,6 +256,9 @@ export class LivingRoomScene extends Phaser.Scene {
     this.initializeInteractions();
     this.initializeViews();
     this.configureCamera();
+    characterRendering()?.install(this, this.room.definition, () =>
+      this.built.lamps.map((lamp) => lamp.snapshot()),
+    );
 
     this.installObservation(generation);
 
@@ -419,6 +431,7 @@ export class LivingRoomScene extends Phaser.Scene {
             difficulty: this.difficulty,
             scene: this.scene.key,
             frame: this.game.loop.frame,
+            windowParallax: characterRendering()?.windows?.(this) ?? [],
             generation,
             blurListeners: this.game.events.listenerCount(Phaser.Core.Events.BLUR),
             room: {

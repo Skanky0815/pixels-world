@@ -1,5 +1,7 @@
 # Grafikstandard · Visual Overhaul (#403)
 
+Umsetzung und Messwerte: [Renderingpilot / Master-Asset-Strategie](rendering-strategy.md).
+
 Rico hat den gemeinsamen Pixel-/Wohnzimmerpiloten, Saras neue Proportionen sowie
 deren Idle und Lauf am 29.11.2026 lokal freigegeben. Dieser Standard ist die
 Grundlage für Rendering #404, Master-Assets #408 und die folgende Produktion

@@ -70,6 +70,13 @@ export default defineConfig({
             reuseExistingServer: false,
             timeout: 60_000,
           },
+          {
+            // Rendering pilots need the immutable observer; ordinary DEV stays uninstrumented.
+            command: 'npm run dev -- --mode e2e --port 4179 --strictPort',
+            url: 'http://127.0.0.1:4179/play.html',
+            reuseExistingServer: false,
+            timeout: 60_000,
+          },
         ]
       : []),
     {

@@ -5,8 +5,10 @@ import type { RoomDefinition } from './definitions';
 import { backdropPadding } from '../follow-camera-preview';
 import { drawRoomEnvironment } from './room-environment';
 import { drawKitchenPreview } from './kitchen-preview-art';
+import { characterRendering } from '../assets/character-rendering';
 
 /** Data-driven art and legacy primitives share the same room and support coordinates. */
+// eslint-disable-next-line max-lines-per-function -- Raumthema und optionale reine Darstellungsadapter teilen dieselbe feste Dekorationsreihenfolge.
 export function drawRoom(scene: Phaser.Scene, room: RoomDefinition) {
   if (room.environment === 'cozy-room')
     drawRoomEnvironment(scene, room, backdropPadding(room.width));
@@ -15,7 +17,10 @@ export function drawRoom(scene: Phaser.Scene, room: RoomDefinition) {
   else if (room.environment === 'bedroom') drawBedroomBackground(scene, room);
   else drawLegacyBackground(scene, room);
 
-  for (const decoration of room.decorations) drawDecoration(scene, decoration);
+  for (const decoration of room.decorations) {
+    if (characterRendering()?.decoration?.(scene, decoration, room)) continue;
+    drawDecoration(scene, decoration);
+  }
 }
 
 // eslint-disable-next-line max-lines-per-function -- Der bisherige Wand-/Bodenrenderer bleibt für Räume ohne Grafikthema vollständig erhalten.

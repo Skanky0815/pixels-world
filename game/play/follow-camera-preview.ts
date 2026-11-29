@@ -1,6 +1,20 @@
 import Phaser from 'phaser';
 import { followsPixel, DESKTOP_FOLLOW_ZOOM } from './camera-mode';
 import { SARA_SPRITE } from './actors/sara-animations';
+import { characterRendering } from './assets/character-rendering';
+
+function actorFrameHeight() {
+  const sara = characterRendering()?.sara ?? SARA_SPRITE;
+
+  return sara.frameHeight * sara.scale;
+}
+
+function actorFollowOffset(target: Phaser.Physics.Arcade.Sprite, floorY: number) {
+  const sara = characterRendering()?.sara;
+  const dialogue = document.querySelector('.mobile-dialogue:not([hidden])');
+
+  return sara && dialogue ? target.y - floorY + sara.visibleHeight / 2 : 0;
+}
 
 // eslint-disable-next-line max-lines-per-function -- Größen- und Overlaywechsel teilen denselben Kamera-Refresh und Shutdown.
 export function installFollowCamera(
@@ -9,13 +23,19 @@ export function installFollowCamera(
   floorY: number,
 ) {
   const refresh = () => refreshCamera(scene, target, floorY);
+  const frameActors = () => {
+    scene.cameras.main.followOffset.y = actorFollowOffset(target, floorY);
+  };
 
   refresh();
+
+  if (characterRendering()) scene.events.on(Phaser.Scenes.Events.POST_UPDATE, frameActors);
   scene.scale.on(Phaser.Scale.Events.RESIZE, refresh);
   const host = scene.game.canvas.parentElement;
 
   host?.addEventListener('overlaylayoutchange', refresh);
   scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+    scene.events.off(Phaser.Scenes.Events.POST_UPDATE, frameActors);
     scene.scale.off(Phaser.Scale.Events.RESIZE, refresh);
     host?.removeEventListener('overlaylayoutchange', refresh);
   });
@@ -71,7 +91,7 @@ function dialogueOffset(
   middle: number,
   scale: number,
 ) {
-  const actorReserve = SARA_SPRITE.frameHeight * SARA_SPRITE.scale * 0.75;
+  const actorReserve = actorFrameHeight() * 0.75;
 
   if (side === 'left') return Math.min(0, (right - middle - 8) / scale - actorReserve);
 
@@ -95,7 +115,7 @@ function refreshCamera(scene: Phaser.Scene, target: Phaser.Physics.Arcade.Sprite
   );
   scene.game.canvas.parentElement?.style.setProperty(
     '--camera-actor-height',
-    `${(SARA_SPRITE.frameHeight * SARA_SPRITE.scale * camera.zoom * scene.game.canvas.clientWidth) / scene.scale.width}px`,
+    `${(actorFrameHeight() * camera.zoom * scene.game.canvas.clientWidth) / scene.scale.width}px`,
   );
 
   const padding = cameraMargins(scene);
@@ -110,7 +130,7 @@ function refreshCamera(scene: Phaser.Scene, target: Phaser.Physics.Arcade.Sprite
   camera.setDeadzone();
 
   if (followsPixel()) {
-    camera.startFollow(target, true, 1, 1, padding.offsetX, 0);
+    camera.startFollow(target, true, 1, 1, padding.offsetX, actorFollowOffset(target, floorY));
 
     // Small standing corrections must not drag the entire phone view along.
     if (short) camera.setDeadzone(4, 4);

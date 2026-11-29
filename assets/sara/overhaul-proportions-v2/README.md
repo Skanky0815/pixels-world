@@ -22,7 +22,9 @@ Laufen rechts und bietet Spiegelung, Pause und Einzelschritt.
 
 `sources/sara-idle-walk-source-v1.png` bleibt als unveränderte Imagegen-Quelle
 erhalten. `node tools/assets/prepare-sara-proportions-animation.mjs` erzeugt
-`sara-idle-walk-v1.png` (3×4 Zellen à 384×576) und `animation-metadata-v1.json`.
+`sara-idle-walk-v1.png` (4×3 Zellen à 384×576) und `animation-metadata-v1.json`.
+Die Quelle bleibt unverändert 3×4; das Exportlayout hält beide Atlasachsen unter
+2048 Pixeln. Sämtliche zwölf Frame-Bilddaten bleiben beim Umpacken identisch.
 Ein einziger aus Idle bestimmter Maßstab gilt für alle zwölf Posen. Die Mitte des
 Hoodie-Rumpfs (45–52 % unter dem Kopf) ist der horizontale Anker; wandernde Stiefel
 und Pferdeschwanz zentrieren den Körper nicht neu. Jede Pose erhält dieselbe
