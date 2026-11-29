@@ -1,5 +1,4 @@
 import { test as base, expect, type Page } from '@playwright/test';
-import { openMainMenu } from './menu-entry';
 
 import type { GameTestState } from '../../../game/play/test-state';
 
@@ -50,12 +49,6 @@ async function state(page: Page): Promise<RoomTestState> {
     // The two authored fixtures contain these objects; the general observer allows rooms without them.
     return { ...snapshot, couch: snapshot.couch, curtain: snapshot.curtain, plant: snapshot.plant };
   });
-}
-
-export async function introAction(page: Page, action: 'options' | 'album') {
-  if (!(await page.locator('.game-menu .pause-actions').isVisible())) await openMainMenu(page);
-
-  return page.locator(action === 'album' ? '[data-pause-album]' : '[data-menu-settings]');
 }
 
 async function loadIntro(page: Page, path = '/') {
@@ -141,79 +134,9 @@ async function holdUntil(page: Page, held: string[], check: (s: RoomTestState) =
   }
 }
 
-async function couch(page: Page) {
-  await holdUntil(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 265);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 388) < 2);
-}
-
-async function curtain(page: Page) {
-  // Aim at the cloth center, leaving the narrow switch-side strip free.
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 756);
-  await holdUntil(page, ['ArrowUp'], (s) => s.pixel.climbing && s.pixel.y < 350);
-}
-
-async function framesPass(page: Page, count = 15) {
-  const frame = (await state(page)).frame;
-
-  await until(page, (s) => s.frame >= frame + count);
-}
-
-// eslint-disable-next-line max-lines-per-function -- Arrange, Aktionen und Assertions dieses Szenarios bleiben gemeinsam lesbar; keine künstliche Aufteilung des Testablaufs.
-async function reset(page: Page) {
-  const generation = (await state(page)).generation;
-
-  await holdUntil(
-    page,
-    ['r'],
-    (s) => s.generation > generation && Math.abs(s.pixel.x - 110) < 2 && !s.pixel.climbing,
-  );
-  await until(
-    page,
-    (s) => s.pixel.grounded && Math.abs(s.pixel.x - 110) < 2 && Math.abs(s.pixel.bottom - 468) < 2,
-  );
-  const { pixel } = await state(page);
-
-  expect(pixel.climbing).toBe(false);
-  expect(pixel.gravity).toBe(true);
-  expect(pixel.velocityX).toBe(0);
-  expect(pixel.velocityY).toBe(0);
-}
-
-async function lowerShelf(page: Page) {
-  await couch(page);
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 410);
-  await holdUntil(page, ['Space', 'ArrowRight'], (s) => s.pixel.x >= 480);
-  await holdUntil(page, ['ArrowLeft'], (s) => s.pixel.velocityX <= 0);
-  await until(page, (s) => s.pixel.grounded && Math.abs(s.pixel.bottom - 304) < 2);
-}
-
-async function middleShelf(page: Page) {
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 756);
-  await holdUntil(page, ['ArrowUp'], (s) => s.pixel.climbing && s.pixel.y <= 220);
-  await holdUntil(page, ['Space', 'ArrowLeft'], (s) => s.pixel.x <= 730);
-  await holdUntil(page, ['ArrowRight'], (s) => s.pixel.velocityX >= 0);
-  await until(page, (s) => s.pixel.grounded && s.pixel.bottom === 224);
-}
-
-async function firstVase(page: Page) {
-  await lowerShelf(page);
-  await holdUntil(page, ['ArrowRight'], (s) => s.vases[0].state !== 'resting');
-}
-
 async function besideCouch(page: Page) {
   await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 185);
   await until(page, (s) => s.pixel.velocityX === 0 && s.couch.state === 'waiting');
-}
-
-async function besidePlant(page: Page) {
-  const before = await state(page);
-  const right = before.pixel.x < before.plant.x;
-  const target = before.plant.x + (right ? 0 : 18);
-
-  await holdUntil(page, [right ? 'ArrowRight' : 'ArrowLeft'], (s) =>
-    right ? s.pixel.x >= target : s.pixel.x <= target,
-  );
-  await until(page, (s) => s.pixel.velocityX === 0 && s.plant.state === 'waiting');
 }
 
 export {
@@ -221,19 +144,9 @@ export {
   expect,
   state,
   start,
-  loadIntro,
   waitForGame,
   waitForLoadingScreen,
-  enterSelectedRoom,
   until,
   holdUntil,
-  couch,
-  curtain,
-  framesPass,
-  reset,
   besideCouch,
-  besidePlant,
-  firstVase,
-  lowerShelf,
-  middleShelf,
 };

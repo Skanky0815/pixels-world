@@ -4,12 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { env, execPath } from 'node:process';
 import { URL, fileURLToPath } from 'node:url';
 import { log } from 'node:console';
-import {
-  browserJobs,
-  browserProfile,
-  browserServers,
-  specArea,
-} from '../../tools/qa/qa-profiles.ts';
+import { browserJobs, browserProfile } from '../../tools/qa/qa-profiles.ts';
 
 const root = new URL('../../', import.meta.url);
 function specs(dir, prefix = '') {
@@ -25,17 +20,10 @@ function specs(dir, prefix = '') {
 const files = specs(new URL('../e2e/', import.meta.url));
 assert.ok(files.length > 0);
 assert.ok(
-  files.every((file) => /^(landingpage|play|integration)\//.test(file)),
+  files.every((file) => /^(testroom|integration)\//.test(file)),
   'Every spec has an explicit area, also in nested directories.',
 );
-assert.equal(specArea('landingpage/nested/new.spec.ts'), 'landing');
-assert.equal(specArea('play/nested/new.spec.ts'), 'play');
-assert.equal(specArea('integration/nested/new.spec.ts'), 'both');
-assert.equal(specArea('unknown/new.spec.ts'), 'all');
-assert.throws(() => browserProfile('invalid'));
-assert.deepEqual(browserServers('landing-only'), { offline: false, dev: false });
-assert.deepEqual(browserServers('integration-full'), { offline: true, dev: true });
-
+assert.throws(() => browserProfile('smoke'));
 const cache = new Map();
 function collect(scope, origin = 'both', shard) {
   const key = `${scope}/${origin}/${shard ?? ''}`;
@@ -49,7 +37,7 @@ function collect(scope, origin = 'both', shard) {
   if (shard) args.push(`--shard=${shard}`);
   const output = execFileSync(execPath, args, {
     cwd: fileURLToPath(root),
-    env: { ...env, E2E_SCOPE: scope, E2E_ORIGIN_SCOPE: origin, E2E_TABLET_WEBKIT: '' },
+    env: { ...env, E2E_SCOPE: scope },
     maxBuffer: 8 * 1024 * 1024,
   });
   const report = JSON.parse(output.toString());
@@ -69,36 +57,21 @@ function collect(scope, origin = 'both', shard) {
 const union = (...sets) => new Set(sets.flatMap((set) => [...set]));
 const equal = (a, b, label) => assert.deepEqual([...a].sort(), [...b].sort(), label);
 const all = collect('all');
-for (const scope of ['landing', 'play', 'both', 'smoke', 'integration', 'all']) {
-  const jobs = browserJobs(scope, 'pull_request');
-  const groups = jobs.map((job) => collect(job.scope, job.origin, `${job.shard}/${job.total}`));
+const round = collect('round');
+assert.equal(round.size, 1, 'Exactly one game playthrough remains');
+equal(all, union(collect('testroom'), round), 'All is exactly test room plus one round');
+for (const scope of ['testroom', 'round', 'all']) {
+  const jobs = browserJobs(scope);
+  const groups = jobs.map((job) => collect(job.scope, '', `${job.shard}/${job.total}`));
   const selected = union(...groups);
   assert.equal(
-    groups.reduce((total, group) => total + group.size, 0),
+    groups.reduce((n, group) => n + group.size, 0),
     selected.size,
-    `${scope}: each planned case runs exactly once`,
+    'No duplicate cases across CI jobs',
   );
-  equal(
-    selected,
-    collect(scope === 'smoke' ? 'both' : scope),
-    `${scope}: jobs preserve the local profile`,
-  );
+  equal(selected, collect(scope), 'CI and local select the same retained tests');
   assert.equal(new Set(jobs.map((job) => job.report)).size, jobs.length);
 }
-equal(
-  collect('both'),
-  union(collect('landing'), collect('play')),
-  'Both is exactly the union of the two application profiles',
-);
-const release = browserJobs('all', 'workflow_run');
-const releaseCases = release.map((job) =>
-  collect(job.scope, job.origin, `${job.shard}/${job.total}`),
-);
-assert.equal(
-  releaseCases.reduce((n, cases) => n + cases.size, 0),
-  all.size,
-);
-equal(union(...releaseCases), all, 'Release shards cover the complete suite');
 log(
-  'E2E-Bereiche: rekursive Erfassung, echte Playwright-Test-IDs, disjunkte PR-Gruppen und vollständige Release-Abdeckung geprüft.',
+  `E2E-Vertrag: ${collect('testroom').size} Testzimmerfälle und genau ein Spieldurchlauf; lokale/CI-Auswahl vollständig und ohne Dopplung.`,
 );
