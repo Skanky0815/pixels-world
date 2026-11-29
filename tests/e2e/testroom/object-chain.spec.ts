@@ -1,3 +1,4 @@
+/* eslint-disable max-lines-per-function -- Reale Kontaktkette, Pause und Reset bleiben als ein vollständiger Testablauf zusammen. */
 import { togglePause } from './playground-object-support';
 import type { Page } from '@playwright/test';
 import { test, expect, start, state, until, holdUntil, reset } from './playground-object-support';
@@ -5,7 +6,6 @@ import { test, expect, start, state, until, holdUntil, reset } from './playgroun
 const source = 'middle-shelf:middle-slot';
 const target = 'book-shelf:lower-left';
 
-// eslint-disable-next-line max-lines-per-function -- Die Route nutzt ausschließlich vorhandene Lauf-, Kletter- und Sprung-Eingaben bis rechts neben die Vase.
 async function reachVase(page: Page) {
   await holdUntil(page, ['ArrowRight'], (s) => s.pixel.x >= 790);
   await holdUntil(page, ['ArrowUp'], (s) => s.pixel.climbing && s.pixel.y <= 220);
@@ -26,8 +26,9 @@ async function triggerChain(page: Page) {
   );
 }
 
-test('Kettenreaktion: Vase trifft Bücher; Pause, einmalige Punkte und Reset bleiben stabil', // eslint-disable-next-line max-lines-per-function -- Der vollständige reale Ablauf hält Herkunft, Fallphase, Pause, Punktesumme und Neustart im selben Szenario zusammen.
-async ({ page }) => {
+test('Kettenreaktion: Vase trifft Bücher; Pause, einmalige Punkte und Reset bleiben stabil', async ({
+  page,
+}) => {
   await start(page, '/?room-seed=books-5');
   const before = await reachVase(page);
   const vasePoints = before.vases.find((vase) => vase.id === source)!.points;

@@ -25,8 +25,8 @@ assert.ok(
 );
 assert.throws(() => browserProfile('smoke'));
 const cache = new Map();
-function collect(scope, origin = 'both', shard) {
-  const key = `${scope}/${origin}/${shard ?? ''}`;
+function collect(scope, shard) {
+  const key = `${scope}/${shard ?? ''}`;
   if (cache.has(key)) return cache.get(key);
   const args = [
     fileURLToPath(new URL('node_modules/playwright/cli.js', root)),
@@ -62,7 +62,7 @@ assert.equal(round.size, 1, 'Exactly one game playthrough remains');
 equal(all, union(collect('testroom'), round), 'All is exactly test room plus one round');
 for (const scope of ['testroom', 'round', 'all']) {
   const jobs = browserJobs(scope);
-  const groups = jobs.map((job) => collect(job.scope, '', `${job.shard}/${job.total}`));
+  const groups = jobs.map((job) => collect(job.scope, `${job.shard}/${job.total}`));
   const selected = union(...groups);
   assert.equal(
     groups.reduce((n, group) => n + group.size, 0),
